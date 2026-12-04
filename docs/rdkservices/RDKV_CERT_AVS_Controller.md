@@ -32,6 +32,8 @@ RDKV_CERT_AVS_Controller
    - [Controller_Activate_Empty_callsign](#controller_activate_empty_callsign)
    - [Controller_Deactivate_Invalid_callsign](#controller_deactivate_invalid_callsign)
    - [Controller_Deactivate_empty_callsign](#controller_deactivate_empty_callsign)
+   - [Controller_Get_Build_Info](#controller_get_build_info)
+   - [Controller_Get_Versions](#controller_get_versions)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -685,6 +687,42 @@ Validate error message by deactivating with empty callsign
 | # | Step Name | Step Description | Expected Result |
 | --- | --- | --- | --- |
 | 1 | Deactivate plugin | Invoke deactivate on Controller with callsign: " "<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.deactivate", "params": {"callsign": " "}}' http://127.0.0.1:9998/jsonrpc` | API returns error `ERROR_UNKNOWN_KEY` must be configured: empty callsign is not a registered plugin |
+
+---
+
+<a id="controller_get_build_info"></a>
+### TestCase Name
+Controller_Get_Build_Info
+
+### TestCase ID
+Controller_27
+
+### TestCase Objective
+Gets the build information of the framework
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get build info | Invoke buildinfo on Controller<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.buildinfo"}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and Controller check buildinfo |
+
+---
+
+<a id="controller_get_versions"></a>
+### TestCase Name
+Controller_Get_Versions
+
+### TestCase ID
+Controller_28
+
+### TestCase Objective
+Gets the list of JSON-RPC interfaces with version numbers
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get versions | Invoke versions on Controller<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.versions"}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and Controller check versions |
 
 ## Plugin Post-conditions
 

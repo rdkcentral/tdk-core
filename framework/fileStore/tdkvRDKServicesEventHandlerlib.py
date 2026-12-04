@@ -250,6 +250,28 @@ def CheckAndGenerateEventResult(result,methodTag,arguments,expectedValues):
                 print("\n[INFO]: Not Received the expected event(s)")
                 info["Test_Step_Status"] = "FAILURE"
 
+        # MotionDetection Events response result parser steps
+        elif tag == "motiondetection_check_motion_event_event":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                expected = [str(v).lower() for v in expectedValues] if expectedValues else []
+                for eventResult in result:
+                    if not isinstance(eventResult, dict):
+                        continue
+                    info["index"] = eventResult.get("index")
+                    info["mode"] = eventResult.get("mode")
+                    if len(expected) >= 2:
+                        matched = (str(eventResult.get("index", "")).lower() == expected[0]
+                                   and str(eventResult.get("mode", "")).lower() == expected[1])
+                    else:
+                        matched = str(eventResult.get("mode", "")).lower() in expected
+                    if matched:
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
         # WebKitBrowser Events response result parser steps
         elif tag == "webkitbrowser_check_load_finished_event":
             url_load = "FALSE"
@@ -321,6 +343,46 @@ def CheckAndGenerateEventResult(result,methodTag,arguments,expectedValues):
                     info = eventResult
                     info["Test_Step_Status"] = "SUCCESS"
                     break;
+        # RemoteControl Events response result parser steps
+        elif tag == "remotecontrol_check_firmware_update_progress_event":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                expected = [str(v).lower() for v in expectedValues]
+                for eventResult in result:
+                    status = eventResult.get("status") if isinstance(eventResult.get("status"), dict) else eventResult
+                    if str(status.get("upgradeState", "")).lower() in expected:
+                        info = dict(status)
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+        elif tag == "remotecontrol_check_status_event":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                expected = [str(v).lower() for v in expectedValues]
+                for eventResult in result:
+                    status = eventResult.get("status") if isinstance(eventResult.get("status"), dict) else eventResult
+                    if str(status.get("pairingState", "")).lower() in expected:
+                        info = dict(status)
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+        elif tag == "remotecontrol_check_validation_event":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                expected = [str(v).lower() for v in expectedValues]
+                for eventResult in result:
+                    status = eventResult.get("status") if isinstance(eventResult.get("status"), dict) else eventResult
+                    if str(status.get("status", "")).lower() in expected:
+                        info = dict(status)
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
         elif tag == "controller_check_all_event":
             info["Test_Step_Status"] = "FAILURE"
             for eventResult in result:
@@ -446,6 +508,32 @@ def CheckAndGenerateEventResult(result,methodTag,arguments,expectedValues):
                     info["Test_Step_Status"] = "SUCCESS"
                     break;
 
+        elif tag == "bluetooth_check_device_media_status_event":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                expected = [str(v).lower() for v in expectedValues] if expectedValues else []
+                for eventResult in result:
+                    if str(eventResult.get("deviceID", "")).lower() in expected or not expected:
+                        info = eventResult
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "bluetooth_check_device_event":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                expected = [str(v).lower() for v in expectedValues] if expectedValues else []
+                for eventResult in result:
+                    if not expected or str(eventResult.get("deviceID", "")).lower() in expected:
+                        info = eventResult
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
         elif tag == "bluetooth_check_request_failed_event":
             result=result[0]
             info = result
@@ -545,6 +633,57 @@ def CheckAndGenerateEventResult(result,methodTag,arguments,expectedValues):
             else:
                 info["Test_Step_Status"] = "FAILURE"
 
+        # AudioOutput Events response result parser steps
+        elif tag == "audiooutput_check_mute_status_changed_event":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                expected = [str(x).lower() for x in expectedValues]
+                for eventResult in result:
+                    if str(eventResult.get("muted")).lower() in expected:
+                        info = eventResult
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+        elif tag == "audiooutput_check_volume_level_changed_event":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                expected = [str(x) for x in expectedValues]
+                for eventResult in result:
+                    if str(eventResult.get("volumeLevel")) in expected:
+                        info = eventResult
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+        elif tag == "audiooutput_check_dolby_atmos_experience_changed_event":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                expected = [str(x).lower() for x in expectedValues] if expectedValues else ["true", "false"]
+                for eventResult in result:
+                    if str(eventResult.get("dolbyAtmosExperience")).lower() in expected:
+                        info = eventResult
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # Telemetry Events response result parser steps
+        elif tag == "telemetry_check_report_upload_event":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                for eventResult in result:
+                    if str(eventResult.get("telemetryUploadStatus", "")).strip() != "":
+                        info = eventResult
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
         # DisplaySettings Events response result parser steps
         elif tag == "displaysettings_check_zoom_settings_updated_event":
             result = result[0]
@@ -579,6 +718,32 @@ def CheckAndGenerateEventResult(result,methodTag,arguments,expectedValues):
                 if str(eventResult.get("volumeLevel")) in  expectedValues:
                     info = eventResult
                     info["Test_Step_Status"] = "SUCCESS"
+
+        # DisplaySettings events: arguments[0] holds comma-separated field names that must be present
+        elif tag in ("displaysettings_check_active_input_changed_event",
+                     "displaysettings_check_atmos_capability_changed_event",
+                     "displaysettings_check_audio_format_changed_event",
+                     "displaysettings_check_connected_audioport_updated_event",
+                     "displaysettings_check_connected_videodisplays_updated_event",
+                     "displaysettings_check_video_format_changed_event"):
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                fields = {
+                    "displaysettings_check_active_input_changed_event": ["activeInput"],
+                    "displaysettings_check_atmos_capability_changed_event": ["currentAtmosCapability"],
+                    "displaysettings_check_audio_format_changed_event": ["currentAudioFormat", "supportedAudioFormat"],
+                    "displaysettings_check_connected_audioport_updated_event": ["HotpluggedAudioPort", "isConnected"],
+                    "displaysettings_check_connected_videodisplays_updated_event": ["connectedVideoDisplays"],
+                    "displaysettings_check_video_format_changed_event": ["currentVideoFormat", "supportedVideoFormat"],
+                }[tag]
+                for eventResult in result:
+                    if isinstance(eventResult, dict) and all(f in eventResult for f in fields):
+                        info = eventResult
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
 
         # Timer Events response result parser steps
         elif tag == "timer_check_timer_expired_event":
@@ -795,6 +960,61 @@ def CheckAndGenerateEventResult(result,methodTag,arguments,expectedValues):
             else:
                 info["Test_Step_Status"] = "FAILURE"
 
+        # AppActions Events response result parser steps
+        elif tag == "appactions_check_action_start_request_event":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                expected = [str(v).lower() for v in expectedValues] if expectedValues else []
+                for eventResult in result:
+                    if isinstance(eventResult, dict) and str(eventResult.get("intent", "")).lower() in expected:
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # VictimSelector Events response result parser steps
+        elif tag == "victimselector_check_evict_complete_event":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                expected = [str(v).lower() for v in expectedValues] if expectedValues else []
+                for eventResult in result:
+                    if isinstance(eventResult, dict) and "evicted" in eventResult and str(eventResult.get("errorCode", "")).lower() in expected:
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # AmazonPrime Events response result parser steps
+        elif tag == "amazonprime_check_state_change_event":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                expected = [str(v).lower() for v in expectedValues] if expectedValues else []
+                for eventResult in result:
+                    if isinstance(eventResult, dict) and str(eventResult.get("state", "")).lower() in expected:
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # Netflix Events response result parser steps
+        elif tag in ("netflix_check_visibility_change_event", "netflix_check_playback_change_event", "netflix_check_state_change_event"):
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                field = {"netflix_check_visibility_change_event": "hidden",
+                         "netflix_check_playback_change_event": "playing",
+                         "netflix_check_state_change_event": "suspended"}[tag]
+                expected = [str(v).lower() for v in expectedValues] if expectedValues else []
+                for eventResult in result:
+                    if isinstance(eventResult, dict) and str(eventResult.get(field, "")).lower() in expected:
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
         # DisplayInfo Events response result parser steps
         elif tag == "displayinfo_check_pre_post_resolution_change_event":
             info["Test_Step_Status"] = "FAILURE"
@@ -891,6 +1111,45 @@ def CheckAndGenerateEventResult(result,methodTag,arguments,expectedValues):
             if str(result.get("namespace")).lower() == expectedValues[0] and str(result.get("key")).lower() == expectedValues[1] and str(result.get("value")).lower() == str(expectedValues[2]).lower():
                 info["Test_Step_Status"] = "SUCCESS"
             else:
+                info["Test_Step_Status"] = "FAILURE"
+
+        # SharedStorage Events response result parser steps
+        elif tag == "sharedstorage_check_on_value_changed_event":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                expected = [str(v).lower() for v in expectedValues]
+                for eventResult in result:
+                    if (str(eventResult.get("scope")).lower() == expected[0] and str(eventResult.get("namespace")).lower() == expected[1]
+                            and str(eventResult.get("key")).lower() == expected[2] and str(eventResult.get("value")).lower() == expected[3]):
+                        info = eventResult
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["Test_Step_Status"] = "FAILURE"
+
+        # AVInput Events response result parser steps
+        elif tag == "avinput_check_event_field":
+            # arguments[0] = field name to check, expectedValues = allowed values
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                allowed = [str(v).lower() for v in expectedValues]
+                for eventResult in result:
+                    if str(eventResult.get(arg[0])).lower() in allowed:
+                        info = eventResult
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["Test_Step_Status"] = "FAILURE"
+        elif tag == "avinput_check_event_non_empty":
+            # arguments = fields that must be present in the event payload
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                for eventResult in result:
+                    if all(eventResult.get(field) is not None for field in arg):
+                        info = eventResult
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
                 info["Test_Step_Status"] = "FAILURE"
 
         # CompositeInput Events response result parser steps
@@ -1017,6 +1276,29 @@ def CheckAndGenerateEventResult(result,methodTag,arguments,expectedValues):
                     info["Test_Step_Status"] = "FAILURE"
 
         # Network Manager Events response result parser steps
+        elif tag in ("networkmanager_check_onactiveinterfacechange_event",
+                     "networkmanager_check_oninternetstatuschange_event",
+                     "networkmanager_check_onipaddresschange_event",
+                     "networkmanager_check_onroutechange_event",
+                     "networkmanager_check_onwifisignalqualitychange_event"):
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                required = {
+                    "networkmanager_check_onactiveinterfacechange_event": ["activeInterface", "prevActiveInterface"],
+                    "networkmanager_check_oninternetstatuschange_event": ["state", "status", "interface"],
+                    "networkmanager_check_onipaddresschange_event": ["interface", "ipaddress", "ipversion", "status"],
+                    "networkmanager_check_onroutechange_event": ["interface", "gateway", "ipversion"],
+                    "networkmanager_check_onwifisignalqualitychange_event": ["ssid", "quality", "snr", "strength", "noise"]
+                }[tag]
+                for eventResult in result:
+                    if all(key in eventResult for key in required):
+                        info["event_data"] = eventResult
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
         elif tag == "networkmanager_check_oninterfacestatechange_event":
             result = result[0]
             interface = result.get("interface")
@@ -1157,6 +1439,18 @@ def CheckAndGenerateEventResult(result,methodTag,arguments,expectedValues):
             else:
                 info["Test_Step_Status"] = "FAILURE"
 
+        elif tag == "usersettings_check_viewingrestrictions_event":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                for eventResult in result:
+                    value = eventResult.get("viewingRestrictions")
+                    if value is not None and str(value).strip().lower() == str(expectedValues[0]).strip().lower():
+                        info = eventResult
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["Test_Step_Status"] = "FAILURE"
+
         elif tag == "usersettings_check_state_change_event":
             result = result[0]
             info = result
@@ -1173,11 +1467,52 @@ def CheckAndGenerateEventResult(result,methodTag,arguments,expectedValues):
             else:
                 info["Test_Step_Status"] = "FAILURE"
 
+        elif tag == "usersettings_check_rate_change_event":
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                for eventResult in result:
+                    if abs(float(eventResult.get("rate")) - float(expectedValues[0])) < 1e-6:
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["Test_Step_Status"] = "FAILURE"
+                print(e)
+
         # Common Events response result parser steps
         elif tag == "check_event_unavailability":
             if len(arg) and arg[0] == "check_empty_event":
                 if result:
                     info["Test_Step_Status"] = "FAILURE"
+
+        # Monitor Events response result parser steps
+        elif tag == "monitor_check_action_event":
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                expected = [str(x).lower() for x in expectedValues]
+                for eventResult in result:
+                    if str(eventResult.get("action", "")).lower() in expected \
+                            and eventResult.get("callsign") is not None \
+                            and eventResult.get("reason") is not None:
+                        info["message"] = eventResult
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # ResourceMonitor Events response result parser steps
+        elif tag == "resourcemonitor_check_reconciliation_complete_event":
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                for eventResult in result:
+                    if str(eventResult.get("appId", "")).lower() == str(expectedValues[0]).lower() \
+                            and eventResult.get("targetRamAchieved") is not None:
+                        info["message"] = eventResult
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
 
         # RDKWindowManager Events response result parser steps
         elif tag == "rwm_check_on_userinactivity_event":
@@ -1256,6 +1591,20 @@ def CheckAndGenerateEventResult(result,methodTag,arguments,expectedValues):
                         message = "Did not receive expected appLifecycleStateChanged event after terminating the app"
                         info["message"] = message
                         info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "appmanager_check_applaunchrequest_event":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                for eventResult in result:
+                    if str(eventResult.get("appId", "")).lower() == str(expectedValues[0]).lower():
+                        info["appId"] = eventResult.get("appId")
+                        info["intent"] = eventResult.get("intent")
+                        info["source"] = eventResult.get("source")
+                        info["Test_Step_Status"] = "SUCCESS"
+                        break
             except Exception as e:
                 info["error"] = str(e)
                 info["Test_Step_Status"] = "FAILURE"

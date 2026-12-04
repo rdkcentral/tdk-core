@@ -1123,6 +1123,178 @@
         </testStep>
     </testCase>
 
+    <!-- TestCase 41 -->
+    <testCase testCaseId="PM_41" testCaseName="AppPackageManager_GetStorageInformation_Functionality" desc="Verify getStorageInformation returns a result">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Storage_Information" method="Get_Storage_Information">
+            <resultGeneration useMethodTag="app_packagemanager_non_empty_result_check"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 42 -->
+    <testCase testCaseId="PM_42" testCaseName="AppPackageManager_GetPackageSpecifierRuntimes_Functionality" desc="Verify getPackageSpecifierRuntimes returns a result">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Package_Specifier_Runtimes" method="Get_Package_Specifier_Runtimes">
+            <resultGeneration useMethodTag="app_packagemanager_non_empty_result_check"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 43 -->
+    <testCase testCaseId="PM_43" testCaseName="AppPackageManager_GetConfigForInstalledPackage_ValidParameters" desc="Verify getConfigForInstalledPackage with configured package id and version">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Config_For_Installed_Package" method="Get_Config_For_Installed_Package">
+            <params>
+                <param tag="packageId" useConfigFile="true" key="PACKAGEMANAGER_APPLICATION_NAME"/>
+                <param tag="version" useConfigFile="true" key="PACKAGEMANAGER_APPLICATION_VERSION"/>
+            </params>
+            <resultGeneration useMethodTag="app_packagemanager_non_empty_result_check"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 44 -->
+    <testCase testCaseId="PM_44" testCaseName="AppPackageManager_GetConfigForInstalledPackage_EmptyPackageId" desc="Verify getConfigForInstalledPackage handles empty packageId">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Config_For_Installed_Package_Empty_PackageId" method="Get_Config_For_Installed_Package">
+            <params>
+                <param tag="packageId" value=""/>
+                <param tag="version" useConfigFile="true" key="PACKAGEMANAGER_APPLICATION_VERSION"/>
+            </params>
+            <resultGeneration useMethodTag="app_packagemanager_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 45 -->
+    <testCase testCaseId="PM_45" testCaseName="AppPackageManager_GetConfigForInstalledPackage_InvalidPackageId" desc="Verify getConfigForInstalledPackage handles invalid packageId">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Config_For_Installed_Package_Invalid_PackageId" method="Get_Config_For_Installed_Package">
+            <params>
+                <param tag="packageId" value="invalid_package_id"/>
+                <param tag="version" useConfigFile="true" key="PACKAGEMANAGER_APPLICATION_VERSION"/>
+            </params>
+            <resultGeneration useMethodTag="app_packagemanager_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 46 -->
+    <testCase testCaseId="PM_46" testCaseName="AppPackageManager_GetConfigForInstalledPackage_EmptyVersion" desc="Verify getConfigForInstalledPackage handles empty version">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Config_For_Installed_Package_Empty_Version" method="Get_Config_For_Installed_Package">
+            <params>
+                <param tag="packageId" useConfigFile="true" key="PACKAGEMANAGER_APPLICATION_NAME"/>
+                <param tag="version" value=""/>
+            </params>
+            <resultGeneration useMethodTag="app_packagemanager_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 47 -->
+    <testCase testCaseId="PM_47" testCaseName="AppPackageManager_GetConfigForInstalledPackage_NoParameters" desc="Verify getConfigForInstalledPackage handles missing parameters">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Config_For_Installed_Package_No_Params" method="Get_Config_For_Installed_Package">
+            <resultGeneration useMethodTag="app_packagemanager_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 48 -->
+    <testCase testCaseId="PM_48" testCaseName="AppPackageManager_GetConfigForPackage_EmptyFileLocator" desc="Verify getConfigForPackage handles empty fileLocator">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Config_For_Package_Empty" method="Get_Config_For_Package">
+            <params>
+                <param tag="fileLocator" value=""/>
+            </params>
+            <resultGeneration useMethodTag="app_packagemanager_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 49 -->
+    <testCase testCaseId="PM_49" testCaseName="AppPackageManager_GetConfigForPackage_InvalidFileLocator" desc="Verify getConfigForPackage handles invalid fileLocator">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Config_For_Package_Invalid" method="Get_Config_For_Package">
+            <params>
+                <param tag="fileLocator" value="invalid_file_locator"/>
+            </params>
+            <resultGeneration useMethodTag="app_packagemanager_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 50 -->
+    <testCase testCaseId="PM_50" testCaseName="AppPackageManager_GetConfigForPackage_NoParameters" desc="Verify getConfigForPackage handles missing fileLocator">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Config_For_Package_No_Params" method="Get_Config_For_Package">
+            <resultGeneration useMethodTag="app_packagemanager_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 51 -->
+    <testCase testCaseId="PM_51" testCaseName="AppPackageManager_GetConfigListForInstalledPackages_EmptyFilter" desc="Verify getConfigListForInstalledPackages with an empty capability filter">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Config_List_For_Installed_Packages" method="Get_Config_List_For_Installed_Packages">
+            <params>
+                <param tag="filter" value=""/>
+            </params>
+            <resultGeneration useMethodTag="app_packagemanager_no_error_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 52 -->
+    <testCase testCaseId="PM_52" testCaseName="AppPackageManager_GetConfigListForInstalledPackages_NoParameters" desc="Verify getConfigListForInstalledPackages handles missing filter">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Config_List_No_Params" method="Get_Config_List_For_Installed_Packages">
+            <resultGeneration useMethodTag="app_packagemanager_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 53 -->
+    <testCase testCaseId="PM_53" testCaseName="AppPackageManager_GetRunningApplicationsUsingPackage_ValidParameters" desc="Verify getRunningApplicationsUsingPackage with configured package id">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Running_Applications_Using_Package" method="Get_Running_Applications_Using_Package">
+            <params>
+                <param tag="packageId" useConfigFile="true" key="PACKAGEMANAGER_APPLICATION_NAME"/>
+            </params>
+            <resultGeneration useMethodTag="app_packagemanager_no_error_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 54 -->
+    <testCase testCaseId="PM_54" testCaseName="AppPackageManager_GetRunningApplicationsUsingPackage_NoParameters" desc="Verify getRunningApplicationsUsingPackage handles missing packageId">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Running_Applications_No_Params" method="Get_Running_Applications_Using_Package">
+            <resultGeneration useMethodTag="app_packagemanager_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 55 -->
+    <testCase testCaseId="PM_55" testCaseName="AppPackageManager_SetPackageSpecifier_NoParameters" desc="Verify setPackageSpecifier handles missing parameters">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Set_Package_Specifier_No_Params" method="Set_Package_Specifier">
+            <resultGeneration useMethodTag="app_packagemanager_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 56 -->
+    <testCase testCaseId="PM_56" testCaseName="AppPackageManager_SetPackageSpecifier_UnknownPackageId" desc="Verify setPackageSpecifier rejects a package id that is not installed">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Set_Package_Specifier_Unknown_Package" method="Set_Package_Specifier">
+            <params>
+                <param tag="packageId" value="invalid_package_id"/>
+                <param tag="packageSpecifier" value="test_specifier"/>
+            </params>
+            <resultGeneration useMethodTag="app_packagemanager_negative_scenario_validation" expectedValues="ERROR_UNKNOWN_KEY,ERROR_NOT_SUPPORTED,ERROR_GENERAL"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 57 -->
+    <testCase testCaseId="PM_57" testCaseName="AppPackageManager_SetPackageSpecifier_EmptyPackageSpecifier" desc="Verify setPackageSpecifier handles empty packageSpecifier">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Set_Package_Specifier_Empty_Specifier" method="Set_Package_Specifier">
+            <params>
+                <param tag="packageId" useConfigFile="true" key="PACKAGEMANAGER_APPLICATION_NAME"/>
+                <param tag="packageSpecifier" value=""/>
+            </params>
+            <resultGeneration useMethodTag="app_packagemanager_negative_scenario_validation" expectedValues="ERROR_GENERAL,ERROR_NOT_SUPPORTED,ERROR_UNKNOWN_KEY"/>
+        </testStep>
+    </testCase>
+
     <pluginPostRequisite>
         <!-- PluginPostRequisite 1 -->
         <postrequisite requisiteId="1" requisiteName="Uninstall_Package">

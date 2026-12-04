@@ -12,6 +12,7 @@ RDKV_CERT_AVS_Monitor
    - [Monitor_ActivateDeactivate_Event_Test](#monitor_activatedeactivate_event_test)
    - [Monitor_ActivateDeactivate_All_Event_Test](#monitor_activatedeactivate_all_event_test)
    - [Monitor_Restartlimits_Info_Error](#monitor_restartlimits_info_error)
+   - [Monitor_Action_Event_Test](#monitor_action_event_test)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -198,6 +199,24 @@ Verify that the restartlimits method returns an error when the plugin is in a de
 | 5 | Activate monitor plugin | Invoke activate on Controller with callsign: "Monitor"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.activate", "params": {"callsign": "Monitor"}}' http://127.0.0.1:9998/jsonrpc` | Confirm that the feature is enabled successfully |
 | 6 | Check state change event | Listen for Event_Controller_State_Changed event and wait up to 2 second(s) | Verify that the `statechange` event is received for callsign `monitor` with state `"activated"` |
 | 7 | Check plugin active status | Invoke status on Controller for Monitor<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.status@Monitor"}' http://127.0.0.1:9998/jsonrpc` | Verify plugin state is activated |
+
+---
+
+<a id="monitor_action_event_test"></a>
+### TestCase Name
+Monitor_Action_Event_Test
+
+### TestCase ID
+MN_07
+
+### TestCase Objective
+Validates the action event (action, callsign, reason) emitted by the Monitor for a watched service. Requires a watched service to hit its memory/restart limit during the listening window
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Listen for event action event | Listen for `Event_Action` event and wait up to 10 second(s) | Ensure the `action` event is received with `action` as one of `Activate,Deactivate,StoppedRestarting` and non-null `callsign` and `reason` |
 
 ## Plugin Post-conditions
 

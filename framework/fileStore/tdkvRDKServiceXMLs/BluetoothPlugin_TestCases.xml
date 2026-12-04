@@ -69,6 +69,15 @@
             <event pluginName="Bluetooth" eventName="Event_On_Discovered_Device" />  
             <event pluginName="Bluetooth" eventName="Event_On_Status_Changed" />
 	    <event pluginName="Bluetooth" eventName="Event_On_Request_Failed" />
+	    <event pluginName="Bluetooth" eventName="Event_On_Device_Media_Status" />
+	    <event pluginName="Bluetooth" eventName="Event_On_Connection_Request" />
+	    <event pluginName="Bluetooth" eventName="Event_On_Pairing_Request" />
+	    <event pluginName="Bluetooth" eventName="Event_On_Playback_Request" />
+	    <event pluginName="Bluetooth" eventName="Event_On_Playback_Change" />
+	    <event pluginName="Bluetooth" eventName="Event_On_Playback_New_Track" />
+	    <event pluginName="Bluetooth" eventName="Event_On_Playback_Progress" />
+	    <event pluginName="Bluetooth" eventName="Event_On_Device_Found" />
+	    <event pluginName="Bluetooth" eventName="Event_On_Device_Lost" />
 	    <event pluginName="Controller" eventName="Event_Controller_State_Changed"/>
 	    <event pluginName="Controller" eventName="Event_Controller_All" />
           </prerequisite>
@@ -1604,6 +1613,366 @@
                  <resultGeneration useMethodTag="controller_get_plugin_state" arguments="check_status,org.rdk.Bluetooth" expectedValues="activated"/>
             </testStep>
     	</testCase>
+
+	<!-- Test case 18 -->
+	<testCase testCaseId="BT_18" testCaseName="Bluetooth_Disable_Enable_Stack" desc="Disables and re-enables the Bluetooth stack">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Disable_Bluetooth_Stack" method="Disable_Stack">
+	        <resultGeneration useMethodTag="bluetooth_set_operation" />
+	    </testStep>
+	    <testStep testStepId="2" name="Enable_Bluetooth_Stack" method="Enable_Stack">
+	        <resultGeneration useMethodTag="bluetooth_set_operation" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 19 -->
+	<testCase testCaseId="BT_19" testCaseName="Bluetooth_Enable_Stack" desc="Enables the Bluetooth stack">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Enable_Bluetooth_Stack" method="Enable_Stack">
+	        <resultGeneration useMethodTag="bluetooth_set_operation" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 20 -->
+	<testCase testCaseId="BT_20" testCaseName="Bluetooth_Get_Audio_Info_Valid_DeviceID" desc="Gets audio track info for a connected source device (needs a connected device)">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Get_Audio_Info" method="Get_Audio_Info">
+	        <params>
+	            <param tag="deviceID" value="61579454946360" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_get_info_validation" arguments="trackInfo" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 21 -->
+	<testCase testCaseId="BT_21" testCaseName="Bluetooth_Get_Audio_Info_Empty_DeviceID" desc="Get audio info with empty deviceID">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Get_Audio_Info_Empty" method="Get_Audio_Info">
+	        <params>
+	            <param tag="deviceID" value="" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 22 -->
+	<testCase testCaseId="BT_22" testCaseName="Bluetooth_Get_Audio_Info_Invalid_DeviceID" desc="Get audio info with an unknown deviceID">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Get_Audio_Info_Invalid" method="Get_Audio_Info">
+	        <params>
+	            <param tag="deviceID" value="INVALID_DEVICE" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 23 -->
+	<testCase testCaseId="BT_23" testCaseName="Bluetooth_Get_Device_Volume_Mute_Info_Valid" desc="Gets volume and mute info of a connected device (needs a connected device)">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Get_Device_Volume_Mute_Info" method="Get_Device_Volume_Mute_Info">
+	        <params>
+	            <param tag="deviceID" value="61579454946360" />
+	            <param tag="deviceProfile" value="SMARTPHONE" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_get_info_validation" arguments="volumeInfo" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 24 -->
+	<testCase testCaseId="BT_24" testCaseName="Bluetooth_Get_Device_Volume_Mute_Info_Empty_DeviceID" desc="Get volume info with empty deviceID">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Get_Device_Volume_Mute_Info_Empty_ID" method="Get_Device_Volume_Mute_Info">
+	        <params>
+	            <param tag="deviceID" value="" />
+	            <param tag="deviceProfile" value="SMARTPHONE" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 25 -->
+	<testCase testCaseId="BT_25" testCaseName="Bluetooth_Get_Device_Volume_Mute_Info_Invalid_Profile" desc="Get volume info with invalid deviceProfile">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Get_Device_Volume_Mute_Info_Invalid_Profile" method="Get_Device_Volume_Mute_Info">
+	        <params>
+	            <param tag="deviceID" value="61579454946360" />
+	            <param tag="deviceProfile" value="INVALID_PROFILE" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 26 -->
+	<testCase testCaseId="BT_26" testCaseName="Bluetooth_Set_Device_Volume_Mute_Info_Valid" desc="Sets volume and mute on a connected device and checks onDeviceMediaStatus (needs a connected device)">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Set_Device_Volume_Mute_Info" method="Set_Device_Volume_Mute_Info">
+	        <params>
+	            <param tag="deviceID" value="61579454946360" />
+	            <param tag="deviceProfile" value="SMARTPHONE" />
+	            <param tag="volume" value="50" />
+	            <param tag="mute" value="1" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_set_operation" />
+	    </testStep>
+	    <testStep testStepId="2" name="Check_On_Device_Media_Status_Event" event="Event_On_Device_Media_Status" action="eventListener" delay="3">
+	        <resultGeneration useMethodTag="bluetooth_check_device_media_status_event" expectedValues="61579454946360" />
+	    </testStep>
+	    <testStep testStepId="3" name="Restore_Device_Volume_Mute_Info" method="Set_Device_Volume_Mute_Info">
+	        <params>
+	            <param tag="deviceID" value="61579454946360" />
+	            <param tag="deviceProfile" value="SMARTPHONE" />
+	            <param tag="volume" value="50" />
+	            <param tag="mute" value="0" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_set_operation" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 27 -->
+	<testCase testCaseId="BT_27" testCaseName="Bluetooth_Set_Device_Volume_Mute_Info_Empty_DeviceID" desc="Set volume info with empty deviceID">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Set_Device_Volume_Mute_Info_Empty_ID" method="Set_Device_Volume_Mute_Info">
+	        <params>
+	            <param tag="deviceID" value="" />
+	            <param tag="deviceProfile" value="SMARTPHONE" />
+	            <param tag="volume" value="50" />
+	            <param tag="mute" value="1" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 28 -->
+	<testCase testCaseId="BT_28" testCaseName="Bluetooth_Set_Device_Volume_Mute_Info_Volume_Out_Of_Range" desc="Set volume above the documented maximum of 255">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Set_Device_Volume_Above_Max" method="Set_Device_Volume_Mute_Info">
+	        <params>
+	            <param tag="deviceID" value="61579454946360" />
+	            <param tag="deviceProfile" value="SMARTPHONE" />
+	            <param tag="volume" value="1000" />
+	            <param tag="mute" value="0" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 29 -->
+	<testCase testCaseId="BT_29" testCaseName="Bluetooth_Respond_To_Event_Valid" desc="Responds ACCEPTED to a pairing request (needs a pending request from a remote device)">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Respond_To_Event" method="Respond_To_Event">
+	        <params>
+	            <param tag="deviceID" value="61579454946360" />
+	            <param tag="eventType" value="onPairingRequest" />
+	            <param tag="responseValue" value="ACCEPTED" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_set_operation" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 30 -->
+	<testCase testCaseId="BT_30" testCaseName="Bluetooth_Respond_To_Event_Invalid_Response" desc="Respond with an invalid responseValue">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Respond_To_Event_Invalid_Response" method="Respond_To_Event">
+	        <params>
+	            <param tag="deviceID" value="61579454946360" />
+	            <param tag="eventType" value="onPairingRequest" />
+	            <param tag="responseValue" value="INVALID_VALUE" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 31 -->
+	<testCase testCaseId="BT_31" testCaseName="Bluetooth_Respond_To_Event_Empty_DeviceID" desc="Respond with empty deviceID">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Respond_To_Event_Empty_ID" method="Respond_To_Event">
+	        <params>
+	            <param tag="deviceID" value="" />
+	            <param tag="eventType" value="onPairingRequest" />
+	            <param tag="responseValue" value="ACCEPTED" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 32 -->
+	<testCase testCaseId="BT_32" testCaseName="Bluetooth_Send_Audio_Playback_Command_Loop" desc="Sends each documented playback command to a connected source (needs a connected device)">
+	    <testCaseInfo testCaseType="loop" />
+	    <testStep testStepId="1" name="Send_Playback_Commands" testStepType="loop">
+	        <subtestStep subtestStepId="1" name="Send_Audio_Playback_Command" method="Send_Audio_Playback_Command">
+	            <params>
+	                <param tag="deviceID" value="61579454946360" />
+	                <param tag="command" value="PLAY,PAUSE,RESUME,STOP,SKIP_NEXT,SKIP_PREV,RESTART,MUTE,UNMUTE,VOLUME_UP,VOLUME_DOWN" iteration="true" />
+	            </params>
+	            <resultGeneration useMethodTag="bluetooth_set_operation" />
+	        </subtestStep>
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 33 -->
+	<testCase testCaseId="BT_33" testCaseName="Bluetooth_Send_Audio_Playback_Command_Invalid_Command" desc="Send an invalid playback command">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Send_Audio_Playback_Command_Invalid" method="Send_Audio_Playback_Command">
+	        <params>
+	            <param tag="deviceID" value="61579454946360" />
+	            <param tag="command" value="INVALID_COMMAND" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 34 -->
+	<testCase testCaseId="BT_34" testCaseName="Bluetooth_Send_Audio_Playback_Command_Empty_DeviceID" desc="Send playback command with empty deviceID">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Send_Audio_Playback_Command_Empty_ID" method="Send_Audio_Playback_Command">
+	        <params>
+	            <param tag="deviceID" value="" />
+	            <param tag="command" value="PLAY" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 35 -->
+	<testCase testCaseId="BT_35" testCaseName="Bluetooth_Set_Audio_Stream_Loop" desc="Sets PRIMARY and AUXILIARY audio stream on a connected device (needs a connected device)">
+	    <testCaseInfo testCaseType="loop" />
+	    <testStep testStepId="1" name="Set_Audio_Streams" testStepType="loop">
+	        <subtestStep subtestStepId="1" name="Set_Audio_Stream" method="Set_Audio_Stream">
+	            <params>
+	                <param tag="deviceID" value="61579454946360" />
+	                <param tag="audioStreamName" value="PRIMARY,AUXILIARY" iteration="true" />
+	            </params>
+	            <resultGeneration useMethodTag="bluetooth_set_operation" />
+	        </subtestStep>
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 36 -->
+	<testCase testCaseId="BT_36" testCaseName="Bluetooth_Set_Audio_Stream_Invalid_Stream" desc="Set audio stream with an invalid audioStreamName">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Set_Audio_Stream_Invalid" method="Set_Audio_Stream">
+	        <params>
+	            <param tag="deviceID" value="61579454946360" />
+	            <param tag="audioStreamName" value="INVALID_STREAM" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 37 -->
+	<testCase testCaseId="BT_37" testCaseName="Bluetooth_Set_Audio_Stream_Empty_DeviceID" desc="Set audio stream with empty deviceID">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Set_Audio_Stream_Empty_ID" method="Set_Audio_Stream">
+	        <params>
+	            <param tag="deviceID" value="" />
+	            <param tag="audioStreamName" value="PRIMARY" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 38 -->
+	<testCase testCaseId="BT_38" testCaseName="Bluetooth_On_Connection_Request_Event" desc="Waits for onConnectionRequest from a remote device (needs a remote device to initiate a connection)">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Check_On_Connection_Request_Event" event="Event_On_Connection_Request" action="eventListener" delay="30">
+	        <resultGeneration useMethodTag="bluetooth_check_device_event" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 39 -->
+	<testCase testCaseId="BT_39" testCaseName="Bluetooth_On_Device_Found_Event" desc="Waits for onDeviceFound (needs a device to appear in range)">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Check_On_Device_Found_Event" event="Event_On_Device_Found" action="eventListener" delay="30">
+	        <resultGeneration useMethodTag="bluetooth_check_device_event" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 40 -->
+	<testCase testCaseId="BT_40" testCaseName="Bluetooth_On_Device_Lost_Event" desc="Waits for onDeviceLost (needs a device to leave range)">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Check_On_Device_Lost_Event" event="Event_On_Device_Lost" action="eventListener" delay="30">
+	        <resultGeneration useMethodTag="bluetooth_check_device_event" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 41 -->
+	<testCase testCaseId="BT_41" testCaseName="Bluetooth_On_Discovered_Device_Event_Scan" desc="Starts a scan and waits for onDiscoveredDevice (needs a discoverable device nearby)">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Start_Scan" method="Start_Scan">
+	        <params>
+	            <param tag="timeout" useDefault="true" />
+	            <param tag="profile" value="LOUDSPEAKER" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_validate_startscan" />
+	    </testStep>
+	    <testStep testStepId="2" name="Check_On_Discovered_Device_Event" event="Event_On_Discovered_Device" action="eventListener" delay="20">
+	        <resultGeneration useMethodTag="bluetooth_check_device_event" />
+	    </testStep>
+	    <testStep testStepId="3" name="Stop_Scan" method="Stop_Scan">
+	        <resultGeneration useMethodTag="bluetooth_set_operation" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 42 -->
+	<testCase testCaseId="BT_42" testCaseName="Bluetooth_On_Pairing_Request_Event" desc="Waits for onPairingRequest from a remote device (needs a remote device to initiate pairing)">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Check_On_Pairing_Request_Event" event="Event_On_Pairing_Request" action="eventListener" delay="30">
+	        <resultGeneration useMethodTag="bluetooth_check_device_event" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 43 -->
+	<testCase testCaseId="BT_43" testCaseName="Bluetooth_On_Playback_Change_Event" desc="Sends a playback command and waits for onPlaybackChange (needs a connected source device)">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Send_Audio_Playback_Command" method="Send_Audio_Playback_Command">
+	        <params>
+	            <param tag="deviceID" value="61579454946360" />
+	            <param tag="command" value="PLAY" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_set_operation" />
+	    </testStep>
+	    <testStep testStepId="2" name="Check_On_Playback_Change_Event" event="Event_On_Playback_Change" action="eventListener" delay="10">
+	        <resultGeneration useMethodTag="bluetooth_check_device_event" expectedValues="61579454946360" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 44 -->
+	<testCase testCaseId="BT_44" testCaseName="Bluetooth_On_Playback_New_Track_Event" desc="Sends a playback command and waits for onPlaybackNewTrack (needs a connected source device)">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Send_Audio_Playback_Command" method="Send_Audio_Playback_Command">
+	        <params>
+	            <param tag="deviceID" value="61579454946360" />
+	            <param tag="command" value="PLAY" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_set_operation" />
+	    </testStep>
+	    <testStep testStepId="2" name="Check_On_Playback_New_Track_Event" event="Event_On_Playback_New_Track" action="eventListener" delay="10">
+	        <resultGeneration useMethodTag="bluetooth_check_device_event" expectedValues="61579454946360" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 45 -->
+	<testCase testCaseId="BT_45" testCaseName="Bluetooth_On_Playback_Progress_Event" desc="Sends a playback command and waits for onPlaybackProgress (needs a connected source device)">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Send_Audio_Playback_Command" method="Send_Audio_Playback_Command">
+	        <params>
+	            <param tag="deviceID" value="61579454946360" />
+	            <param tag="command" value="PLAY" />
+	        </params>
+	        <resultGeneration useMethodTag="bluetooth_set_operation" />
+	    </testStep>
+	    <testStep testStepId="2" name="Check_On_Playback_Progress_Event" event="Event_On_Playback_Progress" action="eventListener" delay="10">
+	        <resultGeneration useMethodTag="bluetooth_check_device_event" expectedValues="61579454946360" />
+	    </testStep>
+	</testCase>
+
+	<!-- Test case 46 -->
+	<testCase testCaseId="BT_46" testCaseName="Bluetooth_On_Playback_Request_Event" desc="Waits for onPlaybackRequest from a remote device (needs a remote device to request playback)">
+	    <testCaseInfo testCaseType="direct" />
+	    <testStep testStepId="1" name="Check_On_Playback_Request_Event" event="Event_On_Playback_Request" action="eventListener" delay="30">
+	        <resultGeneration useMethodTag="bluetooth_check_device_event" />
+	    </testStep>
+	</testCase>
 
 	<pluginPostRequisite>
           <postrequisite requisiteId="1" requisiteName="Bluetooth_Stack_Disable">

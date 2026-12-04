@@ -98,6 +98,19 @@ RDKV_CERT_AVS_NetworkManager
    - [NetworkManager_SetInterfaceState_Error](#networkmanager_setinterfacestate_error)
    - [NetworkManager_StopWiFiScan_Error](#networkmanager_stopwifiscan_error)
    - [NetworkManager_WiFiDisconnect_Error](#networkmanager_wifidisconnect_error)
+   - [NetworkManager_Get_Captive_Portal_URI](#networkmanager_get_captive_portal_uri)
+   - [NetworkManager_Get_WiFi_Signal_Quality](#networkmanager_get_wifi_signal_quality)
+   - [NetworkManager_Start_WPS_PBC](#networkmanager_start_wps_pbc)
+   - [NetworkManager_Start_WPS_PIN](#networkmanager_start_wps_pin)
+   - [NetworkManager_Start_WPS_Serialized_PIN](#networkmanager_start_wps_serialized_pin)
+   - [NetworkManager_Stop_WPS](#networkmanager_stop_wps)
+   - [NetworkManager_On_Active_Interface_Change_Event](#networkmanager_on_active_interface_change_event)
+   - [NetworkManager_On_Internet_Status_Change_Event](#networkmanager_on_internet_status_change_event)
+   - [NetworkManager_On_IP_Address_Change_Event](#networkmanager_on_ip_address_change_event)
+   - [NetworkManager_On_Route_Change_Event](#networkmanager_on_route_change_event)
+   - [NetworkManager_On_WiFi_Signal_Quality_Change_Event](#networkmanager_on_wifi_signal_quality_change_event)
+   - [NetworkManager_Start_WPS_With_Invalid_Method](#networkmanager_start_wps_with_invalid_method)
+   - [NetworkManager_Start_WPS_PIN_Without_Pin](#networkmanager_start_wps_pin_without_pin)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -2321,6 +2334,257 @@ Checks the primary interface after the device has been put in sleep mode and the
 | --- | --- | --- | --- |
 | 1 | Check power state | Get Power State from System<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.System.1.getPowerState"}' http://127.0.0.1:9998/jsonrpc` | Verify that the power state is returned successfully |
 | 2 | Set power state | *(Conditional statement executed only if previous step condition is met)*<br>Set Power State on System<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.System.1.setPowerState", "params": {"standbyReason": "<value>", "powerState": "ON"}}' http://127.0.0.1:9998/jsonrpc` | Confirm that the power state is set successfully |
+
+---
+
+<a id="networkmanager_get_captive_portal_uri"></a>
+### TestCase Name
+NetworkManager_Get_Captive_Portal_URI
+
+### TestCase ID
+NM_93
+
+### TestCase Objective
+Check GetCaptivePortalURI returns success with a uri field
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get captive portal u r i | Invoke GetCaptivePortalURI on org.rdk.NetworkManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.GetCaptivePortalURI"}' http://127.0.0.1:9998/jsonrpc` | Verify that the API call succeeds and the captive portal `uri` is returned without an error |
+
+---
+
+<a id="networkmanager_get_wifi_signal_quality"></a>
+### TestCase Name
+NetworkManager_Get_WiFi_Signal_Quality
+
+### TestCase ID
+NM_94
+
+### TestCase Objective
+Check GetWiFiSignalQuality returns a valid quality for the connected SSID
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get WiFi signal quality | Invoke GetWiFiSignalQuality on org.rdk.NetworkManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.GetWiFiSignalQuality"}' http://127.0.0.1:9998/jsonrpc` | Verify that the API call succeeds and `quality` is one of `excellent`, `good`, `fair`, `weak` or `disconnected` |
+
+---
+
+<a id="networkmanager_start_wps_pbc"></a>
+### TestCase Name
+NetworkManager_Start_WPS_PBC
+
+### TestCase ID
+NM_95
+
+### TestCase Objective
+Check StartWPS with PBC method succeeds
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Start w p s | Invoke StartWPS on org.rdk.NetworkManager with method: "PBC"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.StartWPS", "params": {"method": "PBC"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that w p s is launched successfully |
+| 2 | Stop w p s | Invoke StopWPS on org.rdk.NetworkManager (wait 3 second(s) before invoking)<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.StopWPS"}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that w p s is stopped successfully |
+
+---
+
+<a id="networkmanager_start_wps_pin"></a>
+### TestCase Name
+NetworkManager_Start_WPS_PIN
+
+### TestCase ID
+NM_96
+
+### TestCase Objective
+Check StartWPS with PIN method and an 8 digit pin succeeds
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Start w p s | Invoke StartWPS on org.rdk.NetworkManager with method: "PIN", pin: 12345670<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.StartWPS", "params": {"method": "PIN", "pin": 12345670}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that w p s is launched successfully |
+| 2 | Stop w p s | Invoke StopWPS on org.rdk.NetworkManager (wait 3 second(s) before invoking)<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.StopWPS"}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that w p s is stopped successfully |
+
+---
+
+<a id="networkmanager_start_wps_serialized_pin"></a>
+### TestCase Name
+NetworkManager_Start_WPS_Serialized_PIN
+
+### TestCase ID
+NM_97
+
+### TestCase Objective
+Check StartWPS with SERIALIZED_PIN method succeeds
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Start w p s | Invoke StartWPS on org.rdk.NetworkManager with method: "SERIALIZED_PIN"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.StartWPS", "params": {"method": "SERIALIZED_PIN"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that w p s is launched successfully |
+| 2 | Stop w p s | Invoke StopWPS on org.rdk.NetworkManager (wait 3 second(s) before invoking)<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.StopWPS"}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that w p s is stopped successfully |
+
+---
+
+<a id="networkmanager_stop_wps"></a>
+### TestCase Name
+NetworkManager_Stop_WPS
+
+### TestCase ID
+NM_98
+
+### TestCase Objective
+Check StopWPS succeeds after WPS was started
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Start w p s | Invoke StartWPS on org.rdk.NetworkManager with method: "PBC"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.StartWPS", "params": {"method": "PBC"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that w p s is launched successfully |
+| 2 | Stop w p s | Invoke StopWPS on org.rdk.NetworkManager (wait 2 second(s) before invoking)<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.StopWPS"}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that w p s is stopped successfully |
+
+---
+
+<a id="networkmanager_on_active_interface_change_event"></a>
+### TestCase Name
+NetworkManager_On_Active_Interface_Change_Event
+
+### TestCase ID
+NM_99
+
+### TestCase Objective
+Check onActiveInterfaceChange is fired when the interface state is toggled (needs device with ethernet and wifi; payload validated, trigger is device dependent)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get interface state | Invoke GetInterfaceState on org.rdk.NetworkManager with interface: "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.GetInterfaceState", "params": {"interface": "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and `enabled` state returned |
+| 2 | Set interface state | Invoke SetInterfaceState on org.rdk.NetworkManager with interface: "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>", enabled: "<result_step_1>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.SetInterfaceState", "params": {"interface": "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>", "enabled": "<result_step_1>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that interface state is set successfully |
+| 3 | Listen for active interface change event | Listen for `Event_On_Active_Interface_Change` event and wait up to 10 second(s) | Verify that the `onactiveinterfacechangeEvent` event is received and validated |
+| 4 | Get interface state | Invoke GetInterfaceState on org.rdk.NetworkManager with interface: "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.GetInterfaceState", "params": {"interface": "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and `enabled` state matches toggled value from step 1 |
+
+---
+
+<a id="networkmanager_on_internet_status_change_event"></a>
+### TestCase Name
+NetworkManager_On_Internet_Status_Change_Event
+
+### TestCase ID
+NM_100
+
+### TestCase Objective
+Check onInternetStatusChange is fired when the interface state is toggled (trigger is device dependent)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get interface state | Invoke GetInterfaceState on org.rdk.NetworkManager with interface: "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.GetInterfaceState", "params": {"interface": "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and `enabled` state returned |
+| 2 | Set interface state | Invoke SetInterfaceState on org.rdk.NetworkManager with interface: "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>", enabled: "<result_step_1>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.SetInterfaceState", "params": {"interface": "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>", "enabled": "<result_step_1>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that interface state is set successfully |
+| 3 | Listen for Internet status change event | Listen for `Event_On_Internet_Status_Change` event and wait up to 10 second(s) | Ensure the `onInternetStatusChange` event is received and the connectivity status is validated |
+| 4 | Get interface state | Invoke GetInterfaceState on org.rdk.NetworkManager with interface: "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.GetInterfaceState", "params": {"interface": "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and `enabled` state matches toggled value from step 1 |
+
+---
+
+<a id="networkmanager_on_ip_address_change_event"></a>
+### TestCase Name
+NetworkManager_On_IP_Address_Change_Event
+
+### TestCase ID
+NM_101
+
+### TestCase Objective
+Check onIPAddressChange is fired when the interface state is toggled (trigger is device dependent)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get interface state | Invoke GetInterfaceState on org.rdk.NetworkManager with interface: "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.GetInterfaceState", "params": {"interface": "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and `enabled` state returned |
+| 2 | Set interface state | Invoke SetInterfaceState on org.rdk.NetworkManager with interface: "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>", enabled: "<result_step_1>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.SetInterfaceState", "params": {"interface": "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>", "enabled": "<result_step_1>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that interface state is set successfully |
+| 3 | Listen for IP address change event | Listen for `Event_On_IP_Address_Change` event and wait up to 10 second(s) | API should return `success`: `true` and IP address information returned |
+| 4 | Get interface state | Invoke GetInterfaceState on org.rdk.NetworkManager with interface: "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.GetInterfaceState", "params": {"interface": "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and `enabled` state matches toggled value from step 1 |
+
+---
+
+<a id="networkmanager_on_route_change_event"></a>
+### TestCase Name
+NetworkManager_On_Route_Change_Event
+
+### TestCase ID
+NM_102
+
+### TestCase Objective
+Check onRouteChange is fired when the interface state is toggled (trigger is device dependent)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get interface state | Invoke GetInterfaceState on org.rdk.NetworkManager with interface: "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.GetInterfaceState", "params": {"interface": "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and `enabled` state returned |
+| 2 | Set interface state | Invoke SetInterfaceState on org.rdk.NetworkManager with interface: "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>", enabled: "<result_step_1>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.SetInterfaceState", "params": {"interface": "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>", "enabled": "<result_step_1>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that interface state is set successfully |
+| 3 | Listen for route change event | Listen for `Event_On_Route_Change` event and wait up to 10 second(s) | Verify that the `onroutechangeEvent` event is received and validated |
+| 4 | Get interface state | Invoke GetInterfaceState on org.rdk.NetworkManager with interface: "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.GetInterfaceState", "params": {"interface": "<NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and `enabled` state matches toggled value from step 1 |
+
+---
+
+<a id="networkmanager_on_wifi_signal_quality_change_event"></a>
+### TestCase Name
+NetworkManager_On_WiFi_Signal_Quality_Change_Event
+
+### TestCase ID
+NM_103
+
+### TestCase Objective
+Check onWiFiSignalQualityChange payload after querying signal quality while connected to WiFi (event is raised by the device monitor; requires an active WiFi connection)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get WiFi signal quality | Invoke GetWiFiSignalQuality on org.rdk.NetworkManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.GetWiFiSignalQuality"}' http://127.0.0.1:9998/jsonrpc` | Verify that the API call succeeds and `quality` is one of `excellent`, `good`, `fair`, `weak` or `disconnected` |
+| 2 | Listen for WiFi signal quality change event | Listen for `Event_On_WiFi_Signal_Quality_Change` event and wait up to 30 second(s) | Verify that the `onwifisignalqualitychangeEvent` event is received and validated |
+
+---
+
+<a id="networkmanager_start_wps_with_invalid_method"></a>
+### TestCase Name
+NetworkManager_Start_WPS_With_Invalid_Method
+
+### TestCase ID
+NM_104
+
+### TestCase Objective
+Check StartWPS returns an error when the method parameter is not PBC, PIN or SERIALIZED_PIN
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Start w p s | Invoke StartWPS on org.rdk.NetworkManager with method: "INVALID"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.StartWPS", "params": {"method": "INVALID"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `false` (expected error response for invalid input) |
+
+---
+
+<a id="networkmanager_start_wps_pin_without_pin"></a>
+### TestCase Name
+NetworkManager_Start_WPS_PIN_Without_Pin
+
+### TestCase ID
+NM_105
+
+### TestCase Objective
+Check StartWPS returns an error when method is PIN and the pin parameter is not provided
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Start w p s | Invoke StartWPS on org.rdk.NetworkManager with method: "PIN"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.NetworkManager.1.StartWPS", "params": {"method": "PIN"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `false` (expected error response for invalid input) |
 
 ## Plugin Post-conditions
 

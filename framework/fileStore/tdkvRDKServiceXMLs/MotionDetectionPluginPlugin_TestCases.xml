@@ -1,0 +1,671 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ If not stated otherwise in this file or this component's Licenses.txt file the
+ following copyright and licenses apply:
+ Copyright 2026 RDK Management
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+ http://www.apache.org/licenses/LICENSE-2.0
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+<testPlugin pluginName="MotionDetection" pluginVersion="1">
+    <pluginPreRequisite>
+        <prerequisite requisiteId="1" requisiteName="Activate_MotionDetection_Plugin">
+            <testStep testStepId="1" name="Check_PluginActive_Status" method="Get_Plugin_Status" saveResult="true" pluginName="Controller">
+                <params>
+                    <param tag="plugin" value="org.rdk.MotionDetection" indexOnly="true" />
+                </params>
+                <resultGeneration useMethodTag="controller_get_plugin_state" arguments="check_status,org.rdk.MotionDetection" />
+            </testStep>
+            <testStep testStepId="2" name="Activate_Plugin" method="Activate_Plugin" pluginName="Controller">
+                <conditionalExecution enable="true" Id="1" useMethodTag="controller_get_plugin_state" arguments="isDeactivated,org.rdk.MotionDetection" />
+                <params>
+                    <param tag="callsign" value="org.rdk.MotionDetection" />
+                </params>
+            </testStep>
+            <testStep testStepId="3" name="Check_PluginActive_Status" method="Get_Plugin_Status" pluginName="Controller">
+                <conditionalExecution enable="true" Id="1" useMethodTag="controller_get_plugin_state" arguments="isDeactivated,org.rdk.MotionDetection" />
+                <params>
+                    <param tag="plugin" value="org.rdk.MotionDetection" indexOnly="true" />
+                </params>
+                <resultGeneration useMethodTag="controller_get_plugin_state" arguments="check_status,org.rdk.MotionDetection" expectedValues="activated" />
+            </testStep>
+        </prerequisite>
+        <!-- Event Registration -->
+        <prerequisite requisiteId="2" requisiteName="Register_And_Listen_Events" type="eventRegister" trace="false">
+            <event pluginName="MotionDetection" eventName="Event_On_Motion_Event" />
+        </prerequisite>
+    </pluginPreRequisite>
+
+    <!-- MotionDetection L1 Testcases -->
+
+    <!-- Test case 01 -->
+    <testCase testCaseId="MD_01" testCaseName="MotionDetection_Arm_Mode_Loop" desc="Arms the motion detector FP_MD for each documented mode (0, 1)">
+        <testCaseInfo testCaseType="loop" />
+        <testStep testStepId="1" name="Arm_All_Modes" testStepType="loop">
+            <subtestStep subtestStepId="1" name="Arm" method="Arm">
+                <params>
+                    <param tag="index" value="FP_MD" />
+                    <param tag="mode" value="0,1" iteration="true" />
+                </params>
+                <resultGeneration useMethodTag="motiondetection_set_operation" />
+            </subtestStep>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 02 -->
+    <testCase testCaseId="MD_02" testCaseName="MotionDetection_Disarm_Valid_Params" desc="Disarms the motion detector FP_MD">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Disarm" method="Disarm">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_set_operation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 03 -->
+    <testCase testCaseId="MD_03" testCaseName="MotionDetection_Get_Last_Motion_Event_Elapsed_Time_Valid_Params" desc="Gets the elapsed time since the last motion event for FP_MD">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Last_Motion_Event_Elapsed_Time" method="Get_Last_Motion_Event_Elapsed_Time">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_get_elapsed_time" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 04 -->
+    <testCase testCaseId="MD_04" testCaseName="MotionDetection_Get_Motion_Detectors" desc="Gets the list of available motion detectors">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Motion_Detectors" method="Get_Motion_Detectors">
+            <resultGeneration useMethodTag="motiondetection_get_detectors" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 05 -->
+    <testCase testCaseId="MD_05" testCaseName="MotionDetection_Get_Motion_Events_Active_Period" desc="Gets the configured motion events active period">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Motion_Events_Active_Period" method="Get_Motion_Events_Active_Period">
+            <resultGeneration useMethodTag="motiondetection_get_active_period" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 06 -->
+    <testCase testCaseId="MD_06" testCaseName="MotionDetection_Get_No_Motion_Period_Valid_Params" desc="Gets the no-motion period for FP_MD">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_No_Motion_Period" method="Get_No_Motion_Period">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_get_no_motion_period" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 07 -->
+    <testCase testCaseId="MD_07" testCaseName="MotionDetection_Get_Sensitivity_Valid_Params" desc="Gets the sensitivity configuration for FP_MD">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Sensitivity" method="Get_Sensitivity">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_get_sensitivity" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 08 -->
+    <testCase testCaseId="MD_08" testCaseName="MotionDetection_Is_Armed_Valid_Params" desc="Checks whether FP_MD is armed">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Is_Armed" method="Is_Armed">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_check_armed" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 09 -->
+    <testCase testCaseId="MD_09" testCaseName="MotionDetection_Set_Motion_Events_Active_Period_Valid_Params" desc="Sets the active period for FP_MD using documented example values">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Motion_Events_Active_Period" method="Set_Motion_Events_Active_Period">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="nowTime" value="1234" />
+                <param tag="startTime" value="21600" />
+                <param tag="endTime" value="71000" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_set_operation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 10 -->
+    <testCase testCaseId="MD_10" testCaseName="MotionDetection_Set_No_Motion_Period_Valid_Params" desc="Sets the no-motion period for FP_MD to 1800 seconds">
+        <testCaseInfo testCaseType="setandget" revert="true" />
+        <testStep testStepId="1" name="Get_No_Motion_Period" method="Get_No_Motion_Period" saveResult="true" revertGet="yes">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_get_no_motion_period" />
+        </testStep>
+        <testStep testStepId="2" name="Set_No_Motion_Period" method="Set_No_Motion_Period" revertSet="yes">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="period" value="1800" revertParam="yes" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_set_operation" />
+        </testStep>
+        <testStep testStepId="3" name="Get_No_Motion_Period" method="Get_No_Motion_Period" revertFlag="yes">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_get_no_motion_period" expectedValues="1800" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 11 -->
+    <testCase testCaseId="MD_11" testCaseName="MotionDetection_Set_Sensitivity_Valid_Params" desc="Sets the sensitivity name of FP_MD to the documented example value low">
+        <testCaseInfo testCaseType="setandget" revert="true" />
+        <testStep testStepId="1" name="Get_Sensitivity" method="Get_Sensitivity" saveResult="true" revertGet="yes">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_get_sensitivity" />
+        </testStep>
+        <testStep testStepId="2" name="Set_Sensitivity" method="Set_Sensitivity" revertSet="yes">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="name" value="low" revertParam="yes" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_set_operation" />
+        </testStep>
+        <testStep testStepId="3" name="Get_Sensitivity" method="Get_Sensitivity" revertFlag="yes">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_get_sensitivity" expectedValues="low" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 12 -->
+    <testCase testCaseId="MD_12" testCaseName="MotionDetection_Arm_Invalid_Mode" desc="Arms with an unsupported mode value">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Arm_Invalid_Mode" method="Arm">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="mode" value="INVALID_VALUE" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 13 -->
+    <testCase testCaseId="MD_13" testCaseName="MotionDetection_Arm_Empty_Mode" desc="Arms with an empty mode value">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Arm_Empty_Mode" method="Arm">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="mode" value="" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 14 -->
+    <testCase testCaseId="MD_14" testCaseName="MotionDetection_Arm_Numeric_Mode" desc="Arms with an out-of-range numeric mode value">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Arm_Numeric_Mode" method="Arm">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="mode" value="123" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 15 -->
+    <testCase testCaseId="MD_15" testCaseName="MotionDetection_Arm_Special_Chars_Mode" desc="Arms with special characters as mode">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Arm_Special_Chars_Mode" method="Arm">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="mode" value="()^*!" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 16 -->
+    <testCase testCaseId="MD_16" testCaseName="MotionDetection_Arm_Without_Mode" desc="Arms without the mode parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Arm_Without_Mode" method="Arm">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 17 -->
+    <testCase testCaseId="MD_17" testCaseName="MotionDetection_Arm_Invalid_Index" desc="Arms with an unknown motion detector index">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Arm_Invalid_Index" method="Arm">
+            <params>
+                <param tag="index" value="INVALID_VALUE" />
+                <param tag="mode" value="1" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 18 -->
+    <testCase testCaseId="MD_18" testCaseName="MotionDetection_Arm_Empty_Index" desc="Arms with an empty motion detector index">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Arm_Empty_Index" method="Arm">
+            <params>
+                <param tag="index" value="" />
+                <param tag="mode" value="1" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 19 -->
+    <testCase testCaseId="MD_19" testCaseName="MotionDetection_Arm_Without_Index" desc="Arms without the index parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Arm_Without_Index" method="Arm">
+            <params>
+                <param tag="mode" value="1" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 20 -->
+    <testCase testCaseId="MD_20" testCaseName="MotionDetection_Disarm_Invalid_Index" desc="Disarms with an unknown motion detector index">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Disarm_Invalid_Index" method="Disarm">
+            <params>
+                <param tag="index" value="INVALID_VALUE" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 21 -->
+    <testCase testCaseId="MD_21" testCaseName="MotionDetection_Disarm_Empty_Index" desc="Disarms with an empty index">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Disarm_Empty_Index" method="Disarm">
+            <params>
+                <param tag="index" value="" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 22 -->
+    <testCase testCaseId="MD_22" testCaseName="MotionDetection_Disarm_Without_Index" desc="Disarms without the index parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Disarm_Without_Index" method="Disarm">
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 23 -->
+    <testCase testCaseId="MD_23" testCaseName="MotionDetection_Get_Last_Motion_Event_Elapsed_Time_Invalid_Index" desc="Gets the elapsed time with an unknown index">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Last_Motion_Event_Elapsed_Time_Invalid_Index" method="Get_Last_Motion_Event_Elapsed_Time">
+            <params>
+                <param tag="index" value="INVALID_VALUE" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 24 -->
+    <testCase testCaseId="MD_24" testCaseName="MotionDetection_Get_Last_Motion_Event_Elapsed_Time_Without_Index" desc="Gets the elapsed time without the index parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Last_Motion_Event_Elapsed_Time_Without_Index" method="Get_Last_Motion_Event_Elapsed_Time">
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 25 -->
+    <testCase testCaseId="MD_25" testCaseName="MotionDetection_Get_No_Motion_Period_Invalid_Index" desc="Gets the no-motion period with an unknown index">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_No_Motion_Period_Invalid_Index" method="Get_No_Motion_Period">
+            <params>
+                <param tag="index" value="INVALID_VALUE" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 26 -->
+    <testCase testCaseId="MD_26" testCaseName="MotionDetection_Get_No_Motion_Period_Without_Index" desc="Gets the no-motion period without the index parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_No_Motion_Period_Without_Index" method="Get_No_Motion_Period">
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 27 -->
+    <testCase testCaseId="MD_27" testCaseName="MotionDetection_Get_Sensitivity_Invalid_Index" desc="Gets the sensitivity with an unknown index">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Sensitivity_Invalid_Index" method="Get_Sensitivity">
+            <params>
+                <param tag="index" value="INVALID_VALUE" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 28 -->
+    <testCase testCaseId="MD_28" testCaseName="MotionDetection_Get_Sensitivity_Without_Index" desc="Gets the sensitivity without the index parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Sensitivity_Without_Index" method="Get_Sensitivity">
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 29 -->
+    <testCase testCaseId="MD_29" testCaseName="MotionDetection_Is_Armed_Invalid_Index" desc="Queries armed state with an unknown index">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Is_Armed_Invalid_Index" method="Is_Armed">
+            <params>
+                <param tag="index" value="INVALID_VALUE" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 30 -->
+    <testCase testCaseId="MD_30" testCaseName="MotionDetection_Is_Armed_Without_Index" desc="Queries armed state without the index parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Is_Armed_Without_Index" method="Is_Armed">
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 31 -->
+    <testCase testCaseId="MD_31" testCaseName="MotionDetection_Set_No_Motion_Period_Zero_Period" desc="Sets the no-motion period to 0, below the documented minimum (must be greater than 0)">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_No_Motion_Period_Zero" method="Set_No_Motion_Period">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="period" value="0" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 32 -->
+    <testCase testCaseId="MD_32" testCaseName="MotionDetection_Set_No_Motion_Period_Empty_Period" desc="Sets the no-motion period with an empty value">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_No_Motion_Period_Empty" method="Set_No_Motion_Period">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="period" value="" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 33 -->
+    <testCase testCaseId="MD_33" testCaseName="MotionDetection_Set_No_Motion_Period_Special_Chars_Period" desc="Sets the no-motion period with special characters">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_No_Motion_Period_Special_Chars" method="Set_No_Motion_Period">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="period" value="()^*!" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 34 -->
+    <testCase testCaseId="MD_34" testCaseName="MotionDetection_Set_No_Motion_Period_Without_Period" desc="Sets the no-motion period without the period parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_No_Motion_Period_Without_Period" method="Set_No_Motion_Period">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 35 -->
+    <testCase testCaseId="MD_35" testCaseName="MotionDetection_Set_No_Motion_Period_Invalid_Index" desc="Sets the no-motion period with an unknown index">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_No_Motion_Period_Invalid_Index" method="Set_No_Motion_Period">
+            <params>
+                <param tag="index" value="INVALID_VALUE" />
+                <param tag="period" value="1800" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 36 -->
+    <testCase testCaseId="MD_36" testCaseName="MotionDetection_Set_No_Motion_Period_Without_Index" desc="Sets the no-motion period without the index parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_No_Motion_Period_Without_Index" method="Set_No_Motion_Period">
+            <params>
+                <param tag="period" value="1800" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 37 -->
+    <testCase testCaseId="MD_37" testCaseName="MotionDetection_Set_Sensitivity_Invalid_Name" desc="Sets the sensitivity with an unsupported name">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Sensitivity_Invalid_Name" method="Set_Sensitivity">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="name" value="INVALID_VALUE" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 38 -->
+    <testCase testCaseId="MD_38" testCaseName="MotionDetection_Set_Sensitivity_Empty_Name" desc="Sets the sensitivity with an empty name">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Sensitivity_Empty_Name" method="Set_Sensitivity">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="name" value="" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 39 -->
+    <testCase testCaseId="MD_39" testCaseName="MotionDetection_Set_Sensitivity_Invalid_Index" desc="Sets the sensitivity with an unknown index">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Sensitivity_Invalid_Index" method="Set_Sensitivity">
+            <params>
+                <param tag="index" value="INVALID_VALUE" />
+                <param tag="name" value="low" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 40 -->
+    <testCase testCaseId="MD_40" testCaseName="MotionDetection_Set_Sensitivity_Without_Index" desc="Sets the sensitivity without the index parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Sensitivity_Without_Index" method="Set_Sensitivity">
+            <params>
+                <param tag="name" value="low" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 41 -->
+    <testCase testCaseId="MD_41" testCaseName="MotionDetection_Set_Motion_Events_Active_Period_Invalid_Index" desc="Sets the active period with an unknown index">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Motion_Events_Active_Period_Invalid_Index" method="Set_Motion_Events_Active_Period">
+            <params>
+                <param tag="index" value="INVALID_VALUE" />
+                <param tag="nowTime" value="1234" />
+                <param tag="startTime" value="21600" />
+                <param tag="endTime" value="71000" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 42 -->
+    <testCase testCaseId="MD_42" testCaseName="MotionDetection_Set_Motion_Events_Active_Period_Without_Index" desc="Sets the active period without the index parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Motion_Events_Active_Period_Without_Index" method="Set_Motion_Events_Active_Period">
+            <params>
+                <param tag="nowTime" value="1234" />
+                <param tag="startTime" value="21600" />
+                <param tag="endTime" value="71000" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 43 -->
+    <testCase testCaseId="MD_43" testCaseName="MotionDetection_Set_Motion_Events_Active_Period_Out_Of_Range_NowTime" desc="Sets the active period with nowTime above the seconds in a day">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Motion_Events_Active_Period_Out_Of_Range_NowTime" method="Set_Motion_Events_Active_Period">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="nowTime" value="999999" />
+                <param tag="startTime" value="21600" />
+                <param tag="endTime" value="71000" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- MotionDetection L2 Testcases -->
+
+    <!-- TestCase L2_01 -->
+    <testCase testCaseId="MD_L2_01" testCaseName="MotionDetection_No_Motion_Period_Set_And_Get" desc="Gets the original no-motion period, sets 1800, verifies with get and reverts">
+        <testCaseInfo testCaseType="setandget" revert="true" />
+        <testStep testStepId="1" name="Get_No_Motion_Period" method="Get_No_Motion_Period" saveResult="true" revertGet="yes">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_get_no_motion_period" />
+        </testStep>
+        <testStep testStepId="2" name="Set_No_Motion_Period" method="Set_No_Motion_Period" revertSet="yes">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="period" value="1800" revertParam="yes" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_set_operation" />
+        </testStep>
+        <testStep testStepId="3" name="Get_No_Motion_Period" method="Get_No_Motion_Period" revertFlag="yes">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_get_no_motion_period" expectedValues="1800" />
+        </testStep>
+    </testCase>
+
+    <!-- TestCase L2_02 -->
+    <testCase testCaseId="MD_L2_02" testCaseName="MotionDetection_Arm_Is_Armed_Disarm_Lifecycle" desc="Arms FP_MD, verifies armed state true, disarms and verifies armed state false">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Arm" method="Arm">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="mode" value="1" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_set_operation" />
+        </testStep>
+        <testStep testStepId="2" name="Is_Armed_After_Arm" method="Is_Armed">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_check_armed" expectedValues="true" />
+        </testStep>
+        <testStep testStepId="3" name="Disarm" method="Disarm">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_set_operation" />
+        </testStep>
+        <testStep testStepId="4" name="Is_Armed_After_Disarm" method="Is_Armed">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_check_armed" expectedValues="false" />
+        </testStep>
+    </testCase>
+
+    <!-- TestCase L2_03 -->
+    <testCase testCaseId="MD_L2_03" testCaseName="MotionDetection_Set_Active_Period_Get_Active_Period" desc="Sets an active period, verifies it with get and disables the active period afterwards">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Motion_Events_Active_Period" method="Set_Motion_Events_Active_Period">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="nowTime" value="1234" />
+                <param tag="startTime" value="21600" />
+                <param tag="endTime" value="71000" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_set_operation" />
+        </testStep>
+        <testStep testStepId="2" name="Get_Motion_Events_Active_Period" method="Get_Motion_Events_Active_Period">
+            <resultGeneration useMethodTag="motiondetection_get_active_period" expectedValues="21600,71000" />
+        </testStep>
+        <testStep testStepId="3" name="Reset_Motion_Events_Active_Period" method="Set_Motion_Events_Active_Period">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="nowTime" value="0" />
+                <param tag="startTime" value="0" />
+                <param tag="endTime" value="0" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_set_operation" />
+        </testStep>
+    </testCase>
+
+    <!-- TestCase L2_04 -->
+    <testCase testCaseId="MD_L2_04" testCaseName="MotionDetection_Disarm_Then_Is_Armed_False" desc="Disarms FP_MD and verifies the detector reports not armed">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Disarm" method="Disarm">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_set_operation" />
+        </testStep>
+        <testStep testStepId="2" name="Is_Armed" method="Is_Armed">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_check_armed" expectedValues="false" />
+        </testStep>
+    </testCase>
+
+    <!-- TestCase L2_05 -->
+    <testCase testCaseId="MD_L2_05" testCaseName="MotionDetection_On_Motion_Event_Armed_Mode_Motion" desc="Arms FP_MD in mode 1 (detect motion), waits for onMotionEvent (requires physical motion in front of the sensor) and validates mode=1, then disarms">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Arm" method="Arm">
+            <params>
+                <param tag="index" value="FP_MD" />
+                <param tag="mode" value="1" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_set_operation" />
+        </testStep>
+        <testStep testStepId="2" name="Check_On_Motion_Event" event="Event_On_Motion_Event" action="eventListener" delay="30">
+            <resultGeneration useMethodTag="motiondetection_check_motion_event_event" expectedValues="FP_MD,1" />
+        </testStep>
+        <testStep testStepId="3" name="Disarm" method="Disarm">
+            <params>
+                <param tag="index" value="FP_MD" />
+            </params>
+            <resultGeneration useMethodTag="motiondetection_set_operation" />
+        </testStep>
+    </testCase>
+</testPlugin>

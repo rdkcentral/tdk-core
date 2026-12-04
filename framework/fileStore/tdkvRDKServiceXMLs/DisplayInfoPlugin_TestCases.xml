@@ -605,4 +605,11 @@
               </subtestStep>
             </testStep>
         </testCase>
+        <!-- Test case 26 -->
+        <testCase testCaseId="DISP_26" testCaseName="DisplayInfo_Get_Current_Colorimetry" desc="Gets the active colorimetry standard of the connected video port using getCurrentColorimetry">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Current_Colorimetry" method="Get_Current_Colorimetry">
+                <resultGeneration useMethodTag="displayinfo_validate_current_colorimetry" expectedValues="COLORIMETRY_UNKNOWN,COLORIMETRY_OTHER,COLORIMETRY_SMPTE170M,COLORIMETRY_BT709,COLORIMETRY_XVYCC601,COLORIMETRY_XVYCC709,COLORIMETRY_SYCC601,COLORIMETRY_OPYCC601,COLORIMETRY_OPRGB,COLORIMETRY_BT2020YCCBCBRC,COLORIMETRY_BT2020RGB_YCBCR"/>
+            </testStep>
+        </testCase>
 </testPlugin>

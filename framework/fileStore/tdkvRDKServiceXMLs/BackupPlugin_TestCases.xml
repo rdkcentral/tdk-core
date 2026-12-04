@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ If not stated otherwise in this file or this component's Licenses.txt file the
+ following copyright and licenses apply:
+ Copyright 2026 RDK Management
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+ http://www.apache.org/licenses/LICENSE-2.0
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+
+<testPlugin pluginName="Backup" pluginVersion="1">
+
+    <pluginPreRequisite>
+        <prerequisite requisiteId="1" requisiteName="Activate_Plugins">
+            <testStep testStepId="1" name="Check_PluginActive_Status" method="Get_Plugin_Status" saveResult="true" pluginName="Controller">
+                <params>
+                    <param tag="plugin" value="org.rdk.Backup" indexOnly="true" />
+                </params>
+                <resultGeneration useMethodTag="controller_get_plugin_state" arguments="check_status,org.rdk.Backup" />
+            </testStep>
+            <testStep testStepId="2" name="Activate_Plugin" method="Activate_Plugin" pluginName="Controller">
+                <conditionalExecution enable="true" Id="1" useMethodTag="controller_get_plugin_state" arguments="isDeactivated,org.rdk.Backup" />
+                <params>
+                    <param tag="callsign" value="org.rdk.Backup" />
+                </params>
+            </testStep>
+            <testStep testStepId="3" name="Check_PluginActive_Status" method="Get_Plugin_Status" pluginName="Controller">
+                <conditionalExecution enable="true" Id="1" useMethodTag="controller_get_plugin_state" arguments="isDeactivated,org.rdk.Backup" />
+                <params>
+                    <param tag="plugin" value="org.rdk.Backup" indexOnly="true" />
+                </params>
+                <resultGeneration useMethodTag="controller_get_plugin_state" arguments="check_status,org.rdk.Backup" expectedValues="activated" />
+            </testStep>
+        </prerequisite>
+    </pluginPreRequisite>
+
+    <!-- Backup L1 Testcases -->
+
+    <!-- Test case 01 -->
+    <testCase testCaseId="BAK_01" testCaseName="Backup_Backup_Settings_Valid_Params" desc="Backs up settings with the documented context">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Backup_Settings" method="Backup_Settings">
+            <params>
+                <param tag="scenario" value="HOSPITALITY_RESET" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 02 -->
+    <testCase testCaseId="BAK_02" testCaseName="Backup_Backup_Settings_Invalid_Scenario" desc="Backs up settings with an unrecognized scenario">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Backup_Settings_Invalid_Scenario" method="Backup_Settings">
+            <params>
+                <param tag="scenario" value="INVALID_SCENARIO" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 03 -->
+    <testCase testCaseId="BAK_03" testCaseName="Backup_Backup_Settings_Empty_Scenario" desc="Backs up settings with an empty scenario">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Backup_Settings_Empty_Scenario" method="Backup_Settings">
+            <params>
+                <param tag="scenario" value="" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 04 -->
+    <testCase testCaseId="BAK_04" testCaseName="Backup_Backup_Settings_Numeric_Scenario" desc="Backs up settings with a numeric scenario">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Backup_Settings_Numeric_Scenario" method="Backup_Settings">
+            <params>
+                <param tag="scenario" value="123" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 05 -->
+    <testCase testCaseId="BAK_05" testCaseName="Backup_Backup_Settings_Special_Chars_Scenario" desc="Backs up settings with special characters as scenario">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Backup_Settings_Special_Chars_Scenario" method="Backup_Settings">
+            <params>
+                <param tag="scenario" value="()^*!" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 06 -->
+    <testCase testCaseId="BAK_06" testCaseName="Backup_Backup_Settings_Without_Scenario" desc="Backs up settings without the scenario field">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Backup_Settings_Without_Scenario" method="Backup_Settings">
+            <params>
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 07 -->
+    <testCase testCaseId="BAK_07" testCaseName="Backup_Delete_Backup_Valid_Params" desc="Deletes the backup with the documented context">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Backup_Settings_Precondition" method="Backup_Settings">
+            <params>
+                <param tag="scenario" value="HOSPITALITY_RESET" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_success_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Delete_Backup" method="Delete_Backup">
+            <params>
+                <param tag="scenario" value="HOSPITALITY_RESET" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 08 -->
+    <testCase testCaseId="BAK_08" testCaseName="Backup_Delete_Backup_Invalid_Scenario" desc="Deletes the backup with an unrecognized scenario">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Delete_Backup_Invalid_Scenario" method="Delete_Backup">
+            <params>
+                <param tag="scenario" value="INVALID_SCENARIO" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 09 -->
+    <testCase testCaseId="BAK_09" testCaseName="Backup_Delete_Backup_Empty_Scenario" desc="Deletes the backup with an empty scenario">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Delete_Backup_Empty_Scenario" method="Delete_Backup">
+            <params>
+                <param tag="scenario" value="" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 10 -->
+    <testCase testCaseId="BAK_10" testCaseName="Backup_Delete_Backup_Numeric_Scenario" desc="Deletes the backup with a numeric scenario">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Delete_Backup_Numeric_Scenario" method="Delete_Backup">
+            <params>
+                <param tag="scenario" value="123" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 11 -->
+    <testCase testCaseId="BAK_11" testCaseName="Backup_Delete_Backup_Special_Chars_Scenario" desc="Deletes the backup with special characters as scenario">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Delete_Backup_Special_Chars_Scenario" method="Delete_Backup">
+            <params>
+                <param tag="scenario" value="()^*!" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 12 -->
+    <testCase testCaseId="BAK_12" testCaseName="Backup_Delete_Backup_Without_Scenario" desc="Deletes the backup without the scenario field">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Delete_Backup_Without_Scenario" method="Delete_Backup">
+            <params>
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 13 -->
+    <testCase testCaseId="BAK_13" testCaseName="Backup_Restore_Settings_Valid_Params" desc="Restores settings with the documented context">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Backup_Settings_Precondition" method="Backup_Settings">
+            <params>
+                <param tag="scenario" value="HOSPITALITY_RESET" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_success_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Restore_Settings" method="Restore_Settings">
+            <params>
+                <param tag="scenario" value="HOSPITALITY_RESET" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_success_validation" />
+        </testStep>
+        <testStep testStepId="3" name="Delete_Backup_Cleanup" method="Delete_Backup">
+            <params>
+                <param tag="scenario" value="HOSPITALITY_RESET" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 14 -->
+    <testCase testCaseId="BAK_14" testCaseName="Backup_Restore_Settings_Invalid_Scenario" desc="Restores settings with an unrecognized scenario">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Restore_Settings_Invalid_Scenario" method="Restore_Settings">
+            <params>
+                <param tag="scenario" value="INVALID_SCENARIO" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 15 -->
+    <testCase testCaseId="BAK_15" testCaseName="Backup_Restore_Settings_Empty_Scenario" desc="Restores settings with an empty scenario">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Restore_Settings_Empty_Scenario" method="Restore_Settings">
+            <params>
+                <param tag="scenario" value="" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 16 -->
+    <testCase testCaseId="BAK_16" testCaseName="Backup_Restore_Settings_Numeric_Scenario" desc="Restores settings with a numeric scenario">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Restore_Settings_Numeric_Scenario" method="Restore_Settings">
+            <params>
+                <param tag="scenario" value="123" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 17 -->
+    <testCase testCaseId="BAK_17" testCaseName="Backup_Restore_Settings_Special_Chars_Scenario" desc="Restores settings with special characters as scenario">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Restore_Settings_Special_Chars_Scenario" method="Restore_Settings">
+            <params>
+                <param tag="scenario" value="()^*!" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 18 -->
+    <testCase testCaseId="BAK_18" testCaseName="Backup_Restore_Settings_Without_Scenario" desc="Restores settings without the scenario field">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Restore_Settings_Without_Scenario" method="Restore_Settings">
+            <params>
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_negative_scenario_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Backup L2 Testcases -->
+
+    <!-- TestCase L2_01 -->
+    <testCase testCaseId="BAK_L2_01" testCaseName="Backup_Backup_Restore_Delete_Lifecycle" desc="Backs up settings, restores them and deletes the backup">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Backup_Settings" method="Backup_Settings">
+            <params>
+                <param tag="scenario" value="HOSPITALITY_RESET" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_success_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Restore_Settings" method="Restore_Settings">
+            <params>
+                <param tag="scenario" value="HOSPITALITY_RESET" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_success_validation" />
+        </testStep>
+        <testStep testStepId="3" name="Delete_Backup" method="Delete_Backup">
+            <params>
+                <param tag="scenario" value="HOSPITALITY_RESET" />
+                <param tag="variant" value="generic" />
+                <param tag="persistentPath" value="/opt/secure/persistent/settings_backup/" />
+            </params>
+            <resultGeneration useMethodTag="backup_success_validation" />
+        </testStep>
+    </testCase>
+
+</testPlugin>

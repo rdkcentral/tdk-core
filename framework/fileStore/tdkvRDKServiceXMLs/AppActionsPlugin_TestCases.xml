@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ If not stated otherwise in this file or this component's Licenses.txt file the
+ following copyright and licenses apply:
+ Copyright 2026 RDK Management
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+ http://www.apache.org/licenses/LICENSE-2.0
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+<testPlugin pluginName="AppActions" pluginVersion="1">
+    <pluginPreRequisite>
+        <prerequisite requisiteId="1" requisiteName="Activate_AppActions_Plugin">
+            <testStep testStepId="1" name="Check_PluginActive_Status" method="Get_Plugin_Status" saveResult="true" pluginName="Controller">
+                <params>
+                    <param tag="plugin" value="org.rdk.AppActions" indexOnly="true" />
+                </params>
+                <resultGeneration useMethodTag="controller_get_plugin_state" arguments="check_status,org.rdk.AppActions" />
+            </testStep>
+            <testStep testStepId="2" name="Activate_Plugin" method="Activate_Plugin" pluginName="Controller">
+                <conditionalExecution enable="true" Id="1" useMethodTag="controller_get_plugin_state" arguments="isDeactivated,org.rdk.AppActions" />
+                <params>
+                    <param tag="callsign" value="org.rdk.AppActions" />
+                </params>
+            </testStep>
+            <testStep testStepId="3" name="Check_PluginActive_Status" method="Get_Plugin_Status" pluginName="Controller">
+                <conditionalExecution enable="true" Id="1" useMethodTag="controller_get_plugin_state" arguments="isDeactivated,org.rdk.AppActions" />
+                <params>
+                    <param tag="plugin" value="org.rdk.AppActions" indexOnly="true" />
+                </params>
+                <resultGeneration useMethodTag="controller_get_plugin_state" arguments="check_status,org.rdk.AppActions" expectedValues="activated" />
+            </testStep>
+        </prerequisite>
+        <prerequisite requisiteId="2" requisiteName="Register_And_Listen_Events" type="eventRegister" trace="false">
+            <event pluginName="AppActions" eventName="Event_On_Action_Start_Request" />
+        </prerequisite>
+    </pluginPreRequisite>
+
+    <!-- AppActions L1 Testcases -->
+
+    <!-- Test case 01 -->
+    <testCase testCaseId="AA_01" testCaseName="AppActions_Action_Start_Valid_Params" desc="Starts an action with all documented parameters; returns null on success">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Action_Start" method="Action_Start">
+            <params>
+                <param tag="initiator" value="com.test.initiator" />
+                <param tag="intent" value="launch" />
+                <param tag="handlerAppId" value="com.test.handler" />
+            </params>
+            <resultGeneration useMethodTag="appactions_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 02 -->
+    <testCase testCaseId="AA_02" testCaseName="AppActions_Action_Start_Without_Optional_HandlerAppId" desc="Starts an action without the optional handlerAppId">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Action_Start_Without_HandlerAppId" method="Action_Start">
+            <params>
+                <param tag="initiator" value="com.test.initiator" />
+                <param tag="intent" value="launch" />
+            </params>
+            <resultGeneration useMethodTag="appactions_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 03 -->
+    <testCase testCaseId="AA_03" testCaseName="AppActions_Action_Start_Without_Initiator" desc="Starts an action without the required initiator">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Action_Start_Without_Initiator" method="Action_Start">
+            <params>
+                <param tag="intent" value="launch" />
+                <param tag="handlerAppId" value="com.test.handler" />
+            </params>
+            <resultGeneration useMethodTag="appactions_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 04 -->
+    <testCase testCaseId="AA_04" testCaseName="AppActions_Action_Start_Without_Intent" desc="Starts an action without the required intent">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Action_Start_Without_Intent" method="Action_Start">
+            <params>
+                <param tag="initiator" value="com.test.initiator" />
+                <param tag="handlerAppId" value="com.test.handler" />
+            </params>
+            <resultGeneration useMethodTag="appactions_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 05 -->
+    <testCase testCaseId="AA_05" testCaseName="AppActions_Action_Start_Numeric_Initiator" desc="Starts an action with a numeric initiator where a string is expected">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Action_Start_Numeric_Initiator" method="Action_Start_Int">
+            <params>
+                <param tag="initiator" value="123" />
+                <param tag="intent" value="launch" />
+                <param tag="handlerAppId" value="com.test.handler" />
+            </params>
+            <resultGeneration useMethodTag="appactions_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <!-- AppActions L2 Testcases -->
+
+    <!-- TestCase L2_01 -->
+    <testCase testCaseId="AA_L2_01" testCaseName="AppActions_Action_Start_Event_Validation" desc="Starts an action and validates the onActionStartRequest event carries the intent">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Action_Start" method="Action_Start">
+            <params>
+                <param tag="initiator" value="com.test.initiator" />
+                <param tag="intent" value="launch" />
+                <param tag="handlerAppId" value="com.test.handler" />
+            </params>
+            <resultGeneration useMethodTag="appactions_success_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Check_On_Action_Start_Request_Event" event="Event_On_Action_Start_Request" action="eventListener" delay="5">
+            <resultGeneration useMethodTag="appactions_check_action_start_request_event" expectedValues="launch" />
+        </testStep>
+    </testCase>
+</testPlugin>

@@ -41,6 +41,9 @@ RDKV_CERT_AVS_Device_Info
    - [DeviceInfo_Get_ESTB_MAC_Address](#deviceinfo_get_estb_mac_address)
    - [DeviceInfo_Get_Device_ID](#deviceinfo_get_device_id)
    - [DeviceInfo_Get_Hardware_ID](#deviceinfo_get_hardware_id)
+   - [DeviceInfo_Get_Display_Brand_Name](#deviceinfo_get_display_brand_name)
+   - [DeviceInfo_Get_OS_Name](#deviceinfo_get_os_name)
+   - [DeviceInfo_Get_OS_Version](#deviceinfo_get_os_version)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -765,6 +768,60 @@ Checks the hardware identifier
 | # | Step Name | Step Description | Expected Result |
 | --- | --- | --- | --- |
 | 1 | Get hardware ID | Invoke hardwareid on DeviceInfo<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "DeviceInfo.1.hardwareid"}' http://127.0.0.1:9998/jsonrpc` | Verify that the information retrieved from the hardwareid API is not empty |
+
+---
+
+<a id="deviceinfo_get_display_brand_name"></a>
+### TestCase Name
+DeviceInfo_Get_Display_Brand_Name
+
+### TestCase ID
+DI_36
+
+### TestCase Objective
+Checks the display brand name of the device
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get display brand name | Invoke displaybrandname on DeviceInfo<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "DeviceInfo.1.displaybrandname"}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and Deviceinfo get api info |
+
+---
+
+<a id="deviceinfo_get_os_name"></a>
+### TestCase Name
+DeviceInfo_Get_OS_Name
+
+### TestCase ID
+DI_37
+
+### TestCase Objective
+Checks the operating system name of the device
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get OS name | Invoke osname on DeviceInfo<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "DeviceInfo.1.osname"}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and Deviceinfo get api info |
+
+---
+
+<a id="deviceinfo_get_os_version"></a>
+### TestCase Name
+DeviceInfo_Get_OS_Version
+
+### TestCase ID
+DI_38
+
+### TestCase Objective
+Checks the operating system version of the device
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get OS version | Invoke osversion on DeviceInfo<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "DeviceInfo.1.osversion"}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and Deviceinfo get api info |
 
 ## Plugin Post-conditions
 

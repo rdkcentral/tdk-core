@@ -42,6 +42,11 @@
             <event pluginName="NetworkManager" eventName="Event_On_Interface_StateChange"/>
             <event pluginName="NetworkManager" eventName="Event_On_AvailableSSIDs"/>
             <event pluginName="NetworkManager" eventName="Event_On_WiFiStateChange"/>
+            <event pluginName="NetworkManager" eventName="Event_On_Active_Interface_Change"/>
+            <event pluginName="NetworkManager" eventName="Event_On_Internet_Status_Change"/>
+            <event pluginName="NetworkManager" eventName="Event_On_IP_Address_Change"/>
+            <event pluginName="NetworkManager" eventName="Event_On_Route_Change"/>
+            <event pluginName="NetworkManager" eventName="Event_On_WiFi_Signal_Quality_Change"/>
             <event pluginName="Controller" eventName="Event_Controller_State_Changed"/>
         </prerequisite>
     </pluginPreRequisite>
@@ -3186,6 +3191,228 @@
                 <expectedValues value=" Service is not active,ERROR_UNAVAILABLE,The service is in an illegal state!!!."/>
                 <arguments value="deactivate_check_error_message"/>
             </resultGeneration>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 93 -->
+    <testCase testCaseId="NM_93" testCaseName="NetworkManager_Get_Captive_Portal_URI" desc="Check GetCaptivePortalURI returns success with a uri field">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Captive_Portal_URI" method="NetworkManager_Get_Captive_Portal_URI">
+            <resultGeneration useMethodTag="networkmanager_check_captive_portal_uri"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 94 -->
+    <testCase testCaseId="NM_94" testCaseName="NetworkManager_Get_WiFi_Signal_Quality" desc="Check GetWiFiSignalQuality returns a valid quality for the connected SSID">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_WiFi_Signal_Quality" method="NetworkManager_Get_WiFi_Signal_Quality">
+            <resultGeneration useMethodTag="networkmanager_check_wifi_signal_quality"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 95 -->
+    <testCase testCaseId="NM_95" testCaseName="NetworkManager_Start_WPS_PBC" desc="Check StartWPS with PBC method succeeds">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_WPS_PBC" method="NetworkManager_Start_WPS">
+            <params>
+                <param tag="method" value="PBC"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+        <testStep testStepId="2" name="Stop_WPS" method="NetworkManager_Stop_WPS" delay="3">
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 96 -->
+    <testCase testCaseId="NM_96" testCaseName="NetworkManager_Start_WPS_PIN" desc="Check StartWPS with PIN method and an 8 digit pin succeeds">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_WPS_PIN" method="NetworkManager_Start_WPS">
+            <params>
+                <param tag="method" value="PIN"/>
+                <param tag="pin" value="12345670"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+        <testStep testStepId="2" name="Stop_WPS" method="NetworkManager_Stop_WPS" delay="3">
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 97 -->
+    <testCase testCaseId="NM_97" testCaseName="NetworkManager_Start_WPS_Serialized_PIN" desc="Check StartWPS with SERIALIZED_PIN method succeeds">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_WPS_Serialized_PIN" method="NetworkManager_Start_WPS">
+            <params>
+                <param tag="method" value="SERIALIZED_PIN"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+        <testStep testStepId="2" name="Stop_WPS" method="NetworkManager_Stop_WPS" delay="3">
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 98 -->
+    <testCase testCaseId="NM_98" testCaseName="NetworkManager_Stop_WPS" desc="Check StopWPS succeeds after WPS was started">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_WPS_PBC" method="NetworkManager_Start_WPS">
+            <params>
+                <param tag="method" value="PBC"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+        <testStep testStepId="2" name="Stop_WPS" method="NetworkManager_Stop_WPS" delay="2">
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 99 -->
+    <testCase testCaseId="NM_99" testCaseName="NetworkManager_On_Active_Interface_Change_Event" desc="Check onActiveInterfaceChange is fired when the interface state is toggled (needs device with ethernet and wifi; payload validated, trigger is device dependent)">
+        <testCaseInfo testCaseType="setandget" revert="true" configurableTest="true" testKey="NETWORKMANAGER_ETHERNET_CABLECONNECTED_STATUS" useMethodTag="networkmanager_check_feature_applicability" arguments="yes"/>
+        <testStep testStepId="1" name="Get_Interface_State" method="NetworkManager_Get_Interface_State" saveResult="true" revertGet="yes">
+            <params>
+                <param tag="interface" useConfigFile="true" key="NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME"/>
+            </params>
+            <resultGeneration useMethodTag="get_enabled_status_validation"/>
+        </testStep>
+        <testStep testStepId="2" name="Set_Interface_State" method="NetworkManager_Set_Interface_State" revertSet="yes">
+            <params>
+                <param tag="interface" useConfigFile="true" key="NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME"/>
+                <param tag="enabled" usePreviousResult="true" Id="1" useMethodTag="toggle_enabled_status" revertParam="yes"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+        <testStep testStepId="3" name="Check_On_Active_Interface_Change_Event" event="Event_On_Active_Interface_Change" action="eventListener" delay="10">
+            <resultGeneration useMethodTag="networkmanager_check_onactiveinterfacechange_event"/>
+        </testStep>
+        <testStep testStepId="4" name="Get_Interface_State" method="NetworkManager_Get_Interface_State" revertFlag="yes">
+            <params>
+                <param tag="interface" useConfigFile="true" key="NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME"/>
+            </params>
+            <resultGeneration useMethodTag="get_enabled_status_validation">
+                <expectedValues usePreviousResult="true" Id="1" useMethodTag="toggle_enabled_status"/>
+            </resultGeneration>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 100 -->
+    <testCase testCaseId="NM_100" testCaseName="NetworkManager_On_Internet_Status_Change_Event" desc="Check onInternetStatusChange is fired when the interface state is toggled (trigger is device dependent)">
+        <testCaseInfo testCaseType="setandget" revert="true" configurableTest="true" testKey="NETWORKMANAGER_ETHERNET_CABLECONNECTED_STATUS" useMethodTag="networkmanager_check_feature_applicability" arguments="yes"/>
+        <testStep testStepId="1" name="Get_Interface_State" method="NetworkManager_Get_Interface_State" saveResult="true" revertGet="yes">
+            <params>
+                <param tag="interface" useConfigFile="true" key="NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME"/>
+            </params>
+            <resultGeneration useMethodTag="get_enabled_status_validation"/>
+        </testStep>
+        <testStep testStepId="2" name="Set_Interface_State" method="NetworkManager_Set_Interface_State" revertSet="yes">
+            <params>
+                <param tag="interface" useConfigFile="true" key="NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME"/>
+                <param tag="enabled" usePreviousResult="true" Id="1" useMethodTag="toggle_enabled_status" revertParam="yes"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+        <testStep testStepId="3" name="Check_On_Internet_Status_Change_Event" event="Event_On_Internet_Status_Change" action="eventListener" delay="10">
+            <resultGeneration useMethodTag="networkmanager_check_oninternetstatuschange_event"/>
+        </testStep>
+        <testStep testStepId="4" name="Get_Interface_State" method="NetworkManager_Get_Interface_State" revertFlag="yes">
+            <params>
+                <param tag="interface" useConfigFile="true" key="NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME"/>
+            </params>
+            <resultGeneration useMethodTag="get_enabled_status_validation">
+                <expectedValues usePreviousResult="true" Id="1" useMethodTag="toggle_enabled_status"/>
+            </resultGeneration>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 101 -->
+    <testCase testCaseId="NM_101" testCaseName="NetworkManager_On_IP_Address_Change_Event" desc="Check onIPAddressChange is fired when the interface state is toggled (trigger is device dependent)">
+        <testCaseInfo testCaseType="setandget" revert="true" configurableTest="true" testKey="NETWORKMANAGER_ETHERNET_CABLECONNECTED_STATUS" useMethodTag="networkmanager_check_feature_applicability" arguments="yes"/>
+        <testStep testStepId="1" name="Get_Interface_State" method="NetworkManager_Get_Interface_State" saveResult="true" revertGet="yes">
+            <params>
+                <param tag="interface" useConfigFile="true" key="NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME"/>
+            </params>
+            <resultGeneration useMethodTag="get_enabled_status_validation"/>
+        </testStep>
+        <testStep testStepId="2" name="Set_Interface_State" method="NetworkManager_Set_Interface_State" revertSet="yes">
+            <params>
+                <param tag="interface" useConfigFile="true" key="NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME"/>
+                <param tag="enabled" usePreviousResult="true" Id="1" useMethodTag="toggle_enabled_status" revertParam="yes"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+        <testStep testStepId="3" name="Check_On_IP_Address_Change_Event" event="Event_On_IP_Address_Change" action="eventListener" delay="10">
+            <resultGeneration useMethodTag="networkmanager_check_onipaddresschange_event"/>
+        </testStep>
+        <testStep testStepId="4" name="Get_Interface_State" method="NetworkManager_Get_Interface_State" revertFlag="yes">
+            <params>
+                <param tag="interface" useConfigFile="true" key="NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME"/>
+            </params>
+            <resultGeneration useMethodTag="get_enabled_status_validation">
+                <expectedValues usePreviousResult="true" Id="1" useMethodTag="toggle_enabled_status"/>
+            </resultGeneration>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 102 -->
+    <testCase testCaseId="NM_102" testCaseName="NetworkManager_On_Route_Change_Event" desc="Check onRouteChange is fired when the interface state is toggled (trigger is device dependent)">
+        <testCaseInfo testCaseType="setandget" revert="true" configurableTest="true" testKey="NETWORKMANAGER_ETHERNET_CABLECONNECTED_STATUS" useMethodTag="networkmanager_check_feature_applicability" arguments="yes"/>
+        <testStep testStepId="1" name="Get_Interface_State" method="NetworkManager_Get_Interface_State" saveResult="true" revertGet="yes">
+            <params>
+                <param tag="interface" useConfigFile="true" key="NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME"/>
+            </params>
+            <resultGeneration useMethodTag="get_enabled_status_validation"/>
+        </testStep>
+        <testStep testStepId="2" name="Set_Interface_State" method="NetworkManager_Set_Interface_State" revertSet="yes">
+            <params>
+                <param tag="interface" useConfigFile="true" key="NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME"/>
+                <param tag="enabled" usePreviousResult="true" Id="1" useMethodTag="toggle_enabled_status" revertParam="yes"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+        <testStep testStepId="3" name="Check_On_Route_Change_Event" event="Event_On_Route_Change" action="eventListener" delay="10">
+            <resultGeneration useMethodTag="networkmanager_check_onroutechange_event"/>
+        </testStep>
+        <testStep testStepId="4" name="Get_Interface_State" method="NetworkManager_Get_Interface_State" revertFlag="yes">
+            <params>
+                <param tag="interface" useConfigFile="true" key="NETWORKMANAGER_ENABLE_DISABLE_INTERFACENAME"/>
+            </params>
+            <resultGeneration useMethodTag="get_enabled_status_validation">
+                <expectedValues usePreviousResult="true" Id="1" useMethodTag="toggle_enabled_status"/>
+            </resultGeneration>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 103 -->
+    <testCase testCaseId="NM_103" testCaseName="NetworkManager_On_WiFi_Signal_Quality_Change_Event" desc="Check onWiFiSignalQualityChange payload after querying signal quality while connected to WiFi (event is raised by the device monitor; requires an active WiFi connection)">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_WiFi_Signal_Quality" method="NetworkManager_Get_WiFi_Signal_Quality">
+            <resultGeneration useMethodTag="networkmanager_check_wifi_signal_quality"/>
+        </testStep>
+        <testStep testStepId="2" name="Check_On_WiFi_Signal_Quality_Change_Event" event="Event_On_WiFi_Signal_Quality_Change" action="eventListener" delay="30">
+            <resultGeneration useMethodTag="networkmanager_check_onwifisignalqualitychange_event"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 104 -->
+    <testCase testCaseId="NM_104" testCaseName="NetworkManager_Start_WPS_With_Invalid_Method" desc="Check StartWPS returns an error when the method parameter is not PBC, PIN or SERIALIZED_PIN">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_WPS_Invalid_Method" method="NetworkManager_Start_WPS">
+            <params>
+                <param tag="method" value="INVALID"/>
+            </params>
+            <resultGeneration useMethodTag="success_negative_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 105 -->
+    <testCase testCaseId="NM_105" testCaseName="NetworkManager_Start_WPS_PIN_Without_Pin" desc="Check StartWPS returns an error when method is PIN and the pin parameter is not provided">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_WPS_PIN_Without_Pin" method="NetworkManager_Start_WPS">
+            <params>
+                <param tag="method" value="PIN"/>
+            </params>
+            <resultGeneration useMethodTag="success_negative_status_validation"/>
         </testStep>
     </testCase>
 </testPlugin>

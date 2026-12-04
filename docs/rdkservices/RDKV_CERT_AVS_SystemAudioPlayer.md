@@ -61,6 +61,10 @@ RDKV_CERT_AVS_SystemAudioPlayer
    - [SystemAudioPlayer_Mixer_Levels_Max_Boundary_Values](#systemaudioplayer_mixer_levels_max_boundary_values)
    - [SystemAudioPlayer_Dual_Player_System_And_App_Mode](#systemaudioplayer_dual_player_system_and_app_mode)
    - [SystemAudioPlayer_Play_Stop_Replay_Scenario](#systemaudioplayer_play_stop_replay_scenario)
+   - [SystemAudioPlayer_Play_Buffer_Valid_Params](#systemaudioplayer_play_buffer_valid_params)
+   - [SystemAudioPlayer_Play_Buffer_Invalid_Player_Id](#systemaudioplayer_play_buffer_invalid_player_id)
+   - [SystemAudioPlayer_Play_Buffer_Empty_Data](#systemaudioplayer_play_buffer_empty_data)
+   - [SystemAudioPlayer_Play_Buffer_On_Closed_Player_Error_State](#systemaudioplayer_play_buffer_on_closed_player_error_state)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -1318,6 +1322,84 @@ Verifies that a player can successfully stop and restart audio playback on the s
 | 10 | Second stop audio | Invoke stop on org.rdk.SystemAudioPlayer with id: "<result_step_1>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.SystemAudioPlayer.1.stop", "params": {"id": "<result_step_1>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that the stop operation is completed successfully|
 | 11 | Check is speaking status | Invoke isspeaking on org.rdk.SystemAudioPlayer with id: "<result_step_1>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.SystemAudioPlayer.1.isspeaking", "params": {"id": "<result_step_1>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `false` audio is currently stopped |
 | 12 | Close player after replay | Invoke close on org.rdk.SystemAudioPlayer with id: "<result_step_1>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.SystemAudioPlayer.1.close", "params": {"id": "<result_step_1>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that the close operation is completed successfully|
+
+---
+
+<a id="systemaudioplayer_play_buffer_valid_params"></a>
+### TestCase Name
+SystemAudioPlayer_Play_Buffer_Valid_Params
+
+### TestCase ID
+SAP_56
+
+### TestCase Objective
+Opens a data source player, buffers playback with documented data size and closes the player
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Open SAP player PCM data | Invoke open on org.rdk.SystemAudioPlayer with audiotype: "pcm", sourcetype: "data", playmode: "system"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.SystemAudioPlayer.1.open", "params": {"audiotype": "pcm", "sourcetype": "data", "playmode": "system"}}' http://127.0.0.1:9998/jsonrpc` | Player opened successfully, `id` (player session ID) returned |
+| 2 | Play buffer | Invoke playbuffer on org.rdk.SystemAudioPlayer with id: "<result_step_1>", data: 180<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.SystemAudioPlayer.1.playbuffer", "params": {"id": "<result_step_1>", "data": 180}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` |
+| 3 | Close player cleanup | Invoke close on org.rdk.SystemAudioPlayer with id: "<result_step_1>" (wait 3 second(s) before invoking)<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.SystemAudioPlayer.1.close", "params": {"id": "<result_step_1>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that the operation is stopped successfully |
+
+---
+
+<a id="systemaudioplayer_play_buffer_invalid_player_id"></a>
+### TestCase Name
+SystemAudioPlayer_Play_Buffer_Invalid_Player_Id
+
+### TestCase ID
+SAP_57
+
+### TestCase Objective
+Attempts to play buffer with a non-existent player ID, expects an error response
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Play buffer with invalid id | Invoke playbuffer on org.rdk.SystemAudioPlayer with id: -1, data: 180<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.SystemAudioPlayer.1.playbuffer", "params": {"id": -1, "data": 180}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `false` (expected error response for invalid input) |
+
+---
+
+<a id="systemaudioplayer_play_buffer_empty_data"></a>
+### TestCase Name
+SystemAudioPlayer_Play_Buffer_Empty_Data
+
+### TestCase ID
+SAP_58
+
+### TestCase Objective
+Attempts to play buffer with an empty data parameter on a valid data-source player, expects an error response
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Open SAP player PCM data | Invoke open on org.rdk.SystemAudioPlayer with audiotype: "pcm", sourcetype: "data", playmode: "system"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.SystemAudioPlayer.1.open", "params": {"audiotype": "pcm", "sourcetype": "data", "playmode": "system"}}' http://127.0.0.1:9998/jsonrpc` | Player opened successfully, `id` (player session ID) returned |
+| 2 | Play buffer with empty data | Invoke playbuffer on org.rdk.SystemAudioPlayer with id: "<result_step_1>", data: ""<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.SystemAudioPlayer.1.playbuffer", "params": {"id": "<result_step_1>", "data": ""}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `false` (expected error response for invalid input) |
+| 3 | Close player | Invoke close on org.rdk.SystemAudioPlayer with id: "<result_step_1>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.SystemAudioPlayer.1.close", "params": {"id": "<result_step_1>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that the operation is stopped successfully |
+
+---
+
+<a id="systemaudioplayer_play_buffer_on_closed_player_error_state"></a>
+### TestCase Name
+SystemAudioPlayer_Play_Buffer_On_Closed_Player_Error_State
+
+### TestCase ID
+SAP_59
+
+### TestCase Objective
+Attempts to play buffer on a player that was already closed, expects an error response
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Open SAP player PCM data | Invoke open on org.rdk.SystemAudioPlayer with audiotype: "pcm", sourcetype: "data", playmode: "system"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.SystemAudioPlayer.1.open", "params": {"audiotype": "pcm", "sourcetype": "data", "playmode": "system"}}' http://127.0.0.1:9998/jsonrpc` | Player opened successfully, `id` (player session ID) returned |
+| 2 | Close player | Invoke close on org.rdk.SystemAudioPlayer with id: "<result_step_1>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.SystemAudioPlayer.1.close", "params": {"id": "<result_step_1>"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and confirm that the operation is stopped successfully |
+| 3 | Play buffer on closed player | Invoke playbuffer on org.rdk.SystemAudioPlayer with id: "<result_step_1>", data: 180<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.SystemAudioPlayer.1.playbuffer", "params": {"id": "<result_step_1>", "data": 180}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `false` (expected error response for invalid input) |
 
 ## Plugin Post-conditions
 

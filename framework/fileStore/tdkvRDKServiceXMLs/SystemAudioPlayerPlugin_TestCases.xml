@@ -3060,4 +3060,98 @@
             <resultGeneration useMethodTag="systemaudioplayer_success_validation" />
         </testStep>
     </testCase>
+
+    <!-- TestCase 56 -->
+    <!-- Play buffer on a data-source player with valid id and data -->
+    <testCase testCaseId="SAP_56" testCaseName="SystemAudioPlayer_Play_Buffer_Valid_Params" desc="Opens a data source player, buffers playback with documented data size and closes the player">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Open_SAP_Player_PCM_Data" method="Open_Player" saveResult="true">
+            <params>
+                <param tag="audiotype" value="pcm" />
+                <param tag="sourcetype" value="data" />
+                <param tag="playmode" value="system" />
+            </params>
+            <resultGeneration useMethodTag="systemaudioplayer_open_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Play_Buffer" method="Play_Buffer">
+            <params>
+                <param tag="id" usePreviousResult="true" Id="1" useMethodTag="systemaudioplayer_get_player_id" />
+                <param tag="data" value="180" />
+            </params>
+            <resultGeneration useMethodTag="systemaudioplayer_success_validation" />
+        </testStep>
+        <testStep testStepId="3" name="Close_Player_Cleanup" method="Close_Player" delay="3">
+            <params>
+                <param tag="id" usePreviousResult="true" Id="1" useMethodTag="systemaudioplayer_get_player_id" />
+            </params>
+            <resultGeneration useMethodTag="systemaudioplayer_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 57 -->
+    <!-- Play buffer with invalid/non-existent player id -->
+    <testCase testCaseId="SAP_57" testCaseName="SystemAudioPlayer_Play_Buffer_Invalid_Player_Id" desc="Attempts to play buffer with a non-existent player ID, expects an error response">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Play_Buffer_With_Invalid_Id" method="Play_Buffer">
+            <params>
+                <param tag="id" value="-1" />
+                <param tag="data" value="180" />
+            </params>
+            <resultGeneration useMethodTag="success_negative_status_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 58 -->
+    <!-- Play buffer with empty data -->
+    <testCase testCaseId="SAP_58" testCaseName="SystemAudioPlayer_Play_Buffer_Empty_Data" desc="Attempts to play buffer with an empty data parameter on a valid data-source player, expects an error response">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Open_SAP_Player_PCM_Data" method="Open_Player" saveResult="true">
+            <params>
+                <param tag="audiotype" value="pcm" />
+                <param tag="sourcetype" value="data" />
+                <param tag="playmode" value="system" />
+            </params>
+            <resultGeneration useMethodTag="systemaudioplayer_open_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Play_Buffer_With_Empty_Data" method="Play_Buffer">
+            <params>
+                <param tag="id" usePreviousResult="true" Id="1" useMethodTag="systemaudioplayer_get_player_id" />
+                <param tag="data" value="" />
+            </params>
+            <resultGeneration useMethodTag="success_negative_status_validation" />
+        </testStep>
+        <testStep testStepId="3" name="Close_Player" method="Close_Player">
+            <params>
+                <param tag="id" usePreviousResult="true" Id="1" useMethodTag="systemaudioplayer_get_player_id" />
+            </params>
+            <resultGeneration useMethodTag="systemaudioplayer_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 59 -->
+    <!-- Play buffer after player is closed -->
+    <testCase testCaseId="SAP_59" testCaseName="SystemAudioPlayer_Play_Buffer_On_Closed_Player_Error_State" desc="Attempts to play buffer on a player that was already closed, expects an error response">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Open_SAP_Player_PCM_Data" method="Open_Player" saveResult="true">
+            <params>
+                <param tag="audiotype" value="pcm" />
+                <param tag="sourcetype" value="data" />
+                <param tag="playmode" value="system" />
+            </params>
+            <resultGeneration useMethodTag="systemaudioplayer_open_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Close_Player" method="Close_Player">
+            <params>
+                <param tag="id" usePreviousResult="true" Id="1" useMethodTag="systemaudioplayer_get_player_id" />
+            </params>
+            <resultGeneration useMethodTag="systemaudioplayer_success_validation" />
+        </testStep>
+        <testStep testStepId="3" name="Play_Buffer_On_Closed_Player" method="Play_Buffer">
+            <params>
+                <param tag="id" usePreviousResult="true" Id="1" useMethodTag="systemaudioplayer_get_player_id" />
+                <param tag="data" value="180" />
+            </params>
+            <resultGeneration useMethodTag="success_negative_status_validation" />
+        </testStep>
+    </testCase>
 </testPlugin>

@@ -29,7 +29,7 @@
         </method>
         <method name="Deactivate_Plugin" api="deactivate" type="method" desc="deactivates a plugin" >
             <params>
-                <param tag="callsign" defaultValue="null"/>
+                <param tag="callsign" defaultValue="null" type="string"/>
             </params>
             <expectedValues>null</expectedValues>
         </method>
@@ -45,6 +45,8 @@
         </method>
         <method name="Process_Info" api="processinfo" type="property" desc="Gives information about the framework process"/>
         <method name="Environment_Variable" api="environment" type="property" desc="Gives value of an environment variable"/>
+        <method name="Get_Build_Info" api="buildinfo" type="property" desc="Provides access to the build information"/>
+        <method name="Get_Versions" api="versions" type="method" desc="Retrieves a list of JSON-RPC interfaces offered by this service"/>
         <method name="Get_Active_Connections_Info" api="links" type="property" desc="Gives information about active connections" >
             <expectedValues>WebServer,WebSocket,RawSocket,Closed,Suspended</expectedValues>
         </method>
@@ -110,6 +112,9 @@
 	<method name="Get_WiFi_MAC" api="wifimac" type="property" desc="Provides access to the WIFI MAC addresses"/>
 	<method name="Get_Device_ID" api="deviceId" type="property" desc="Provides access to the stable alphanumeric device identifier"/>
 	<method name="Get_Hardware_ID" api="hardwareId" type="property" desc="Provides access to the hardware identifier"/>
+	<method name="Get_Display_Brand_Name" api="displaybrandname" type="property" desc="Provides access to the device display brand name"/>
+	<method name="Get_OS_Name" api="osname" type="property" desc="Provides access to the operating system name"/>
+	<method name="Get_OS_Version" api="osversion" type="property" desc="Provides access to the operating system version"/>
     </plugin>
 
 
@@ -122,6 +127,11 @@
     </plugin>
 
 
+
+    <!-- GoogleCast Plugin Information -->
+    <plugin pluginName="GoogleCast" serviceName="org.rdk.GoogleCast" serviceVersion="1">
+        <method name="Get_Cast_Status" api="getCastStatus" type="property" desc="Status of cast shell interfacing via Cast control API"/>
+    </plugin>
 
     <!-- TraceControl Plugin Information -->
     <plugin pluginName="TraceControl" serviceName="TraceControl" serviceVersion="1">
@@ -1200,6 +1210,7 @@
         <method name="Get_Quantization_Range" api="quantizationrange" type="property" desc="Provides access to the display quantization range"/>
         <method name="Get_Colorimetry" api="colorimetry" type="property" desc="Provides access to the display colorimetry"/>
         <method name="Get_EOTF" api="eotf" type="property" desc="Provides access to the display Electro Optical Transfer Function"/>
+        <method name="Get_Current_Colorimetry" api="getCurrentColorimetry" type="method" desc="Returns the active colorimetry standard of the current connected video port"/>
 	<event name="Event_Pre_Post_Resolution_Change" eventName="updated" eventId="client.events.1" type="event" desc="Fires on changing the resolution"/>
     </plugin>
 
@@ -1431,6 +1442,53 @@
         <method name="Get_Connected_Devices" api="getConnectedDevices" type="method" desc="Returns a list of connected devices to this device" />
         <method name="Get_Paired_Devices" api="getPairedDevices" type="method" desc="Returns a list of devices that have paired with this device" />
         <method name="Get_API_Version_Number" api="getApiVersionNumber" type="method" desc="Provides the current API version number" />
+        <method name="Get_Audio_Info" api="getAudioInfo" type="method" desc="Provides information on the currently playing audio from an external source">
+            <params>
+                <param tag="deviceID" defaultValue="null" type="string"/>
+            </params>
+        </method>
+        <method name="Get_Device_Volume_Mute_Info" api="getDeviceVolumeMuteInfo" type="method" desc="Gets the volume information of the given Bluetooth device ID">
+            <params>
+                <param tag="deviceID" defaultValue="null" type="string"/>
+                <param tag="deviceProfile" defaultValue="null" type="string"/>
+            </params>
+        </method>
+        <method name="Set_Device_Volume_Mute_Info" api="setDeviceVolumeMuteInfo" type="method" desc="Sets the volume and mute of the connected Bluetooth device ID">
+            <params>
+                <param tag="deviceID" defaultValue="null" type="string"/>
+                <param tag="deviceProfile" defaultValue="null" type="string"/>
+                <param tag="volume" defaultValue="50" type="string"/>
+                <param tag="mute" defaultValue="0" type="string"/>
+            </params>
+        </method>
+        <method name="Respond_To_Event" api="respondToEvent" type="method" desc="Responds to a pairing, connection or playback request event">
+            <params>
+                <param tag="deviceID" defaultValue="null" type="string"/>
+                <param tag="eventType" defaultValue="onPairingRequest" type="string"/>
+                <param tag="responseValue" defaultValue="ACCEPTED" type="string"/>
+            </params>
+        </method>
+        <method name="Send_Audio_Playback_Command" api="sendAudioPlaybackCommand" type="method" desc="Controls the connected audio source">
+            <params>
+                <param tag="deviceID" defaultValue="null" type="string"/>
+                <param tag="command" defaultValue="PLAY" type="string"/>
+            </params>
+        </method>
+        <method name="Set_Audio_Stream" api="setAudioStream" type="method" desc="Sets the primary or auxiliary audio-out to the given Bluetooth device">
+            <params>
+                <param tag="deviceID" defaultValue="null" type="string"/>
+                <param tag="audioStreamName" defaultValue="PRIMARY" type="string"/>
+            </params>
+        </method>
+        <event name="Event_On_Connection_Request" eventName="onConnectionRequest" eventId="client.events.1" type="event" desc="Connection request from a device" />
+        <event name="Event_On_Pairing_Request" eventName="onPairingRequest" eventId="client.events.1" type="event" desc="Pairing request from a device" />
+        <event name="Event_On_Playback_Request" eventName="onPlaybackRequest" eventId="client.events.1" type="event" desc="Playback request from a device" />
+        <event name="Event_On_Playback_Change" eventName="onPlaybackChange" eventId="client.events.1" type="event" desc="Playback state change" />
+        <event name="Event_On_Playback_New_Track" eventName="onPlaybackNewTrack" eventId="client.events.1" type="event" desc="New track started" />
+        <event name="Event_On_Playback_Progress" eventName="onPlaybackProgress" eventId="client.events.1" type="event" desc="Playback progress update" />
+        <event name="Event_On_Device_Found" eventName="onDeviceFound" eventId="client.events.1" type="event" desc="A device was found" />
+        <event name="Event_On_Device_Lost" eventName="onDeviceLost" eventId="client.events.1" type="event" desc="A device was lost" />
+        <event name="Event_On_Device_Media_Status" eventName="onDeviceMediaStatus" eventId="client.events.1" type="event" desc="Device volume or mute changed" />
         <event name="Event_On_Discovered_Device" eventName="onDiscoveredDevice" eventId="client.events.1" type="event" desc="Gives discovered Bluetooth devices" />
         <event name="Event_On_Status_Changed" eventName="onStatusChanged" eventId="client.events.1" type="event" desc="Gives status change information" />
         <event name="Event_On_Request_Failed" eventName="onRequestFailed" eventId="client.events.1" type="event" desc="Indicates on request failed" />
@@ -1478,6 +1536,108 @@
             </params>
         </method>
 	<event name="Event_OnKeystroke_Mask_Enabled_Change" eventName="onKeystrokeMaskEnabledChange" eventId="client.events.1" type="event" desc="Keystroke mask status  Change event"/>
+    </plugin>
+
+
+    <!-- SystemMode Plugin Information -->
+    <plugin pluginName="SystemMode" serviceName="org.rdk.SystemMode" serviceVersion="1">
+        <method name="Client_Activated" api="clientActivated" type="method" desc="Records the activation of a client plugin for a system mode">
+            <params>
+                <param tag="callsign" defaultValue="com.example.client" type="string" />
+                <param tag="systemMode" defaultValue="device_optimize" type="string" />
+            </params>
+        </method>
+        <method name="Client_Deactivated" api="clientDeactivated" type="method" desc="Records the deactivation of a client plugin for a system mode">
+            <params>
+                <param tag="callsign" defaultValue="com.example.client" type="string" />
+                <param tag="systemMode" defaultValue="device_optimize" type="string" />
+            </params>
+        </method>
+        <method name="Get_State" api="getState" type="method" desc="Gets the current state of a system mode">
+            <params>
+                <param tag="systemMode" defaultValue="device_optimize" type="string" />
+            </params>
+        </method>
+        <method name="Request_State" api="requestState" type="method" desc="Requests a new state for a system mode">
+            <params>
+                <param tag="systemMode" defaultValue="device_optimize" type="string" />
+                <param tag="state" defaultValue="video" type="string" />
+            </params>
+        </method>
+    </plugin>
+
+
+    <!-- AudioOutput Plugin Information -->
+    <plugin pluginName="AudioOutput" serviceName="org.rdk.AudioOutput" serviceVersion="1">
+        <method name="Dolby_Atmos_Experience" api="dolbyAtmosExperience" type="method" desc="Returns whether Dolby Atmos Experience is enabled"/>
+        <method name="Get_Muted" api="getMuted" type="method" desc="Returns the mute status for the given audio port">
+            <params>
+                <param tag="audioPort" defaultValue="SPEAKER0" type="string" />
+            </params>
+        </method>
+        <method name="Get_Volume_Level" api="getVolumeLevel" type="method" desc="Gets the volume level for the given audio port">
+            <params>
+                <param tag="audioPort" defaultValue="SPEAKER0" type="string" />
+            </params>
+        </method>
+        <method name="Set_Muted" api="setMuted" type="method" desc="Mutes or unmutes the given audio port">
+            <params>
+                <param tag="audioPort" defaultValue="SPEAKER0" type="string" />
+                <param tag="muted" defaultValue="true" type="bool" />
+            </params>
+        </method>
+        <method name="Set_Volume_Level" api="setVolumeLevel" type="method" desc="Sets the volume level for the given audio port">
+            <params>
+                <param tag="audioPort" defaultValue="SPEAKER0" type="string" />
+                <param tag="volumeLevel" defaultValue="50" type="int" />
+            </params>
+        </method>
+        <method name="Invalid_Set_Muted" api="setMuted" type="method" desc="setMuted with a non-boolean muted value">
+            <params>
+                <param tag="audioPort" defaultValue="SPEAKER0" type="string" />
+                <param tag="muted" defaultValue="null" type="string" />
+            </params>
+        </method>
+        <method name="Invalid_Set_Volume_Level" api="setVolumeLevel" type="method" desc="setVolumeLevel with a non-integer volume value">
+            <params>
+                <param tag="audioPort" defaultValue="SPEAKER0" type="string" />
+                <param tag="volumeLevel" defaultValue="null" type="string" />
+            </params>
+        </method>
+        <event name="Event_On_Dolby_Atmos_Experience_Changed" eventName="onDolbyAtmosExperienceChanged" eventId="client.events.1" type="event" desc="Dolby Atmos Experience changed event"/>
+        <event name="Event_On_Mute_Status_Changed" eventName="onMuteStatusChanged" eventId="client.events.2" type="event" desc="Mute status changed event"/>
+        <event name="Event_On_Volume_Level_Changed" eventName="onVolumeLevelChanged" eventId="client.events.3" type="event" desc="Volume level changed event"/>
+    </plugin>
+
+    <!-- Telemetry Plugin Information -->
+    <plugin pluginName="Telemetry" serviceName="org.rdk.Telemetry" serviceVersion="1">
+        <method name="Telemetry_Abort_Report" api="abortReport" type="method" desc="Aborts an ongoing telemetry report upload" />
+        <method name="Telemetry_Is_OptOut" api="isOptOutTelemetry" type="method" desc="Checks the telemetry opt-out status">
+            <expectedValues>True,False</expectedValues>
+        </method>
+        <method name="Telemetry_Log_Application_Event" api="logApplicationEvent" type="method" desc="Logs an application event">
+            <params>
+                <param tag="eventName" defaultValue="UserLogin" type="string" />
+                <param tag="eventValue" defaultValue="Success" type="string" />
+            </params>
+        </method>
+        <method name="Telemetry_Set_OptOut" api="setOptOutTelemetry" type="method" desc="Sets the telemetry opt-out status">
+            <params>
+                <param tag="Opt-Out" defaultValue="true" type="bool" />
+            </params>
+        </method>
+        <method name="Telemetry_Set_Report_Profile_Status" api="setReportProfileStatus" type="method" desc="Sets the status of telemetry reporting">
+            <params>
+                <param tag="status" defaultValue="STARTED" type="string" />
+            </params>
+        </method>
+        <method name="String_OptOut_Telemetry" api="setOptOutTelemetry" type="method" desc="Sets the telemetry opt-out status with string type">
+            <params>
+                <param tag="Opt-Out" type="string" />
+            </params>
+        </method>
+        <method name="Telemetry_Upload_Report" api="uploadReport" type="method" desc="Uploads the telemetry report" />
+        <event name="Event_Telemetry_On_Report_Upload" eventName="onReportUpload" eventId="client.events.1" type="event" desc="Triggered after the telemetry report upload"/>
     </plugin>
 
 
@@ -1890,6 +2050,86 @@
         <event name="Event_Resolution_PreChange" eventName="resolutionPreChange" eventId="client.events.1" type="event" desc="Triggered on resolution pre-change"/>
         <event name="Event_Zoom_Settings_Updated" eventName="zoomSettingUpdated" eventId="client.events.1" type="event" desc="Zoom settings updated event "/>
 	<event name="Event_Resolution_Changed" eventName="resolutionChanged" eventId="client.events.1" type="event" desc="Fires on changing resolution"/>
+        <method name="Get_Audio_Encoding" api="getAudioEncoding" type="method" desc="Returns audio encoding configured for the selected audio port">
+            <params>
+                <param tag="audioPort" type="string"/>
+            </params>
+        </method>
+        <method name="Set_Audio_Encoding" api="setAudioEncoding" type="method" desc="Sets audio encoding for the selected audio port">
+            <params>
+                <param tag="audioPort" type="string"/>
+                <param tag="encoding" type="string"/>
+            </params>
+        </method>
+        <method name="Get_Display_Aspect_Ratio" api="getDisplayAspectRatio" type="method" desc="Returns display aspect ratio of the selected video display">
+            <params>
+                <param tag="videoDisplay" type="string"/>
+            </params>
+        </method>
+        <method name="Get_Enable_Video_Port" api="getEnableVideoPort" type="method" desc="Returns whether the video display output port is enabled">
+            <params>
+                <param tag="videoDisplay" type="string"/>
+            </params>
+        </method>
+        <method name="Set_Enable_Video_Port" api="setEnableVideoPort" type="method" desc="Enables or disables the video display output port">
+            <params>
+                <param tag="videoDisplay" type="string"/>
+                <param tag="enable" type="bool"/>
+            </params>
+        </method>
+        <method name="Get_Primary_Language" api="getPrimaryLanguage" type="method" desc="Returns the primary language">
+            <params>
+                <param tag="audioPort" type="string"/>
+            </params>
+        </method>
+        <method name="Set_Primary_Language" api="setPrimaryLanguage" type="method" desc="Sets the primary language">
+            <params>
+                <param tag="audioPort" type="string"/>
+                <param tag="lang" type="string"/>
+            </params>
+        </method>
+        <method name="Get_Secondary_Language" api="getSecondaryLanguage" type="method" desc="Returns the secondary language">
+            <params>
+                <param tag="audioPort" type="string"/>
+            </params>
+        </method>
+        <method name="Set_Secondary_Language" api="setSecondaryLanguage" type="method" desc="Sets the secondary language">
+            <params>
+                <param tag="audioPort" type="string"/>
+                <param tag="lang" type="string"/>
+            </params>
+        </method>
+        <method name="Get_Supported_MS12_Config" api="getSupportedMS12Config" type="method" desc="Returns supported MS12 config of the platform"/>
+        <method name="Get_Supported_Video_Coding_Formats" api="getSupportedVideoCodingFormats" type="method" desc="Returns supported video coding formats of the decoder"/>
+        <method name="Get_Video_Codec_Info" api="getVideoCodecInfo" type="method" desc="Returns codec profile and level entries for the codec">
+            <params>
+                <param tag="codec" type="string"/>
+            </params>
+        </method>
+        <method name="Set_Audio_Ducking" api="setAudioDucking" type="method" desc="Sets audio ducking on the selected audio port">
+            <params>
+                <param tag="audioPort" type="string"/>
+                <param tag="mode" type="string"/>
+                <param tag="mute" type="bool"/>
+                <param tag="enable" type="bool"/>
+                <param tag="relative" type="bool"/>
+                <param tag="volume" type="float"/>
+                <param tag="action" type="string"/>
+                <param tag="duckingType" type="string"/>
+                <param tag="level" type="int"/>
+            </params>
+        </method>
+        <method name="Set_Force_HDR_Mode" api="setForceHDRMode" type="method" desc="Sets the forced HDR mode">
+            <params>
+                <param tag="hdr_mode" type="string"/>
+            </params>
+        </method>
+        <event name="Event_Active_Input_Changed" eventName="activeInputChanged" eventId="client.events.1" type="event" desc="Triggered on active input change (RxSense)"/>
+        <event name="Event_Atmos_Capability_Changed" eventName="AtmosCapabilityChanged" eventId="client.events.1" type="event" desc="Triggered when sink Atmos capability changes"/>
+        <event name="Event_Audio_Format_Changed" eventName="audioFormatChanged" eventId="client.events.1" type="event" desc="Triggered when the audio format changes"/>
+        <event name="Event_Connected_AudioPort_Updated" eventName="connectedAudioPortUpdated" eventId="client.events.1" type="event" desc="Triggered when the connected audio port is updated"/>
+        <event name="Event_Connected_VideoDisplays_Updated" eventName="connectedVideoDisplaysUpdated" eventId="client.events.1" type="event" desc="Triggered when the connected video display is updated"/>
+        <event name="Event_Video_Format_Changed" eventName="videoFormatChanged" eventId="client.events.1" type="event" desc="Triggered when the video format changes"/>
     </plugin>
 
     <!-- Messenger Plugin Information -->
@@ -1934,6 +2174,7 @@
             <expectedValues>null</expectedValues>
         </method>
         <method name="Get_Status" api="status"  type="property" desc="Provides access to the service statistics" />
+        <event name="Event_Action" eventName="action" eventId="client.events.1" type="event" desc="Signals an action taken by the Monitor" />
     </plugin>
 
     <!-- ScreenCapture Plugin Information -->
@@ -2015,6 +2256,113 @@
         <method name="AVInput_ContentProtected" api="contentProtected" type="method" desc="Checks for content protection" >
             <expectedValues>True</expectedValues>
         </method>
+        <method name="AVInput_GetARCPortId" api="getARCPortId" type="method" desc="Returns the ARC port id of the panel" />
+        <method name="AVInput_GetEdid2AllmSupport" api="getEdid2AllmSupport" type="method" desc="Returns the ALLM bit in EDID">
+            <params>
+                <param tag="portId" type="string" />
+            </params>
+        </method>
+        <method name="AVInput_SetEdid2AllmSupport" api="setEdid2AllmSupport" type="method" desc="Sets the ALLM bit in EDID">
+            <params>
+                <param tag="portId" type="string" />
+                <param tag="allmSupport" type="bool" />
+            </params>
+        </method>
+        <method name="AVInput_GetEdidVersion" api="getEdidVersion" type="method" desc="Returns the EDID version">
+            <params>
+                <param tag="portId" type="string" />
+            </params>
+        </method>
+        <method name="AVInput_SetEdidVersion" api="setEdidVersion" type="method" desc="Sets the EDID version">
+            <params>
+                <param tag="portId" type="string" />
+                <param tag="edidVersion" type="string" />
+            </params>
+        </method>
+        <method name="AVInput_GetGameFeatureStatus" api="getGameFeatureStatus" type="method" desc="Returns the game feature status">
+            <params>
+                <param tag="portId" type="string" />
+                <param tag="gameFeature" type="string" />
+            </params>
+        </method>
+        <method name="AVInput_GetHdmiVersion" api="getHdmiVersion" type="method" desc="Gets the maximum HDMI compatibility version supported by the port">
+            <params>
+                <param tag="portId" type="string" />
+            </params>
+        </method>
+        <method name="AVInput_GetRawSPD" api="getRawSPD" type="method" desc="Returns the SPD infoFrame as raw bits">
+            <params>
+                <param tag="portId" type="string" />
+            </params>
+        </method>
+        <method name="AVInput_GetSPD" api="getSPD" type="method" desc="Returns the SPD infoFrame information">
+            <params>
+                <param tag="portId" type="string" />
+            </params>
+        </method>
+        <method name="AVInput_GetSupportedGameFeatures" api="getSupportedGameFeatures" type="method" desc="Returns the supported game features" />
+        <method name="AVInput_GetVRRFrameRate" api="getVRRFrameRate" type="method" desc="Returns the current VRR frame rate">
+            <params>
+                <param tag="portId" type="string" />
+            </params>
+        </method>
+        <method name="AVInput_GetVRRSupport" api="getVRRSupport" type="method" desc="Returns the VRR support bit in EDID">
+            <params>
+                <param tag="portId" type="string" />
+            </params>
+        </method>
+        <method name="AVInput_SetVRRSupport" api="setVRRSupport" type="method" desc="Sets the VRR support bit in EDID">
+            <params>
+                <param tag="portId" type="string" />
+                <param tag="vrrSupport" type="bool" />
+            </params>
+        </method>
+        <method name="AVInput_ReadEDID" api="readEDID" type="method" desc="Returns the current EDID value">
+            <params>
+                <param tag="portId" type="string" />
+            </params>
+        </method>
+        <method name="AVInput_WriteEDID" api="writeEDID" type="method" desc="Changes the current EDID value">
+            <params>
+                <param tag="portId" type="string" />
+                <param tag="message" type="string" />
+            </params>
+        </method>
+        <method name="AVInput_SetMixerLevels" api="setMixerLevels" type="method" desc="Sets the audio mixer levels">
+            <params>
+                <param tag="primaryVolume" type="int" />
+                <param tag="inputVolume" type="int" />
+            </params>
+        </method>
+        <method name="AVInput_SetVideoRectangle" api="setVideoRectangle" type="method" desc="Sets the HDMI/Composite input video window">
+            <params>
+                <param tag="x" type="int" />
+                <param tag="y" type="int" />
+                <param tag="w" type="int" />
+                <param tag="h" type="int" />
+                <param tag="typeOfInput" type="string" />
+            </params>
+        </method>
+        <method name="AVInput_StartInput" api="startInput" type="method" desc="Activates the input port as primary video source">
+            <params>
+                <param tag="portId" type="string" />
+                <param tag="typeOfInput" type="string" />
+                <param tag="requestAudioMix" type="bool" />
+                <param tag="plane" type="int" />
+                <param tag="topMost" type="bool" />
+            </params>
+        </method>
+        <method name="AVInput_StopInput" api="stopInput" type="method" desc="Deactivates the input port selected as primary video source">
+            <params>
+                <param tag="typeOfInput" type="string" />
+            </params>
+        </method>
+        <event name="Event_AVInput_On_AviContentTypeUpdate" eventName="aviContentTypeUpdate" eventId="client.events.1" type="event" desc="Triggered when the AVI content type of an input changes" />
+        <event name="Event_AVInput_On_GameFeatureStatusUpdate" eventName="gameFeatureStatusUpdate" eventId="client.events.1" type="event" desc="Triggered when a game feature status of an input changes" />
+        <event name="Event_AVInput_On_Devices_Changed" eventName="onDevicesChanged" eventId="client.events.1" type="event" desc="Triggered when the list of input devices changes" />
+        <event name="Event_AVInput_On_Input_Status_Changed" eventName="onInputStatusChanged" eventId="client.events.1" type="event" desc="Triggered when the input status changes" />
+        <event name="Event_AVInput_On_Signal_Changed" eventName="onSignalChanged" eventId="client.events.1" type="event" desc="Triggered when the signal status of an input changes" />
+        <event name="Event_AVInput_Video_Stream_Info_Update" eventName="videoStreamInfoUpdate" eventId="client.events.1" type="event" desc="Triggered when the video stream info of an input changes" />
     </plugin>
 
     <!-- HdmiInput Plugin Information -->
@@ -2082,6 +2430,216 @@
 	    <event name="Event_AudioMode_Changed" eventName="dolby_audiomodechanged" eventId="client.events.1" type="event" desc="Notifies audio mode changed event" />
     </plugin>
   
+    <!-- Account Plugin Information -->
+    <plugin pluginName="Account" serviceName="org.rdk.Account" serviceVersion="1">
+        <method name="Get_Last_Checkout_Reset_Time" api="getLastCheckoutResetTime" type="method" desc="Gets the last reset time for Hotel Checkout" />
+        <method name="Set_Last_Checkout_Reset_Time" api="setLastCheckoutResetTime" type="method" desc="Sets the last reset time for Hotel Checkout">
+            <params>
+                <param tag="resetTime" type="int" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Set_Last_Checkout_Reset_Time_String" api="setLastCheckoutResetTime" type="method" desc="Sets the last reset time with a string value (negative scenarios)">
+            <params>
+                <param tag="resetTime" type="string" defaultValue="null" />
+            </params>
+        </method>
+    </plugin>
+
+    <!-- NativeJS Plugin Information -->
+    <plugin pluginName="NativeJS" serviceName="org.rdk.NativeJS" serviceVersion="1">
+        <method name="Create_Application" api="createApplication" type="method" desc="Creates a NativeJS application">
+            <params>
+                <param tag="options" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Get_Applications" api="getApplications" type="method" desc="Gets details of existing applications" />
+        <method name="Run_Application" api="runApplication" type="method" desc="Runs a NativeJS application">
+            <params>
+                <param tag="id" type="int" defaultValue="null" />
+                <param tag="url" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Run_JavaScript" api="runJavaScript" type="method" desc="Runs NativeJS code in an application">
+            <params>
+                <param tag="id" type="int" defaultValue="null" />
+                <param tag="code" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Terminate_Application" api="terminateApplication" type="method" desc="Destroys a running NativeJS application">
+            <params>
+                <param tag="id" type="int" defaultValue="null" />
+            </params>
+        </method>
+    </plugin>
+
+    <!-- MotionDetection Plugin Information -->
+    <plugin pluginName="MotionDetection" serviceName="org.rdk.MotionDetection" serviceVersion="1">
+        <method name="Arm" api="arm" type="method" desc="Enables a motion detector in the requested mode">
+            <params>
+                <param tag="index" type="string" defaultValue="null" />
+                <param tag="mode" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Disarm" api="disarm" type="method" desc="Disables the specified motion detector">
+            <params>
+                <param tag="index" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Get_Last_Motion_Event_Elapsed_Time" api="getLastMotionEventElapsedTime" type="method" desc="Returns the elapsed time since the last motion event">
+            <params>
+                <param tag="index" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Get_Motion_Detectors" api="getMotionDetectors" type="method" desc="Returns the available motion detectors and their information" />
+        <method name="Get_Motion_Events_Active_Period" api="getMotionEventsActivePeriod" type="method" desc="Returns the configured active period of the motion sensor" />
+        <method name="Get_No_Motion_Period" api="getNoMotionPeriod" type="method" desc="Returns the no-motion period for the motion detector">
+            <params>
+                <param tag="index" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Get_Sensitivity" api="getSensitivity" type="method" desc="Returns the sensitivity configuration for the motion detector">
+            <params>
+                <param tag="index" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Is_Armed" api="isarmed" type="method" desc="Returns whether the motion detector is enabled">
+            <params>
+                <param tag="index" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Set_Motion_Events_Active_Period" api="setMotionEventsActivePeriod" type="method" desc="Sets the active period of the motion sensor">
+            <params paramType="userGenerate" useMethodTag="motiondetection_active_period_params">
+                <param tag="index" type="string" defaultValue="null" />
+                <param tag="nowTime" type="int" defaultValue="null" />
+                <param tag="startTime" type="int" defaultValue="null" />
+                <param tag="endTime" type="int" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Set_No_Motion_Period" api="setNoMotionPeriod" type="method" desc="Sets the no-motion period in seconds">
+            <params>
+                <param tag="index" type="string" defaultValue="null" />
+                <param tag="period" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Set_Sensitivity" api="setSensitivity" type="method" desc="Sets the sensitivity of the motion detector">
+            <params>
+                <param tag="index" type="string" defaultValue="null" />
+                <param tag="name" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <event name="Event_On_Motion_Event" eventName="onMotionEvent" eventId="client.events.1" type="event" desc="Triggered when an armed motion detector detects motion or no motion" />
+    </plugin>
+
+    <!-- Analytics Plugin Information -->
+    <plugin pluginName="Analytics" serviceName="org.rdk.Analytics" serviceVersion="1">
+        <method name="Send_Event" api="sendEvent" type="method" desc="Sends an analytics event to the analytics backend">
+            <params paramType="userGenerate" useMethodTag="analytics_send_event_params">
+                <param tag="eventName" type="string" defaultValue="null" />
+                <param tag="eventVersion" type="string" defaultValue="null" />
+                <param tag="eventSource" type="string" defaultValue="null" />
+                <param tag="eventSourceVersion" type="string" defaultValue="null" />
+                <param tag="cetList" type="string" defaultValue="null" />
+                <param tag="epochTimestamp" type="int" defaultValue="null" />
+                <param tag="uptimeTimestamp" type="int" defaultValue="null" />
+                <param tag="appId" type="string" defaultValue="null" />
+                <param tag="eventPayload" type="string" defaultValue="null" />
+                <param tag="additionalContext" type="string" defaultValue="null" />
+            </params>
+        </method>
+    </plugin>
+
+    <!-- AppGateway Plugin Information -->
+    <plugin pluginName="AppGateway" serviceName="org.rdk.AppGateway" serviceVersion="1">
+        <method name="Configure" api="configure" type="method" desc="Adds additional resolution paths to the gateway">
+            <params paramType="directList">
+                <param tag="paths" type="string" defaultValue="null" />
+            </params>
+        </method>
+    </plugin>
+
+    <!-- AppActions Plugin Information -->
+    <plugin pluginName="AppActions" serviceName="org.rdk.AppActions" serviceVersion="1">
+        <method name="Action_Start" api="actionStart" type="method" desc="Starts an action for the given intent and handler app">
+            <params>
+                <param tag="initiator" type="string" defaultValue="null" />
+                <param tag="intent" type="string" defaultValue="null" />
+                <param tag="handlerAppId" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Action_Start_Int" api="actionStart" type="method" desc="Starts an action with numeric initiator (negative scenarios)">
+            <params>
+                <param tag="initiator" type="int" defaultValue="null" />
+                <param tag="intent" type="string" defaultValue="null" />
+                <param tag="handlerAppId" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <event name="Event_On_Action_Start_Request" eventName="onActionStartRequest" eventId="client.events.1" type="event" desc="Notifies when an action start event occurs" />
+    </plugin>
+
+    <!-- AmazonPrime Plugin Information -->
+    <plugin pluginName="AmazonPrime" serviceName="org.rdk.AmazonPrime" serviceVersion="1">
+        <method name="Factory_Reset_Request" api="factoryResetRequest" type="method" desc="Factory reset amazon prime app data" />
+        <method name="Personal_Info_Request" api="personalInfoRequest" type="method" desc="Request for personal access token to amazon prime app" />
+        <method name="Set_Deep_Link" api="setDeepLink" type="method" desc="Set the deeplink command for amazon prime">
+            <params>
+                <param tag="command" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Set_Deep_Link_Int" api="setDeepLink" type="method" desc="Set the deeplink command with a numeric value (negative scenarios)">
+            <params>
+                <param tag="command" type="int" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Set_Launch_Reason" api="setLaunchReason" type="method" desc="Set launch reason for amazon prime app">
+            <params>
+                <param tag="command" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Set_Launch_Reason_Int" api="setLaunchReason" type="method" desc="Set launch reason with a numeric value (negative scenarios)">
+            <params>
+                <param tag="command" type="int" defaultValue="null" />
+            </params>
+        </method>
+        <event name="Event_AmazonPrime_State_Change" eventName="StateChange" eventId="client.events.1" type="event" desc="Triggered whenever the App state changes" />
+    </plugin>
+
+    <!-- Netflix Plugin Information -->
+    <plugin pluginName="Netflix" serviceName="org.rdk.Netflix" serviceVersion="1">
+        <method name="Netflix_Get_Esn" api="esn" type="method" desc="Gets the ESN value (read-only property)" />
+        <method name="Netflix_Factory_Reset" api="factoryreset" type="method" desc="Performs a Netflix factory reset" />
+        <method name="Netflix_System_Command" api="systemcommand" type="method" desc="Executes the specified Netflix system command">
+            <params>
+                <param tag="command" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Netflix_System_Command_Int" api="systemcommand" type="method" desc="System command with numeric value (negative scenarios)">
+            <params>
+                <param tag="command" type="int" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Netflix_Set_Visibility" api="visibility" type="method" desc="Sets the Netflix visibility (visible or hidden)">
+            <params paramType="directString">
+                <param tag="visibility" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <method name="Netflix_Voice_Command" api="voicecommand" type="method" desc="Executes the specified Netflix voice command">
+            <params paramType="userGenerate" useMethodTag="netflix_voice_command_params">
+                <param tag="assistant" type="string" defaultValue="null" />
+                <param tag="lang" type="string" defaultValue="null" />
+                <param tag="micType" type="string" defaultValue="null" />
+                <param tag="timeout" type="int" defaultValue="null" />
+                <param tag="command" type="string" defaultValue="null" />
+                <param tag="intents" type="string" defaultValue="null" />
+                <param tag="resourceType" type="string" defaultValue="null" />
+                <param tag="resourceValue" type="string" defaultValue="null" />
+                <param tag="utterancetext" type="string" defaultValue="null" />
+            </params>
+        </method>
+        <event name="Event_Netflix_Visibility_Change" eventName="visibilitychange" eventId="client.events.1" type="event" desc="Triggered when the Netflix visibility changes" />
+        <event name="Event_Netflix_Playback_Change" eventName="playbackchange" eventId="client.events.2" type="event" desc="Triggered when Netflix playback changes" />
+        <event name="Event_Netflix_State_Change" eventName="statechange" eventId="client.events.3" type="event" desc="Triggered when the Netflix suspended state changes" />
+    </plugin>
+
     <!-- PersistentStore Plugin Information -->
     <plugin pluginName="PersistentStore" serviceName="org.rdk.PersistentStore" serviceVersion="1">
         <method name="Set_Value" api="setValue" type="method" desc="Sets the value of the key for given the namespace" >
@@ -2953,12 +3511,26 @@
                 <param tag="hostname" type="string"/>
             </params>
         </method>
+        <method name="NetworkManager_Get_Captive_Portal_URI" api="GetCaptivePortalURI" type="method" desc="Gets the captive portal URI if connected to any captive portal network"/>
+        <method name="NetworkManager_Get_WiFi_Signal_Quality" api="GetWiFiSignalQuality" type="method" desc="Get WiFi signal quality of currently connected SSID"/>
+        <method name="NetworkManager_Start_WPS" api="StartWPS" type="method" desc="Initiates a connection using Wifi Protected Setup (WPS)">
+            <params>
+                <param tag="method" type="string"/>
+                <param tag="pin" type="string"/>
+            </params>
+        </method>
+        <method name="NetworkManager_Stop_WPS" api="StopWPS" type="method" desc="Cancels the in-progress WPS operation"/>
 
 	
 	<!-- Event Definitions -->
 	<event name="Event_On_Interface_StateChange" eventName="onInterfaceStateChange" eventId="client.events.1" type="event" desc="Triggered when an interface state is changed"/>
 	<event name="Event_On_AvailableSSIDs" eventName="onAvailableSSIDs" eventId="client.events.1" type="event" desc="Triggered when scan completes or when scan cancelled"/>
 	<event name="Event_On_WiFiStateChange" eventName="onWiFiStateChange" eventId="client.events.1" type="event" desc="Triggered when WIFI connection state get changed"/>
+	<event name="Event_On_Active_Interface_Change" eventName="onActiveInterfaceChange" eventId="client.events.1" type="event" desc="Triggered when the active interface changes"/>
+	<event name="Event_On_Internet_Status_Change" eventName="onInternetStatusChange" eventId="client.events.1" type="event" desc="Triggered when internet connectivity status changes"/>
+	<event name="Event_On_IP_Address_Change" eventName="onIPAddressChange" eventId="client.events.1" type="event" desc="Triggered when an IP address is acquired or lost"/>
+	<event name="Event_On_Route_Change" eventName="onRouteChange" eventId="client.events.1" type="event" desc="Triggered when the default route changes"/>
+	<event name="Event_On_WiFi_Signal_Quality_Change" eventName="onWiFiSignalQualityChange" eventId="client.events.1" type="event" desc="Triggered when the WiFi signal quality changes"/>
     </plugin>
 
     <!-- MaintenanceManager Plugin Information -->
@@ -3047,6 +3619,101 @@
                         <param tag="customKeys" type="string"/>
                 </params>
         </method>
+        <method name="RemoteControl_Cancel_FirmwareUpdate" api="cancelFirmwareUpdate" type="method" desc="Cancels an active firmware image update session">
+            <params>
+                <param tag="sessionId" type="string"/>
+            </params>
+        </method>
+        <method name="RemoteControl_Status_FirmwareUpdate" api="statusFirmwareUpdate" type="method" desc="Returns the status of an active firmware image update session">
+            <params>
+                <param tag="sessionId" type="string"/>
+            </params>
+        </method>
+        <method name="RemoteControl_Clear_IRCodes" api="clearIRCodes" type="method" desc="Clears the IR codes from the specified remote">
+            <params>
+                <param tag="remoteId" type="int"/>
+            </params>
+        </method>
+        <method name="RemoteControl_Clear_IRCodes_Negative" api="clearIRCodes" type="method" desc="Clears the IR codes from the specified remote (string typed value for negative tests)">
+            <params>
+                <param tag="remoteId" type="string"/>
+            </params>
+        </method>
+        <method name="RemoteControl_Get_IRCodes_AutoLookup" api="getIRCodesByAutoLookup" type="method" desc="Returns a list of available IR codes for the TV and AVRs"/>
+        <method name="RemoteControl_Get_IRCodes_ByNames" api="getIRCodesByNames" type="method" desc="Returns a list of IR codes for the AV device specified by the input parameters">
+            <params>
+                <param tag="avDevType" type="string"/>
+                <param tag="manufacturer" type="string"/>
+                <param tag="model" type="string"/>
+            </params>
+        </method>
+        <method name="RemoteControl_Initialize_IRDB" api="initializeIRDB" type="method" desc="Initializes the IR database"/>
+        <method name="RemoteControl_Set_IRCode" api="setIRCode" type="method" desc="Programs an IR code into the specified remote control">
+            <params>
+                <param tag="remoteId" type="int"/>
+                <param tag="avDevType" type="string"/>
+                <param tag="code" type="string"/>
+            </params>
+        </method>
+        <method name="RemoteControl_Set_IRCode_Negative" api="setIRCode" type="method" desc="Programs an IR code into the specified remote control (string typed remoteId for negative tests)">
+            <params>
+                <param tag="remoteId" type="string"/>
+                <param tag="avDevType" type="string"/>
+                <param tag="code" type="string"/>
+            </params>
+        </method>
+        <method name="RemoteControl_Start_FirmwareUpdate" api="startFirmwareUpdate" type="method" desc="Starts a firmware image update session for the specified remote(s)">
+            <params>
+                <param tag="macAddress" type="string"/>
+                <param tag="fileName" type="string"/>
+                <param tag="fileType" type="string"/>
+                <param tag="percentIncrement" type="int"/>
+            </params>
+        </method>
+        <method name="RemoteControl_Start_FirmwareUpdate_Negative" api="startFirmwareUpdate" type="method" desc="Starts a firmware image update session (string typed percentIncrement for negative tests)">
+            <params>
+                <param tag="macAddress" type="string"/>
+                <param tag="fileName" type="string"/>
+                <param tag="fileType" type="string"/>
+                <param tag="percentIncrement" type="string"/>
+            </params>
+        </method>
+        <method name="RemoteControl_Start_Pairing" api="startPairing" type="method" desc="Initiates pairing a remote with the STB">
+            <params paramType="userGenerate" useMethodTag="remotecontrol_pairing_params">
+                <param tag="timeout" type="int"/>
+                <param tag="screenBindEnable" type="bool"/>
+                <param tag="scanEnable" type="bool"/>
+                <param tag="macAddressList" type="string"/>
+            </params>
+        </method>
+        <method name="RemoteControl_Start_Pairing_Negative" api="startPairing" type="method" desc="Initiates pairing (string typed values for negative tests)">
+            <params>
+                <param tag="timeout" type="string"/>
+                <param tag="screenBindEnable" type="string"/>
+                <param tag="scanEnable" type="string"/>
+            </params>
+        </method>
+        <method name="RemoteControl_Stop_Pairing" api="stopPairing" type="method" desc="Cancels pairing a remote with the STB">
+            <params>
+                <param tag="screenBindDisable" type="bool"/>
+                <param tag="scanDisable" type="bool"/>
+            </params>
+        </method>
+        <method name="RemoteControl_Stop_Pairing_Negative" api="stopPairing" type="method" desc="Cancels pairing (string typed values for negative tests)">
+            <params>
+                <param tag="screenBindDisable" type="string"/>
+                <param tag="scanDisable" type="string"/>
+            </params>
+        </method>
+        <method name="RemoteControl_Unpair" api="unpair" type="method" desc="Unpairs remotes from the STB">
+            <params paramType="userGenerate" useMethodTag="remotecontrol_pairing_params">
+                <param tag="macAddressList" type="string"/>
+            </params>
+        </method>
+        <!-- Event Definitions -->
+        <event name="Event_On_FirmwareUpdateProgress" eventName="onFirmwareUpdateProgress" eventId="client.events.1" type="event" desc="Generated at 0 and 100 percent and each time a download percent increment is reached"/>
+        <event name="Event_On_Status" eventName="onStatus" eventId="client.events.2" type="event" desc="Triggered when the status of any supported STB remote network changes"/>
+        <event name="Event_On_Validation" eventName="onValidation" eventId="client.events.3" type="event" desc="Generated for manual pairing validation"/>
     </plugin>
 
     <!-- MiracastService Plugin Information -->
@@ -3279,6 +3946,42 @@
                 <param tag="enabled" type="string"/>
             </params>
         </method>
+        <method name="UserSettings_getMigrationState" api="getMigrationState" type="method" desc="Get the migration state of the respective key">
+            <params>
+                <param tag="key" type="string"/>
+            </params>
+        </method>
+        <method name="UserSettings_getMigrationStates" api="getMigrationStates" type="method" desc="Get the migration state of all the defined keys"/>
+        <method name="UserSettings_getPreferredCaptionsLanguages" api="getPreferredCaptionsLanguages" type="method" desc="Returns Preferred Captions Languages"/>
+        <method name="UserSettings_setPreferredCaptionsLanguages" api="setPreferredCaptionsLanguages" type="method" desc="Setting Preferred Captions Languages">
+            <params>
+                <param tag="preferredLanguages" type="string"/>
+            </params>
+        </method>
+        <method name="UserSettings_getPreferredClosedCaptionService" api="getPreferredClosedCaptionService" type="method" desc="Returns Preferred Closed Caption Service"/>
+        <method name="UserSettings_setPreferredClosedCaptionService" api="setPreferredClosedCaptionService" type="method" desc="Setting Preferred Closed Caption Service">
+            <params>
+                <param tag="service" type="string"/>
+            </params>
+        </method>
+        <method name="UserSettings_getViewingRestrictions" api="getViewingRestrictions" type="method" desc="Returns Viewing Restrictions"/>
+        <method name="UserSettings_setViewingRestrictions" api="setViewingRestrictions" type="method" desc="Setting Viewing Restrictions">
+            <params>
+                <param tag="viewingRestrictions" type="string"/>
+            </params>
+        </method>
+        <method name="UserSettings_getViewingRestrictionsWindow" api="getViewingRestrictionsWindow" type="method" desc="Returns Viewing Restrictions Window"/>
+        <method name="UserSettings_setViewingRestrictionsWindow" api="setViewingRestrictionsWindow" type="method" desc="Setting Viewing Restrictions Window">
+            <params>
+                <param tag="viewingRestrictionsWindow" type="string"/>
+            </params>
+        </method>
+        <method name="UserSettings_getVoiceGuidanceRate" api="getVoiceGuidanceRate" type="method" desc="Returns Voice Guidance Rate"/>
+        <method name="UserSettings_setVoiceGuidanceRate" api="setVoiceGuidanceRate" type="method" desc="Setting Voice Guidance Rate">
+            <params>
+                <param tag="rate" type="float"/>
+            </params>
+        </method>
 
         <!-- Event Definitions -->
         <event name="Event_On_AudioDescriptionChanged" eventName="onAudioDescriptionChanged" eventId="client.events.1" type="event" desc="Triggered when the audio description changes"/>
@@ -3295,6 +3998,11 @@
 	<event name="Event_On_PrivacyModeChanged" eventName="onPrivacyModeChanged" eventId="client.events.1" type="event" desc="Triggered when the Privacy Mode changes"/>
 	<event name="Event_On_PreferredAudioLanguagesChanged" eventName="onPreferredAudioLanguagesChanged" eventId="client.events.1" type="event" desc="Triggered when the audio preferred Audio languages changes"/>
 	<event name="Event_On_PresentationLanguageChanged" eventName="onPresentationLanguageChanged" eventId="client.events.1" type="event" desc="Triggered when the presentation Language changes"/>
+	<event name="Event_On_PreferredCaptionsLanguagesChanged" eventName="onPreferredCaptionsLanguagesChanged" eventId="client.events.1" type="event" desc="Triggered when the preferred captions languages change"/>
+	<event name="Event_On_PreferredClosedCaptionServiceChanged" eventName="onPreferredClosedCaptionServiceChanged" eventId="client.events.1" type="event" desc="Triggered when the preferred closed caption service changes"/>
+	<event name="Event_On_ViewingRestrictionsChanged" eventName="onViewingRestrictionsChanged" eventId="client.events.1" type="event" desc="Triggered when the viewing restrictions change"/>
+	<event name="Event_On_ViewingRestrictionsWindowChanged" eventName="onViewingRestrictionsWindowChanged" eventId="client.events.1" type="event" desc="Triggered when the viewing restrictions window changes"/>
+	<event name="Event_On_VoiceGuidanceRateChanged" eventName="onVoiceGuidanceRateChanged" eventId="client.events.1" type="event" desc="Triggered when the voice guidance rate changes"/>
     </plugin>
 
     <!-- AppManager Plugin Information -->
@@ -3464,9 +4172,24 @@
         </method>
         <method name="Get_Max_Running_Apps" api="getMaxRunningApps" type="method" desc="Retrieves the maximum number of running applications allowed"/>
         <method name="Get_Max_Inactive_Ramusage" api="getMaxInactiveRamUsage" type="method" desc="Gets the max amount of ram available for inactive apps"/>
+        <method name="Get_App_Metadata" api="getAppMetadata" type="method" desc="Retrieves meta data about an installed app">
+            <params>
+                <param tag="appId" defaultValue="null" type="string"/>
+                <param tag="metaData" defaultValue="null" type="string"/>
+            </params>
+        </method>
+        <method name="Numeric_Get_App_Metadata" api="getAppMetadata" type="method" desc="Retrieves meta data about an installed app">
+            <params>
+                <param tag="appId" defaultValue="null" type="int"/>
+                <param tag="metaData" defaultValue="null" type="string"/>
+            </params>
+        </method>
+        <method name="Get_Max_Hibernated_Apps" api="getMaxHibernatedApps" type="method" desc="Get the maximum number of apps to maintain in the hibernated state"/>
+        <method name="Get_Max_Hibernated_Flash_Usage" api="getMaxHibernatedFlashUsage" type="method" desc="Gets the max size of flash to use for hibernated apps"/>
 
         <!-- Event Definitions -->
         <event name="Event_On_App_Lifecycle_State_Changed" eventName="onAppLifecycleStateChanged" eventId="client.events.1" type="event" desc="Triggered whenever there is a change in the lifecycle state of a running application"/>
+        <event name="Event_On_App_Launch_Request" eventName="onAppLaunchRequest" eventId="client.events.2" type="event" desc="Triggered whenever there is a request for App Launch"/>
     </plugin>
 
     <!-- RDKWindowManager Plugin Information -->
@@ -3674,6 +4397,41 @@
         </method>
     </plugin>
 
+    <!-- VictimSelector Plugin Information -->
+    <plugin pluginName="VictimSelector" serviceName="org.rdk.VictimSelector" serviceVersion="1">
+        <!-- Method Definitions -->
+        <method name="Evict" api="evict" type="method" desc="Determines the best application to terminate using the app priority algorithm">
+            <params>
+                <param tag="reason" defaultValue="null" type="string"/>
+                <param tag="type" defaultValue="null" type="string"/>
+            </params>
+        </method>
+        <method name="Numeric_Reason_Evict" api="evict" type="method" desc="Evict with a numeric reason">
+            <params>
+                <param tag="reason" defaultValue="null" type="int"/>
+                <param tag="type" defaultValue="null" type="string"/>
+            </params>
+        </method>
+        <method name="Numeric_Type_Evict" api="evict" type="method" desc="Evict with a numeric type">
+            <params>
+                <param tag="reason" defaultValue="null" type="string"/>
+                <param tag="type" defaultValue="null" type="int"/>
+            </params>
+        </method>
+        <method name="Evict_Reason_Only" api="evict" type="method" desc="Evict without the type parameter">
+            <params>
+                <param tag="reason" defaultValue="null" type="string"/>
+            </params>
+        </method>
+        <method name="Evict_Type_Only" api="evict" type="method" desc="Evict without the reason parameter">
+            <params>
+                <param tag="type" defaultValue="null" type="string"/>
+            </params>
+        </method>
+        <!-- Event Definitions -->
+        <event name="Event_On_Evict_Complete" eventName="onEvictComplete" eventId="client.events.1" type="event" desc="Triggered when eviction is complete"/>
+    </plugin>
+
     <!-- AppStorageManager Plugin Information -->
     <plugin pluginName="AppStorageManager" serviceName="org.rdk.AppStorageManager" serviceVersion="1">
         <!-- Method Definitions -->
@@ -3867,6 +4625,35 @@
                 <param tag="version" defaultValue="null" type="string"/>
             </params>
         </method>
+        <method name="Get_Config_For_Installed_Package" api="getConfigForInstalledPackage" type="method" desc="Returns the metadata of an installed package in JSON string format">
+            <params>
+                <param tag="packageId" defaultValue="null" type="string"/>
+                <param tag="version" defaultValue="null" type="string"/>
+            </params>
+        </method>
+        <method name="Get_Config_For_Package" api="getConfigForPackage" type="method" desc="Returns the runtime configuration of a package file">
+            <params>
+                <param tag="fileLocator" defaultValue="null" type="string"/>
+            </params>
+        </method>
+        <method name="Get_Config_List_For_Installed_Packages" api="getConfigListForInstalledPackages" type="method" desc="Returns the metadata of all installed packages">
+            <params>
+                <param tag="filter" defaultValue="null" type="string"/>
+            </params>
+        </method>
+        <method name="Get_Package_Specifier_Runtimes" api="getPackageSpecifierRuntimes" type="method" desc="Returns package specifiers and their package IDs"/>
+        <method name="Get_Running_Applications_Using_Package" api="getRunningApplicationsUsingPackage" type="method" desc="Returns ids of running applications using the package">
+            <params>
+                <param tag="packageId" defaultValue="null" type="string"/>
+            </params>
+        </method>
+        <method name="Get_Storage_Information" api="getStorageInformation" type="method" desc="Returns storage quota and used storage"/>
+        <method name="Set_Package_Specifier" api="setPackageSpecifier" type="method" desc="Associates a package specifier with an installed package ID">
+            <params>
+                <param tag="packageId" defaultValue="null" type="string"/>
+                <param tag="packageSpecifier" defaultValue="null" type="string"/>
+            </params>
+        </method>
 
         <!-- Event Definitions -->
         <event name="Event_On_AppInstallationStatus" eventName="onAppInstallationStatus" eventId="client.events.1" type="event" desc="Emitted when the Installation status of a queued requested has changed, including if it's terminated either gracefully or via a crash"/>
@@ -4031,6 +4818,12 @@
                <param tag="id" type="int"/>
             </params>
         </method>
+        <method name="Play_Buffer" api="playbuffer" type="method" desc="Buffers the audio playback on the specified player">
+            <params>
+               <param tag="id" type="int"/>
+               <param tag="data" type="string"/>
+            </params>
+        </method>
         <event name="Event_On_SAP_Events" eventName="onsapevents" eventId="client.events.1" type="event" desc="Triggered during playback for each player" />
     </plugin>
 
@@ -4149,5 +4942,145 @@
         <event name="Event_On_NetworkStandbyMode_Changed" eventName="onNetworkStandbyModeChanged" eventId="client.events.1" type="event" desc="Fired when network standby mode changes"/>
         <event name="Event_On_Reboot_Begin" eventName="onRebootBegin" eventId="client.events.1" type="event" desc="Fired when a reboot begins"/>
         <event name="Event_On_ThermalMode_Changed" eventName="onThermalModeChanged" eventId="client.events.1" type="event" desc="Fired when thermal mode changes"/>
+    </plugin>
+
+    <!-- ResourceMonitor Plugin Information -->
+    <plugin pluginName="ResourceMonitor" serviceName="org.rdk.ResourceMonitor" serviceVersion="1">
+        <method name="Get_Flash_Space" api="getFlashSpace" type="method" desc="Returns flash usage"/>
+        <method name="Get_Mem_Info" api="getMemInfo" type="method" desc="Returns memory information"/>
+        <method name="Get_Psi_Metrics" api="getPsiMetrics" type="method" desc="Returns PSI metrics">
+            <params>
+                <param tag="metric" defaultValue="null" type="string"/>
+            </params>
+        </method>
+        <method name="Get_Stats" api="getStats" type="method" desc="Returns resource statistics"/>
+        <method name="Get_Swap_Used" api="getSwapUsed" type="method" desc="Returns swap usage"/>
+        <method name="Reconcile" api="reconcile" type="method" desc="Requests a resource reconciliation pass">
+            <params>
+                <param tag="appId" defaultValue="null" type="string"/>
+                <param tag="ramTargetMB" defaultValue="null" type="int"/>
+                <param tag="allowTerminate" defaultValue="null" type="bool"/>
+            </params>
+        </method>
+        <method name="Set_Config" api="setConfig" type="method" desc="Loads Resource Monitor configuration">
+            <params>
+                <param tag="config" defaultValue="null" type="string"/>
+            </params>
+        </method>
+        <event name="Event_On_Reconciliation_Complete" eventName="onReconciliationComplete" eventId="client.events.1" type="event" desc="Fired when a resource reconciliation pass completes"/>
+    </plugin>
+
+    <!-- Migration Plugin Information -->
+    <plugin pluginName="Migration" serviceName="org.rdk.Migration" serviceVersion="1">
+        <method name="Get_Boot_Type_Info" api="getBootTypeInfo" type="method" desc="Retrieves the BootType details"/>
+        <method name="Get_Migration_Status" api="getMigrationStatus" type="method" desc="Retrieves the MigrationStatus details"/>
+        <method name="Set_Migration_Status" api="setMigrationStatus" type="method" desc="Sets the MigrationStatus parameter">
+            <params>
+                <param tag="status" defaultValue="STARTED" type="string"/>
+            </params>
+        </method>
+    </plugin>
+
+    <!-- Backup Plugin Information -->
+    <plugin pluginName="Backup" serviceName="org.rdk.Backup" serviceVersion="1">
+        <method name="Backup_Settings" api="backupSettings" type="method" desc="Backs up settings across the system">
+            <params paramType="userGenerate" useMethodTag="backup_context_params">
+                <param tag="scenario" defaultValue="HOSPITALITY_RESET" type="string"/>
+                <param tag="variant" defaultValue="generic" type="string"/>
+                <param tag="persistentPath" defaultValue="/opt/secure/persistent/settings_backup/" type="string"/>
+            </params>
+        </method>
+        <method name="Delete_Backup" api="deleteBackup" type="method" desc="Deletes previously backed up settings">
+            <params paramType="userGenerate" useMethodTag="backup_context_params">
+                <param tag="scenario" defaultValue="HOSPITALITY_RESET" type="string"/>
+                <param tag="variant" defaultValue="generic" type="string"/>
+                <param tag="persistentPath" defaultValue="/opt/secure/persistent/settings_backup/" type="string"/>
+            </params>
+        </method>
+        <method name="Restore_Settings" api="restoreSettings" type="method" desc="Restores settings across the system">
+            <params paramType="userGenerate" useMethodTag="backup_context_params">
+                <param tag="scenario" defaultValue="HOSPITALITY_RESET" type="string"/>
+                <param tag="variant" defaultValue="generic" type="string"/>
+                <param tag="persistentPath" defaultValue="/opt/secure/persistent/settings_backup/" type="string"/>
+            </params>
+        </method>
+    </plugin>
+
+    <!-- SharedStorage Plugin Information -->
+    <plugin pluginName="SharedStorage" serviceName="org.rdk.SharedStorage" serviceVersion="1">
+        <method name="Set_Value" api="setValue" type="method" desc="Sets the value of a key in the given namespace and scope">
+            <params>
+                <param tag="scope" type="string" defaultValue="null"/>
+                <param tag="namespace" type="string" defaultValue="null"/>
+                <param tag="key" type="string" defaultValue="null"/>
+                <param tag="value" type="string" defaultValue="null"/>
+                <param tag="ttl" type="int"/>
+            </params>
+        </method>
+        <method name="Get_Value" api="getValue" type="method" desc="Gets the value of a key in the given namespace and scope">
+            <params>
+                <param tag="scope" type="string" defaultValue="null"/>
+                <param tag="namespace" type="string" defaultValue="null"/>
+                <param tag="key" type="string" defaultValue="null"/>
+            </params>
+        </method>
+        <method name="Numeric_Scope_Get_Value" api="getValue" type="method" desc="Gets a value with a numeric scope">
+            <params>
+                <param tag="scope" type="int"/>
+                <param tag="namespace" type="string" defaultValue="null"/>
+                <param tag="key" type="string" defaultValue="null"/>
+            </params>
+        </method>
+        <method name="Delete_Key" api="deleteKey" type="method" desc="Deletes a key from the given namespace and scope">
+            <params>
+                <param tag="scope" type="string" defaultValue="null"/>
+                <param tag="namespace" type="string" defaultValue="null"/>
+                <param tag="key" type="string" defaultValue="null"/>
+            </params>
+        </method>
+        <method name="Delete_Namespace" api="deleteNamespace" type="method" desc="Deletes the given namespace">
+            <params>
+                <param tag="scope" type="string" defaultValue="null"/>
+                <param tag="namespace" type="string" defaultValue="null"/>
+            </params>
+        </method>
+        <method name="Get_Keys" api="getKeys" type="method" desc="Gets the keys stored in the given namespace">
+            <params>
+                <param tag="scope" type="string" defaultValue="null"/>
+                <param tag="namespace" type="string" defaultValue="null"/>
+            </params>
+        </method>
+        <method name="Get_Namespaces" api="getNamespaces" type="method" desc="Gets the namespaces in the given scope">
+            <params>
+                <param tag="scope" type="string" defaultValue="null"/>
+            </params>
+        </method>
+        <method name="Get_Storage_Sizes" api="getStorageSizes" type="method" desc="Gets the size used by each namespace">
+            <params>
+                <param tag="scope" type="string" defaultValue="null"/>
+            </params>
+        </method>
+        <method name="Get_Namespace_Storage_Limit" api="getNamespaceStorageLimit" type="method" desc="Gets the storage limit of a namespace">
+            <params>
+                <param tag="scope" type="string" defaultValue="null"/>
+                <param tag="namespace" type="string" defaultValue="null"/>
+            </params>
+        </method>
+        <method name="Set_Namespace_Storage_Limit" api="setNamespaceStorageLimit" type="method" desc="Sets the storage limit of a namespace">
+            <params>
+                <param tag="scope" type="string" defaultValue="null"/>
+                <param tag="namespace" type="string" defaultValue="null"/>
+                <param tag="storageLimit" type="int"/>
+            </params>
+        </method>
+        <method name="String_Set_Namespace_Storage_Limit" api="setNamespaceStorageLimit" type="method" desc="Sets the storage limit of a namespace with a string limit">
+            <params>
+                <param tag="scope" type="string" defaultValue="null"/>
+                <param tag="namespace" type="string" defaultValue="null"/>
+                <param tag="storageLimit" type="string" defaultValue="null"/>
+            </params>
+        </method>
+        <method name="Flush_Cache" api="flushCache" type="method" desc="Flushes the shared storage cache"/>
+        <event name="Event_On_Shared_Value_Changed" eventName="onValueChanged" eventId="client.events.1" type="event" desc="Triggered when a stored value changes"/>
     </plugin>
 </thunderPlugins>

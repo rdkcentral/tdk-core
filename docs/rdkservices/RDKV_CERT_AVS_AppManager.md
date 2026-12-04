@@ -127,6 +127,12 @@ RDKV_CERT_AVS_AppManager
    - [AppManager_Get_Loaded_Apps_After_Close](#appmanager_get_loaded_apps_after_close)
    - [AppManager_Get_Loaded_Apps_After_Kill](#appmanager_get_loaded_apps_after_kill)
    - [AppManager_Get_Loaded_Apps_After_Terminate](#appmanager_get_loaded_apps_after_terminate)
+   - [AppManager_Get_App_Metadata_Valid_Params](#appmanager_get_app_metadata_valid_params)
+   - [AppManager_Get_App_Metadata_Without_Params](#appmanager_get_app_metadata_without_params)
+   - [AppManager_Get_App_Metadata_Numeric_AppId](#appmanager_get_app_metadata_numeric_appid)
+   - [AppManager_Get_Max_Hibernated_Apps](#appmanager_get_max_hibernated_apps)
+   - [AppManager_Get_Max_Hibernated_Flash_Usage](#appmanager_get_max_hibernated_flash_usage)
+   - [AppManager_Launch_App_Event_On_App_Launch_Request](#appmanager_launch_app_event_on_app_launch_request)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -2696,6 +2702,123 @@ Verify that the terminated app is no longer reflected in the list of loaded apps
 | 2 | Check AppLifecycleStateChanged event after launch | Listen for event Event_On_App_Lifecycle_State_Changed | Verify that event data is validated successfully |
 | 3 | Terminate app valid param | Invoke terminateApp on org.rdk.AppManager with appId: "<PACKAGEMANAGER_APPLICATION_NAME>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppManager.1.terminateApp", "params": {"appId": "<PACKAGEMANAGER_APPLICATION_NAME>"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the API call succeeds with null/empty result |
 | 4 | Get loaded apps after terminate | Invoke getLoadedApps on org.rdk.AppManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppManager.1.getLoadedApps"}' http://127.0.0.1:9998/jsonrpc` | Verify that the loaded apps information is returned successfully |
+
+---
+
+<a id="appmanager_get_app_metadata_valid_params"></a>
+### TestCase Name
+AppManager_Get_App_Metadata_Valid_Params
+
+### TestCase ID
+AM_110
+
+### TestCase Objective
+Verify getAppMetadata with a valid appId and metaData name
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get app metadata | Invoke getAppMetadata on org.rdk.AppManager with appId: "<PACKAGEMANAGER_APPLICATION_NAME>", metaData: "name"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppManager.1.getAppMetadata", "params": {"appId": "<PACKAGEMANAGER_APPLICATION_NAME>", "metaData": "name"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the API call succeeds with null/empty result |
+
+---
+
+<a id="appmanager_get_app_metadata_without_params"></a>
+### TestCase Name
+AppManager_Get_App_Metadata_Without_Params
+
+### TestCase ID
+AM_111
+
+### TestCase Objective
+Verify getAppMetadata fails gracefully when called without parameters
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get app metadata | Invoke getAppMetadata on org.rdk.AppManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppManager.1.getAppMetadata"}' http://127.0.0.1:9998/jsonrpc` | API returns expected error message: `ERROR_GENERAL` |
+
+---
+
+<a id="appmanager_get_app_metadata_numeric_appid"></a>
+### TestCase Name
+AppManager_Get_App_Metadata_Numeric_AppId
+
+### TestCase ID
+AM_112
+
+### TestCase Objective
+Verify getAppMetadata fails gracefully when appId is a number
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get app metadata | Invoke getAppMetadata on org.rdk.AppManager with appId: 123, metaData: "name"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppManager.1.getAppMetadata", "params": {"appId": 123, "metaData": "name"}}' http://127.0.0.1:9998/jsonrpc` | API returns expected error message: `ERROR_GENERAL` |
+
+---
+
+<a id="appmanager_get_max_hibernated_apps"></a>
+### TestCase Name
+AppManager_Get_Max_Hibernated_Apps
+
+### TestCase ID
+AM_113
+
+### TestCase Objective
+Verify the successful retrieval of the maximum number of hibernated apps
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get max hibernated apps | Invoke getMaxHibernatedApps on org.rdk.AppManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppManager.1.getMaxHibernatedApps"}' http://127.0.0.1:9998/jsonrpc` | API call succeeds and the returned `value` is an integer |
+
+---
+
+<a id="appmanager_get_max_hibernated_flash_usage"></a>
+### TestCase Name
+AppManager_Get_Max_Hibernated_Flash_Usage
+
+### TestCase ID
+AM_114
+
+### TestCase Objective
+Verify the successful retrieval of the maximum flash usage for hibernated apps
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get max hibernated flash usage | Invoke getMaxHibernatedFlashUsage on org.rdk.AppManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppManager.1.getMaxHibernatedFlashUsage"}' http://127.0.0.1:9998/jsonrpc` | API call succeeds and the returned `value` is an integer |
+
+---
+
+<a id="appmanager_launch_app_event_on_app_launch_request"></a>
+### TestCase Name
+AppManager_Launch_App_Event_On_App_Launch_Request
+
+### TestCase ID
+AM_L2_13
+
+### TestCase Objective
+Launch an app and listen for onAppLaunchRequest (event dispatch depends on device; verify manually if not received)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Launch app | Invoke launchApp on org.rdk.AppManager with appId: "<PACKAGEMANAGER_APPLICATION_NAME>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppManager.1.launchApp", "params": {"appId": "<PACKAGEMANAGER_APPLICATION_NAME>"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the API call succeeds with null/empty result |
+| 2 | Listen for app launch request event | Listen for `Event_On_App_Launch_Request` event and wait up to 5 second(s) | Verify that the event is received and validated successfully |
+
+### TestCase Post-condition
+
+#### TestCase Post-condition 1: Terminate_Application
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Terminate App Valid Param | Terminate App on AppManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppManager.1.terminateApp", "params": {"appId": "<PACKAGEMANAGER_APPLICATION_NAME>"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the API call succeeds with null/empty result |
 
 ## Plugin Post-conditions
 

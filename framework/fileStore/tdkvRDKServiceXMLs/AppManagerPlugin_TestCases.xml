@@ -158,6 +158,7 @@
         <!-- PluginPreRequisite 6 -->
         <prerequisite requisiteId="6" requisiteName="Register_And_Listen_Events" type="eventRegister" trace="false">
             <event pluginName="AppManager" eventName="Event_On_App_Lifecycle_State_Changed"/>
+            <event pluginName="AppManager" eventName="Event_On_App_Launch_Request"/>
         </prerequisite>
     </pluginPreRequisite>
 
@@ -1678,6 +1679,54 @@
         </testStep>
     </testCase>
 
+    <!-- TestCase 110 -->
+    <testCase testCaseId="AM_110" testCaseName="AppManager_Get_App_Metadata_Valid_Params" desc="Verify getAppMetadata with a valid appId and metaData name">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_App_Metadata_Valid_Params" method="Get_App_Metadata">
+            <params>
+                <param tag="appId" useConfigFile="true" key="PACKAGEMANAGER_APPLICATION_NAME"/>
+                <param tag="metaData" value="name"/>
+            </params>
+            <resultGeneration useMethodTag="appmanager_null_result_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 111 -->
+    <testCase testCaseId="AM_111" testCaseName="AppManager_Get_App_Metadata_Without_Params" desc="Verify getAppMetadata fails gracefully when called without parameters">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_App_Metadata_Without_Params" method="Get_App_Metadata">
+            <resultGeneration useMethodTag="appmanager_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 112 -->
+    <testCase testCaseId="AM_112" testCaseName="AppManager_Get_App_Metadata_Numeric_AppId" desc="Verify getAppMetadata fails gracefully when appId is a number">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_App_Metadata_Numeric_AppId" method="Numeric_Get_App_Metadata">
+            <params>
+                <param tag="appId" value="123"/>
+                <param tag="metaData" value="name"/>
+            </params>
+            <resultGeneration useMethodTag="appmanager_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 113 -->
+    <testCase testCaseId="AM_113" testCaseName="AppManager_Get_Max_Hibernated_Apps" desc="Verify the successful retrieval of the maximum number of hibernated apps">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Max_Hibernated_Apps" method="Get_Max_Hibernated_Apps">
+            <resultGeneration useMethodTag="appmanager_get_int_value_status"/>
+        </testStep>
+    </testCase>
+
+    <!-- TestCase 114 -->
+    <testCase testCaseId="AM_114" testCaseName="AppManager_Get_Max_Hibernated_Flash_Usage" desc="Verify the successful retrieval of the maximum flash usage for hibernated apps">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Max_Hibernated_Flash_Usage" method="Get_Max_Hibernated_Flash_Usage">
+            <resultGeneration useMethodTag="appmanager_get_int_value_status"/>
+        </testStep>
+    </testCase>
+
     <!-- AppManager L2 Testcases -->
     <!-- TestCase L2_01 -->
     <testCase testCaseId="AM_L2_01" testCaseName="AppManager_App_Lock_Launch_Terminate_Unlock_Operations" desc="Verify that an app can be launched successfully after performing lock operation on the device">
@@ -2290,6 +2339,32 @@
                 <arguments value="check_loaded_app_not_present" useConfigFile="true" key="PACKAGEMANAGER_APPLICATION_NAME"/>
             </resultGeneration>
         </testStep>
+    </testCase>
+
+    <!-- TestCase L2_NEW_EVENT -->
+    <testCase testCaseId="AM_L2_13" testCaseName="AppManager_Launch_App_Event_On_App_Launch_Request" desc="Launch an app and listen for onAppLaunchRequest (event dispatch depends on device; verify manually if not received)">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Launch_App_Valid_Param" method="Launch_App">
+            <params>
+                <param tag="appId" useConfigFile="true" key="PACKAGEMANAGER_APPLICATION_NAME"/>
+            </params>
+            <resultGeneration useMethodTag="appmanager_null_result_validation"/>
+        </testStep>
+        <testStep testStepId="2" name="Check_On_App_Launch_Request_Event" event="Event_On_App_Launch_Request" action="eventListener" delay="5">
+            <resultGeneration useMethodTag="appmanager_check_applaunchrequest_event">
+                <expectedValues useConfigFile="true" key="PACKAGEMANAGER_APPLICATION_NAME"/>
+            </resultGeneration>
+        </testStep>
+        <testCasePostRequisite>
+            <postrequisite requisiteId="1" requisiteName="Terminate_Application">
+                <testStep testStepId="1" name="Terminate_App_Valid_Param" method="Terminate_App">
+                    <params>
+                        <param tag="appId" useConfigFile="true" key="PACKAGEMANAGER_APPLICATION_NAME"/>
+                    </params>
+                    <resultGeneration useMethodTag="appmanager_null_result_validation"/>
+                </testStep>
+            </postrequisite>
+        </testCasePostRequisite>
     </testCase>
 
     <pluginPostRequisite>

@@ -232,6 +232,23 @@ def CheckAndGenerateTestStepResult(result,methodTag,arguments,expectedValues,oth
             if arg[0] == "get_all_info":
                 info = checkAndGetAllResultInfo(result)
 
+        # GoogleCast Plugin Response result parser steps
+        elif tag == "googlecast_get_cast_status":
+            info["Test_Step_Status"] = "FAILURE"
+            try:
+                validStates = ["unknown", "starting", "not_setup", "offline", "forced_update", "suspended", "ready_to_cast"]
+                if isinstance(result, dict):
+                    status = result.get("status") if isinstance(result.get("status"), dict) else result
+                    castState = str(status.get("castState", "")).strip().lower().replace(" ", "_")
+                    castBuild = status.get("castBuildNumber")
+                    info["castState"] = castState
+                    info["castBuildNumber"] = castBuild
+                    if castState in validStates and isinstance(castBuild, str):
+                        info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["Test_Step_Status"] = "FAILURE"
+                print("Exception occurred: %s" % e)
+
         # OCDM Plugin Response result parser steps
         elif tag == "ocdm_get_drm_info":
             if arg[0] == "get_all_info":
@@ -1582,6 +1599,18 @@ def CheckAndGenerateTestStepResult(result,methodTag,arguments,expectedValues,oth
                 info["Test_Step_Status"] = "SUCCESS"
             else:
                 info["Test_Step_Status"] = "FAILURE"
+        elif tag == "displayinfo_validate_current_colorimetry":
+            try:
+                info = checkAndGetAllResultInfo(result)
+                colorimetry = result.get("colorimetry") if isinstance(result, dict) else None
+                expected = [str(value).lower() for value in expectedValues]
+                if colorimetry is not None and str(colorimetry).lower() in expected:
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                print("Exception occurred: %s" % e)
+                info["Test_Step_Status"] = "FAILURE"
         # Parser Code for ActivityMonitor plugin
         elif tag == "activitymonitor_check_applications_memory":
             info = checkAndGetAllResultInfo(result,result.get("success"))
@@ -1914,6 +1943,52 @@ def CheckAndGenerateTestStepResult(result,methodTag,arguments,expectedValues,oth
                     info["Test_Step_Status"] = "SUCCESS"
                 else:
                     info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "displaysettings_check_get_fields":
+            # arguments: names of fields that must be present in the result
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                if otherInfo and "error" in otherInfo:
+                    info["error"] = otherInfo["error"]
+                elif isinstance(result, dict) and str(result.get("success")).lower() == "true":
+                    missing = [f for f in arg if f not in result]
+                    if not missing:
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Message"] = "Missing fields: " + ",".join(missing)
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "displaysettings_check_field_value":
+            # arguments[0]: result field; expectedValues: allowed values (case-insensitive)
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                if otherInfo and "error" in otherInfo:
+                    info["error"] = otherInfo["error"]
+                elif isinstance(result, dict) and str(result.get("success")).lower() == "true":
+                    value = str(result.get(arg[0])).lower()
+                    if value in [str(x).lower() for x in expectedValues]:
+                        info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "displaysettings_negative_scenario_validation":
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                if otherInfo and "error" in otherInfo:
+                    info["error"] = otherInfo["error"]
+                    message = str(otherInfo["error"].get("message", "")).lower() if isinstance(otherInfo["error"], dict) else str(otherInfo["error"]).lower()
+                    if not expectedValues or any(str(x).lower() in message for x in expectedValues):
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "SUCCESS"
+                elif isinstance(result, dict) and str(result.get("success")).lower() == "false":
+                    info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
 
         elif tag == "display_connected_status":
             info["video_display"] = result.get('connectedVideoDisplays')
@@ -2546,6 +2621,39 @@ def CheckAndGenerateTestStepResult(result,methodTag,arguments,expectedValues,oth
             else:
                 info["Test_Step_Status"] = "FAILURE"
 
+        elif tag == "bluetooth_negative_scenario_validation":
+            try:
+                info["otherInfo"] = otherInfo
+                if otherInfo and "error" in otherInfo:
+                    message = str(otherInfo["error"].get("message", "")).lower()
+                    expected = [str(v).lower() for v in expectedValues] if expectedValues else []
+                    if not expected or message in expected or any(e in message for e in expected):
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+                elif str(result.get("success")).lower() == "false":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "bluetooth_get_info_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                elif str(result.get("success")).lower() != "true":
+                    info["Test_Step_Status"] = "FAILURE"
+                elif len(arg) and result.get(arg[0]) is None:
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
         elif tag == "bluetooth_get_discoverable_status":
             info = checkAndGetAllResultInfo(result,result.get("success"))
             if str(result.get("discoverable")) in expectedValues:
@@ -2838,6 +2946,258 @@ def CheckAndGenerateTestStepResult(result,methodTag,arguments,expectedValues,oth
                 info["Test_Step_Status"] = "FAILURE"
 
 
+        # SystemMode Plugin Response result parser steps
+        elif tag == "systemmode_success_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["Test_Step_Status"] = "FAILURE"
+                elif str(result.get("success")).lower() == "true":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "systemmode_get_state_validation":
+            try:
+                state = result.get("state") if isinstance(result, dict) else result
+                info["state"] = state
+                expected = [str(x).lower() for x in expectedValues]
+                if str(result.get("success")).lower() == "true" and str(state).lower() in expected:
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "systemmode_negative_scenario_validation":
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                if otherInfo and "error" in otherInfo:
+                    message = str(otherInfo["error"].get("message", "")).lower()
+                    expected = [str(x).lower() for x in expectedValues]
+                    if not expected or any(e in message for e in expected):
+                        info["Test_Step_Status"] = "SUCCESS"
+                elif str(result.get("success")).lower() == "false":
+                    info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # AudioOutput Plugin Response result parser steps
+        elif tag == "audiooutput_check_set_operation":
+            try:
+                if str(result.get("success")).lower() == "true":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "audiooutput_check_dolby_atmos_experience":
+            try:
+                info["enabled"] = result.get("enabled")
+                if str(result.get("enabled")).lower() in ["true", "false"]:
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "audiooutput_check_muted_state":
+            try:
+                info["muted"] = result.get("muted")
+                info["affectedAudioPort"] = result.get("affectedAudioPort")
+                success = str(result.get("success")).lower() == "true"
+                expected = [str(x).lower() for x in expectedValues] if expectedValues else ["true", "false"]
+                if success and str(result.get("muted")).lower() in expected:
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "audiooutput_check_volume_level":
+            try:
+                info["volumeLevel"] = result.get("volumeLevel")
+                info["affectedAudioPort"] = result.get("affectedAudioPort")
+                success = str(result.get("success")).lower() == "true"
+                level = result.get("volumeLevel")
+                if expectedValues:
+                    expected = [str(x) for x in expectedValues]
+                    matched = str(level) in expected
+                else:
+                    matched = level is not None and 0 <= int(level) <= 100
+                if success and matched:
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "audiooutput_negative_scenario_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    message = str(otherInfo["error"].get("message", "")).lower() if isinstance(otherInfo["error"], dict) else str(otherInfo["error"]).lower()
+                    expected = [str(x).strip().lower() for x in expectedValues] if expectedValues else []
+                    if not expected or any(x in message for x in expected):
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+                elif isinstance(result, dict) and str(result.get("success")).lower() == "false":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # Migration Plugin Response result parser steps
+        elif tag == "migration_get_boot_type_validation":
+            try:
+                valid = ["boot_init", "boot_normal", "boot_migration", "boot_update"]
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    value = str(result.get("bootType")).lower()
+                    info["bootType"] = result.get("bootType")
+                    info["Test_Step_Status"] = "SUCCESS" if value in valid else "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "migration_get_status_validation":
+            try:
+                valid = ["not_started", "not_needed", "started", "priority_settings_migrated",
+                         "device_settings_migrated", "cloud_settings_migrated",
+                         "app_data_migrated", "migration_completed"]
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    value = str(result.get("migrationStatus")).lower()
+                    info["migrationStatus"] = result.get("migrationStatus")
+                    info["Test_Step_Status"] = "SUCCESS" if value in valid else "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "migration_success_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                elif str(result.get("success")).lower() == "true":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "migration_negative_scenario_validation":
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                if otherInfo and "error" in otherInfo:
+                    message = str(otherInfo["error"].get("message", "")).lower() if isinstance(otherInfo["error"], dict) else str(otherInfo["error"]).lower()
+                    info["error_info"] = otherInfo["error"]
+                    expected = [str(x).lower() for x in expectedValues] if expectedValues else []
+                    if not expected or any(x in message for x in expected):
+                        info["Test_Step_Status"] = "SUCCESS"
+                elif isinstance(result, dict) and str(result.get("success")).lower() == "false":
+                    info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # Backup Plugin Response result parser steps
+        elif tag == "backup_success_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                elif isinstance(result, dict) and str(result.get("success")).lower() == "false":
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "backup_negative_scenario_validation":
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                if otherInfo and "error" in otherInfo:
+                    message = str(otherInfo["error"].get("message", "")).lower() if isinstance(otherInfo["error"], dict) else str(otherInfo["error"]).lower()
+                    info["error_info"] = otherInfo["error"]
+                    expected = [str(x).lower() for x in expectedValues] if expectedValues else []
+                    if not expected or any(x in message for x in expected):
+                        info["Test_Step_Status"] = "SUCCESS"
+                elif isinstance(result, dict) and str(result.get("success")).lower() == "false":
+                    info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # Telemetry Plugin Response result parser steps
+        elif tag == "telemetry_null_result_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    info["result"] = result
+                    if result is None or str(result).strip().lower() == "none":
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "telemetry_negative_scenario_validation":
+            try:
+                info["otherInfo"] = otherInfo
+                message = otherInfo.get("error").get("message")
+                if str(message).lower() in [str(val).lower() for val in expectedValues]:
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "telemetry_check_set_operation":
+            try:
+                if str(result.get("success")).lower() == "true":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "telemetry_check_optout_status":
+            try:
+                optOut = result.get("Opt-Out")
+                info["Opt-Out"] = optOut
+                success = str(result.get("success")).lower() == "true"
+                if success and str(optOut).lower() in [str(val).lower() for val in expectedValues]:
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
         # DataCapture Plugin Response result parser steps
         elif tag == "datacapture_enable_audio_capture":
             info =  checkAndGetAllResultInfo (result,result.get("success"))
@@ -2961,6 +3321,52 @@ def CheckAndGenerateTestStepResult(result,methodTag,arguments,expectedValues,oth
             if success and str(result.get("isContentProtected")) in expectedValues:
                 info["Test_Step_Status"] = "SUCCESS"
             else:
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "avinput_success_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["Test_Step_Status"] = "FAILURE"
+                elif str(result.get("success")).lower() == "true":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "avinput_check_field":
+            # arguments: field name; optional expectedValues compared case-insensitively
+            try:
+                field = arg[0]
+                value = result.get(field)
+                info[field] = value
+                if str(result.get("success")).lower() != "true" or value is None:
+                    info["Test_Step_Status"] = "FAILURE"
+                elif expectedValues and expectedValues[0] != "":
+                    expected = [str(x).lower() for x in expectedValues]
+                    info["Test_Step_Status"] = "SUCCESS" if str(value).lower() in expected else "FAILURE"
+                else:
+                    info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "avinput_negative_scenario_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    message = str(otherInfo["error"].get("message", "")).lower() if isinstance(otherInfo["error"], dict) else str(otherInfo["error"]).lower()
+                    expected = [str(x).lower() for x in expectedValues] if expectedValues else []
+                    if not expected or expected[0] == "" or any(x in message for x in expected):
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+                elif str(result.get("success")).lower() == "false":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
                 info["Test_Step_Status"] = "FAILURE"
 
         # HdmiInput Response result parser steps
@@ -3123,6 +3529,407 @@ def CheckAndGenerateTestStepResult(result,methodTag,arguments,expectedValues,oth
                 info["error"] = str(e)
                 info["Test_Step_Status"] = "FAILURE"
 
+        # Account Plugin Response result parser steps
+        elif tag == "account_set_operation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                elif isinstance(result, dict) and str(result.get("success", "")).lower() == "true":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "account_get_reset_time":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    value = result.get("resetTime") if isinstance(result, dict) else result
+                    info["resetTime"] = value
+                    if value is None or not str(value).strip().lstrip("-").isdigit():
+                        info["Test_Step_Status"] = "FAILURE"
+                    elif expectedValues and str(expectedValues[0]).strip() != "":
+                        info["Test_Step_Status"] = "SUCCESS" if str(value) in [str(v) for v in expectedValues] else "FAILURE"
+                    else:
+                        info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "account_negative_scenario_validation":
+            try:
+                info["otherInfo"] = otherInfo
+                if otherInfo and "error" in otherInfo:
+                    message = str(otherInfo["error"].get("message", "")).lower()
+                    expected = [str(v).lower() for v in expectedValues] if expectedValues else []
+                    if not expected or message in expected or any(e in message for e in expected):
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+                elif str(result.get("success")).lower() == "false":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # NativeJS Plugin Response result parser steps
+        elif tag == "nativejs_success_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                elif isinstance(result, dict) and str(result.get("success", "")).lower() == "true":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "nativejs_create_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                elif isinstance(result, dict) and str(result.get("success", "")).lower() == "true" and result.get("id") is not None:
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "nativejs_negative_scenario_validation":
+            try:
+                expected = [str(x).strip().lower() for x in expectedValues] if isinstance(expectedValues, (list, tuple)) else [str(expectedValues).strip().lower()]
+                if otherInfo and "error" in otherInfo:
+                    message = str(otherInfo["error"].get("message", "") if isinstance(otherInfo["error"], dict) else otherInfo["error"]).lower()
+                    info["Test_Step_Status"] = "SUCCESS" if (not expected or any(x in message for x in expected)) else "FAILURE"
+                elif isinstance(result, dict) and str(result.get("success", "")).lower() == "false":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # MotionDetection Plugin Response result parser steps
+        elif tag == "motiondetection_set_operation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                elif isinstance(result, dict) and str(result.get("success", "")).lower() == "true":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "motiondetection_get_detectors":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    detectors = result.get("supportedMotionDetectors", []) if isinstance(result, dict) else []
+                    ok = str(result.get("success", "")).lower() == "true" and isinstance(detectors, list) and len(detectors) > 0
+                    info["supportedMotionDetectors"] = detectors
+                    info["Test_Step_Status"] = "SUCCESS" if ok else "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "motiondetection_get_elapsed_time":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    value = result.get("time") if isinstance(result, dict) else None
+                    info["time"] = value
+                    if value is not None and str(value).strip().lstrip("-").isdigit() and str(result.get("success", "")).lower() == "true":
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "motiondetection_get_no_motion_period":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    value = result.get("period") if isinstance(result, dict) else None
+                    info["period"] = value
+                    if value is None or str(value).strip() == "":
+                        info["Test_Step_Status"] = "FAILURE"
+                    elif expectedValues and str(expectedValues[0]).strip() != "":
+                        info["Test_Step_Status"] = "SUCCESS" if str(value) in [str(v) for v in expectedValues] else "FAILURE"
+                    else:
+                        info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "motiondetection_get_sensitivity":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    value = result.get("name") if isinstance(result, dict) else None
+                    info["name"] = value
+                    if not isinstance(result, dict) or str(result.get("success", "")).lower() != "true":
+                        info["Test_Step_Status"] = "FAILURE"
+                    elif expectedValues and str(expectedValues[0]).strip() != "":
+                        info["Test_Step_Status"] = "SUCCESS" if str(value).lower() in [str(v).lower() for v in expectedValues] else "FAILURE"
+                    else:
+                        info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "motiondetection_check_armed":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    state = result.get("state") if isinstance(result, dict) else None
+                    info["state"] = state
+                    if state is None or str(result.get("success", "")).lower() != "true":
+                        info["Test_Step_Status"] = "FAILURE"
+                    elif expectedValues and str(expectedValues[0]).strip() != "":
+                        info["Test_Step_Status"] = "SUCCESS" if str(state).lower() == str(expectedValues[0]).lower() else "FAILURE"
+                    else:
+                        info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "motiondetection_get_active_period":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                elif not isinstance(result, dict) or str(result.get("success", "")).lower() != "true":
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    ranges = result.get("ranges", [])
+                    info["ranges"] = ranges
+                    if expectedValues and len(expectedValues) >= 2 and str(expectedValues[0]).strip() != "":
+                        match = False
+                        for item in ranges:
+                            if str(item.get("startTime")) == str(expectedValues[0]) and str(item.get("endTime")) == str(expectedValues[1]):
+                                match = True
+                                break
+                        info["Test_Step_Status"] = "SUCCESS" if match else "FAILURE"
+                    else:
+                        info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "motiondetection_negative_scenario_validation":
+            try:
+                info["otherInfo"] = otherInfo
+                if otherInfo and "error" in otherInfo:
+                    message = str(otherInfo["error"].get("message", "")).lower()
+                    expected = [str(v).lower() for v in expectedValues] if expectedValues else []
+                    if not expected or message in expected or any(e in message for e in expected):
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+                elif isinstance(result, dict) and str(result.get("success")).lower() == "false":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # Analytics Plugin Response result parser steps
+        elif tag == "analytics_success_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                elif isinstance(result, dict) and str(result.get("success", "true")).lower() == "false":
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "analytics_negative_scenario_validation":
+            try:
+                info["otherInfo"] = otherInfo
+                if otherInfo and "error" in otherInfo:
+                    message = str(otherInfo["error"].get("message", "")).lower()
+                    expected = [str(v).lower() for v in expectedValues] if expectedValues else []
+                    if not expected or message in expected or any(e in message for e in expected):
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+                elif isinstance(result, dict) and str(result.get("success")).lower() == "false":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # AppActions Plugin Response result parser steps
+        elif tag == "appactions_success_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                elif isinstance(result, dict) and str(result.get("success", "true")).lower() == "false":
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "appactions_negative_scenario_validation":
+            try:
+                info["otherInfo"] = otherInfo
+                if otherInfo and "error" in otherInfo:
+                    message = str(otherInfo["error"].get("message", "")).lower()
+                    expected = [str(v).lower() for v in expectedValues] if expectedValues else []
+                    if expected and (message in expected or any(e in message for e in expected)):
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # AppGateway Plugin Response result parser steps
+        elif tag == "appgateway_success_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                elif isinstance(result, dict) and str(result.get("success", "true")).lower() == "false":
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "appgateway_negative_scenario_validation":
+            try:
+                info["otherInfo"] = otherInfo
+                if otherInfo and "error" in otherInfo:
+                    message = str(otherInfo["error"].get("message", "")).lower()
+                    expected = [str(v).lower() for v in expectedValues] if expectedValues else []
+                    if expected and (message in expected or any(e in message for e in expected)):
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # AmazonPrime Plugin Response result parser steps
+        elif tag == "amazonprime_success_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                elif result is None or str(result).lower() in ("null", "none", ""):
+                    info["Test_Step_Status"] = "SUCCESS"
+                elif isinstance(result, dict) and str(result.get("success")).lower() == "true":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "amazonprime_negative_scenario_validation":
+            try:
+                info["otherInfo"] = otherInfo
+                if otherInfo and "error" in otherInfo:
+                    message = str(otherInfo["error"].get("message", "")).lower()
+                    expected = [str(v).lower() for v in expectedValues] if expectedValues else []
+                    if expected and (message in expected or any(e in message for e in expected)):
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # Netflix Plugin Response result parser steps
+        elif tag == "netflix_success_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                elif result is None or str(result).lower() in ("null", "none", ""):
+                    info["Test_Step_Status"] = "SUCCESS"
+                elif isinstance(result, dict) and str(result.get("success")).lower() == "true":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "netflix_esn_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    value = result.get("esn") if isinstance(result, dict) else result
+                    if value is not None and str(value).strip() != "":
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "netflix_negative_scenario_validation":
+            try:
+                info["otherInfo"] = otherInfo
+                if otherInfo and "error" in otherInfo:
+                    message = str(otherInfo["error"].get("message", "")).lower()
+                    expected = [str(v).lower() for v in expectedValues] if expectedValues else []
+                    if expected and any(e in message for e in expected):
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
         # PersistentStore Plugin Response result parser steps
         elif tag == "persistentstore_check_set_operation":
             if str(result.get("success")).lower() == "true":
@@ -3211,6 +4018,89 @@ def CheckAndGenerateTestStepResult(result,methodTag,arguments,expectedValues,oth
                 if otherInfo and "error" in otherInfo:
                     msg = str(otherInfo["error"].get("message", "")).lower()
                     if not expected or any(e in msg for e in expected):
+                        info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # SharedStorage Plugin Response result parser steps
+        elif tag == "sharedstorage_null_result_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    success = result.get("success") if isinstance(result, dict) else None
+                    if success is None or str(success).lower() != "true":
+                        info["Test_Step_Status"] = "FAILURE"
+                    else:
+                        info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "sharedstorage_negative_scenario_validation":
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                expected = [str(e).lower() for e in expectedValues] if expectedValues else []
+                if otherInfo and "error" in otherInfo:
+                    msg = str(otherInfo["error"].get("message", "")).lower()
+                    if not expected or any(e in msg for e in expected):
+                        info["Test_Step_Status"] = "SUCCESS"
+                elif str(result.get("success")).lower() == "false":
+                    info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "sharedstorage_check_value":
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                if not (otherInfo and "error" in otherInfo):
+                    info["value"] = result.get("value")
+                    if str(result.get("success")).lower() == "true" and str(result.get("value")) in expectedValues:
+                        info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "sharedstorage_check_list":
+            # arguments: keys|namespaces, check_if_exists|check_not_exists
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                if not (otherInfo and "error" in otherInfo):
+                    items = result.get(arg[0]) or []
+                    info[arg[0]] = items
+                    if str(result.get("success")).lower() == "true":
+                        if arg[1] == "check_if_exists" and expectedValues[0] in items:
+                            info["Test_Step_Status"] = "SUCCESS"
+                        elif arg[1] == "check_not_exists" and expectedValues[0] not in items:
+                            info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "sharedstorage_get_storage_sizes":
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                if not (otherInfo and "error" in otherInfo):
+                    if str(result.get("success")).lower() == "true" and isinstance(result.get("storageList"), list):
+                        info["storageList"] = result.get("storageList")
+                        info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "sharedstorage_get_storage_limit":
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                if not (otherInfo and "error" in otherInfo):
+                    output = result.get("storageLimit") if isinstance(result, dict) else result
+                    info["storageLimit"] = output
+                    if expectedValues:
+                        if int(output) == int(expectedValues[0]):
+                            info["Test_Step_Status"] = "SUCCESS"
+                    elif output is not None and int(output) >= 0:
                         info["Test_Step_Status"] = "SUCCESS"
             except Exception as e:
                 info["error"] = str(e)
@@ -3730,6 +4620,42 @@ def CheckAndGenerateTestStepResult(result,methodTag,arguments,expectedValues,oth
 
         elif tag == "controller_check_processinfo":
             info = checkAndGetAllResultInfo (result)
+
+        elif tag == "controller_check_buildinfo":
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                if isinstance(result, dict):
+                    status = []
+                    for key in ["systemtype", "buildtype"]:
+                        status.append("TRUE" if str(result.get(key, "")).strip() != "" else "FALSE")
+                    for key in ["messaging", "exceptioncatching", "deadlockdetection", "wcharsupport",
+                                "instanceidbits", "threadpoolcount", "comrpctimeout"]:
+                        status.append("TRUE" if result.get(key) is not None else "FALSE")
+                    if "FALSE" not in status:
+                        info["Test_Step_Status"] = "SUCCESS"
+                    info["buildinfo"] = str(result)
+            except Exception as e:
+                info["Test_Step_Status"] = "FAILURE"
+                info["error"] = str(e)
+
+        elif tag == "controller_check_versions":
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                if isinstance(result, list) and len(result) > 0:
+                    status = []
+                    for item in result:
+                        if isinstance(item, dict) and str(item.get("name", "")).strip() != "" \
+                                and item.get("major") is not None and item.get("minor") is not None \
+                                and item.get("patch") is not None:
+                            status.append("TRUE")
+                        else:
+                            status.append("FALSE")
+                    if "FALSE" not in status:
+                        info["Test_Step_Status"] = "SUCCESS"
+                    info["versions"] = str(result)
+            except Exception as e:
+                info["Test_Step_Status"] = "FAILURE"
+                info["error"] = str(e)
 
         elif tag == "controller_check_active_connection":
             info = result[0]
@@ -4276,6 +5202,42 @@ def CheckAndGenerateTestStepResult(result,methodTag,arguments,expectedValues,oth
             else:
                 info["Test_Step_Status"] = "SUCCESS"
 
+        elif tag == "networkmanager_check_captive_portal_uri":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    info["success"] = result.get("success")
+                    info["uri"] = result.get("uri")
+                    if str(result.get("success")).lower() == "true" and "uri" in result:
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "networkmanager_check_wifi_signal_quality":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    quality = str(result.get("quality", "")).lower()
+                    info["quality"] = result.get("quality")
+                    info["snr"] = result.get("snr")
+                    info["strength"] = result.get("strength")
+                    info["noise"] = result.get("noise")
+                    valid = ["excellent", "good", "fair", "weak", "disconnected"]
+                    if str(result.get("success")).lower() == "true" and quality in valid:
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
         # Common Response result parser steps
         elif tag == "check_result_values":
             info = checkAndGetAllResultInfo(result,result.get("success"))
@@ -4291,6 +5253,40 @@ def CheckAndGenerateTestStepResult(result,methodTag,arguments,expectedValues,oth
                         info["Test_Step_Status"] = "SUCCESS"
                     else:
                         info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "remotecontrol_negative_scenario_validation":
+            try:
+                expected = []
+                if expectedValues:
+                    if isinstance(expectedValues, (list, tuple)):
+                        expected = [str(v).lower() for v in expectedValues if str(v).strip()]
+                    else:
+                        expected = [v.strip().lower() for v in str(expectedValues).split(",") if v.strip()]
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    err = otherInfo["error"]
+                    err_text = str(err.get("message", err) if isinstance(err, dict) else err).lower()
+                    if expected:
+                        if any(v in err_text for v in expected):
+                            info["Test_Step_Status"] = "SUCCESS"
+                        else:
+                            info["Test_Step_Status"] = "FAILURE"
+                    else:
+                        # Without expected values, reject errors caused by an unavailable plugin/method
+                        bad = ["unavailable", "unknown", "not activated", "not found", "unknown method", "timed out"]
+                        if any(b in err_text for b in bad):
+                            info["Test_Step_Status"] = "FAILURE"
+                        else:
+                            info["Test_Step_Status"] = "SUCCESS"
+                elif str(result.get("success")).lower() == "false":
+                    info["success"] = result.get("success")
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["success"] = result.get("success")
+                    info["Test_Step_Status"] = "FAILURE"
             except Exception as e:
                 info["error"] = str(e)
                 info["Test_Step_Status"] = "FAILURE"
@@ -4328,6 +5324,43 @@ def CheckAndGenerateTestStepResult(result,methodTag,arguments,expectedValues,oth
                     info["Test_Step_Status"] = "SUCCESS"
                 else:
                     info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # ResourceMonitor plugin result parser steps
+        elif tag == "resourcemonitor_success_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    info = result if isinstance(result, dict) else {}
+                    info["Test_Step_Status"] = "SUCCESS"
+                    if str(result.get("success")).lower() == "false":
+                        info["Test_Step_Status"] = "FAILURE"
+                    else:
+                        # arguments list the result fields that must be present
+                        for key in arg:
+                            if key and result.get(key) is None:
+                                info["Test_Step_Status"] = "FAILURE"
+                                info["missing_field"] = key
+                                break
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "resourcemonitor_negative_scenario_validation":
+            try:
+                info["Test_Step_Status"] = "FAILURE"
+                if otherInfo and "error" in otherInfo:
+                    info["otherInfo"] = otherInfo
+                    message = str(otherInfo["error"].get("message", "")).lower()
+                    expected = [str(val).lower() for val in expectedValues if str(val)]
+                    if not expected or message in expected:
+                        info["Test_Step_Status"] = "SUCCESS"
+                elif str(result.get("success")).lower() == "false":
+                    info["Test_Step_Status"] = "SUCCESS"
             except Exception as e:
                 info["error"] = str(e)
                 info["Test_Step_Status"] = "FAILURE"
@@ -4447,6 +5480,59 @@ def CheckAndGenerateTestStepResult(result,methodTag,arguments,expectedValues,oth
                     info["Test_Step_Status"] = "SUCCESS"
                 else:
                     info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "usersettings_get_rate_status":
+            try:
+                value = result.get("rate") if isinstance(result, dict) else result
+                info["rate"] = value
+                if abs(float(value) - float(expectedValues[0])) < 1e-6:
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "usersettings_success_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    info["result"] = result
+                    info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "usersettings_migration_state_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    value = result.get("requiresMigration") if isinstance(result, dict) else result
+                    info["requiresMigration"] = value
+                    if str(value).lower() in ["true", "false"]:
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "usersettings_negative_scenario_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["otherInfo"] = otherInfo
+                    info["Test_Step_Status"] = "SUCCESS"
+                elif isinstance(result, dict) and str(result.get("success")).lower() == "false":
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
 
         # AppManager Response result parser steps
         # LifecycleManager uses appmanager parser steps for result validation
@@ -4610,6 +5696,19 @@ def CheckAndGenerateTestStepResult(result,methodTag,arguments,expectedValues,oth
                 info["error"] = str(e)
                 info["Test_Step_Status"] = "FAILURE"
 
+        elif tag == "appmanager_get_int_value_status":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    value = result.get("value") if isinstance(result, dict) else result
+                    info["result"] = int(value)
+                    info["Test_Step_Status"] = "SUCCESS"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
         elif tag == "appmanager_non_empty_result_check":
             try:
                 # Check for explicit error first
@@ -4728,6 +5827,34 @@ def CheckAndGenerateTestStepResult(result,methodTag,arguments,expectedValues,oth
                     info["Test_Step_Status"] = "SUCCESS"
                 else:
                     info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        # VictimSelector Response result parser steps
+        elif tag == "victimselector_null_result_validation":
+            try:
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                else:
+                    info["result"] = result
+                    if result is None or str(result).strip().lower() in ("none", "null", ""):
+                        info["Test_Step_Status"] = "SUCCESS"
+                    else:
+                        info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "victimselector_negative_scenario_validation":
+            try:
+                info["otherInfo"] = otherInfo
+                info["Test_Step_Status"] = "FAILURE"
+                if otherInfo and "error" in otherInfo:
+                    message = str(otherInfo.get("error", {}).get("message", "")).lower()
+                    if message in [str(val).lower() for val in expectedValues]:
+                        info["Test_Step_Status"] = "SUCCESS"
             except Exception as e:
                 info["error"] = str(e)
                 info["Test_Step_Status"] = "FAILURE"
@@ -4855,6 +5982,21 @@ def CheckAndGenerateTestStepResult(result,methodTag,arguments,expectedValues,oth
             except Exception as e:
                 info["error"] = str(e)
                 info["appStatus"] = "FALSE"
+                info["Test_Step_Status"] = "FAILURE"
+
+        elif tag == "app_packagemanager_no_error_validation":
+            try:
+                info["result"] = result
+                if otherInfo and "error" in otherInfo:
+                    info["error_info"] = otherInfo["error"]
+                    info["Test_Step_Status"] = "FAILURE"
+                elif result is not None and isinstance(result, (list, dict)):
+                    info["Test_Step_Status"] = "SUCCESS"
+                else:
+                    info["error"] = "Missing or malformed result"
+                    info["Test_Step_Status"] = "FAILURE"
+            except Exception as e:
+                info["error"] = str(e)
                 info["Test_Step_Status"] = "FAILURE"
 
         elif tag == "app_packagemanager_null_result_validation":
@@ -6699,6 +7841,32 @@ def parsePreviousTestStepResult(testStepResults,methodTag,arguments):
             else:
                 info["keystrokeMaskEnabled"] = False
 
+        # AudioOutput Plugin input generators
+        elif tag == "audiooutput_toggle_muted":
+            testStepResults = list(testStepResults[0].values())[0]
+            status = testStepResults[0].get("muted")
+            if str(status).lower() == "true":
+                info["muted"] = False
+            else:
+                info["muted"] = True
+
+        elif tag == "audiooutput_derive_volume_level":
+            testStepResults = list(testStepResults[0].values())[0]
+            current = testStepResults[0].get("volumeLevel")
+            if str(current) == "30":
+                info["volumeLevel"] = 40
+            else:
+                info["volumeLevel"] = 30
+
+        # Telemetry Plugin Response result parser steps
+        elif tag == "telemetry_toggle_optout_status":
+            testStepResults = list(testStepResults[0].values())[0]
+            status = testStepResults[0].get("Opt-Out")
+            if str(status).lower() == "false":
+                info["Opt-Out"] = True
+            else:
+                info["Opt-Out"] = False
+
         #Timer Plugin Response result parser steps
         elif tag == "timer_start_timer_result":
             testStepResults = list(testStepResults[0].values())[0]
@@ -6999,6 +8167,11 @@ def parsePreviousTestStepResult(testStepResults,methodTag,arguments):
             else:
                 info["enabled"] = True
 
+        elif tag == "remotecontrol_get_session_id":
+            testStepResults = list(testStepResults[0].values())[0]
+            sessionIds = testStepResults[0].get("sessionIdList", [])
+            info["sessionId"] = sessionIds[0] if sessionIds else ""
+
         # UserSettings Response result parser steps
         elif tag == "usersettings_toggle_status":
             testStepResults = list(testStepResults[0].values())[0]
@@ -7087,6 +8260,11 @@ def parsePreviousTestStepResult(testStepResults,methodTag,arguments):
 
         # SystemAudioPlayer Plugin Response result parser steps
         elif tag == "systemaudioplayer_get_player_id":
+            testStepResults = list(testStepResults[0].values())[0]
+            info["id"] = testStepResults[0].get("id")
+
+        # NativeJS Plugin Response result parser steps
+        elif tag == "nativejs_get_app_id":
             testStepResults = list(testStepResults[0].values())[0]
             info["id"] = testStepResults[0].get("id")
 
@@ -7304,6 +8482,39 @@ def generateComplexTestInputParam(methodTag,testParams):
 
         if tag == "get_same_param":
             userGeneratedParam = testParams
+        elif tag == "motiondetection_active_period_params":
+            rng = {}
+            for key, value in testParams.items():
+                if key == "nowTime":
+                    userGeneratedParam[key] = int(value)
+                elif key in ("startTime", "endTime"):
+                    rng[key] = int(value)
+                else:
+                    userGeneratedParam[key] = value
+            userGeneratedParam["ranges"] = [rng]
+        elif tag == "analytics_send_event_params":
+            for key, value in testParams.items():
+                if key == "cetList":
+                    userGeneratedParam[key] = [c.strip() for c in str(value).split(",") if c.strip() != ""]
+                elif key in ("epochTimestamp", "uptimeTimestamp"):
+                    userGeneratedParam[key] = int(value)
+                else:
+                    userGeneratedParam[key] = value
+        elif tag == "remotecontrol_pairing_params":
+            for key, value in testParams.items():
+                if key == "macAddressList":
+                    userGeneratedParam[key] = [m.strip() for m in str(value).split(",") if m.strip() != ""]
+                elif key == "timeout":
+                    userGeneratedParam[key] = int(value)
+                elif key in ("screenBindEnable", "scanEnable"):
+                    userGeneratedParam[key] = str(value).lower() == "true"
+                else:
+                    userGeneratedParam[key] = value
+        elif tag == "backup_context_params":
+            context = {}
+            for key, value in testParams.items():
+                context[key] = value
+            userGeneratedParam = {"context": context}
         elif tag == "webkitbrowser_get_header_params":
             userGeneratedParam = [testParams]
         elif tag == "monitor_get_restart_params":
@@ -7370,6 +8581,26 @@ def generateComplexTestInputParam(methodTag,testParams):
         elif tag == "rwm_negative_remove_key_intercept":
             #print(testParams,"testParams")
             userGeneratedParam = { "clientId": testParams.get("clientId"),"keyCode": testParams.get("keyCode"),"modifiers": testParams.get("modifiers") }
+        elif tag == "netflix_voice_command_params":
+            structured = {}
+            resource = {}
+            for key, value in testParams.items():
+                if key == "timeout":
+                    userGeneratedParam[key] = int(value)
+                elif key == "command":
+                    structured["command"] = value
+                elif key == "intents":
+                    structured["intents"] = [value]
+                elif key == "resourceType":
+                    resource["type"] = value
+                elif key == "resourceValue":
+                    resource["value"] = value
+                else:
+                    userGeneratedParam[key] = value
+            if resource:
+                structured["resources"] = [resource]
+            if structured:
+                userGeneratedParam["utteranceStructured"] = structured
         elif tag == "pm_install_package":
             #print(testParams,"testParams")
             userGeneratedParam = { "packageId": testParams.get("packageId"), "version": testParams.get("version"), "additionalMetadata": [ {"name": testParams.get("name"), "value": testParams.get("value") } ], "fileLocator": testParams.get("fileLocator") }

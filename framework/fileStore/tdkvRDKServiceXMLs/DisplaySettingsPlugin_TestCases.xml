@@ -64,6 +64,12 @@
 	    <event pluginName="DisplaySettings" eventName="Event_Resolution_Changed" />
 	    <event pluginName="DisplaySettings" eventName="Event_Resolution_PreChange" />
             <event pluginName="DisplaySettings" eventName="Event_MuteStatus_Changed"/>
+            <event pluginName="DisplaySettings" eventName="Event_Active_Input_Changed" />
+            <event pluginName="DisplaySettings" eventName="Event_Atmos_Capability_Changed" />
+            <event pluginName="DisplaySettings" eventName="Event_Audio_Format_Changed" />
+            <event pluginName="DisplaySettings" eventName="Event_Connected_AudioPort_Updated" />
+            <event pluginName="DisplaySettings" eventName="Event_Connected_VideoDisplays_Updated" />
+            <event pluginName="DisplaySettings" eventName="Event_Video_Format_Changed" />
 	    <event pluginName="DisplaySettings" eventName="Event_VolumeLevel_Changed"/>
 	    <event pluginName="Controller" eventName="Event_Controller_State_Changed" />
           </prerequisite>
@@ -5201,4 +5207,568 @@
          </postrequisite>
        </testCasePostRequisite>
        </testCase>
+        <!-- Test case DS_119 - DS_160 : new APIs and events -->
+        <testCase testCaseId="DS_119" testCaseName="DisplaySettings_Get_Audio_Encoding_HDMI0" desc="Check getAudioEncoding returns encoding for HDMI0">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Audio_Encoding" method="Get_Audio_Encoding">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_check_field_value" arguments="encoding">
+                    <expectedValues>NONE,DISPLAY,PCM,AC3</expectedValues>
+                </resultGeneration>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_120" testCaseName="DisplaySettings_Get_Audio_Encoding_Invalid_Port" desc="Check getAudioEncoding with invalid audioPort">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Audio_Encoding_Invalid" method="Get_Audio_Encoding">
+                <params>
+                    <param tag="audioPort" value="INVALID_PORT"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_121" testCaseName="DisplaySettings_Get_Audio_Encoding_Empty_Port" desc="Check getAudioEncoding with empty audioPort">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Audio_Encoding_Empty" method="Get_Audio_Encoding">
+                <params>
+                    <param tag="audioPort" value=""/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_122" testCaseName="DisplaySettings_Set_Audio_Encoding_Loop_HDMI0" desc="Set all documented audio encodings on HDMI0 and revert">
+            <testCaseInfo testCaseType="loop" revert="true"/>
+            <testStep testStepId="1" name="Get_Audio_Encoding" method="Get_Audio_Encoding" revertGet="yes">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_check_get_fields" arguments="encoding"/>
+            </testStep>
+            <testStep testStepId="2" name="Set_Audio_Encoding_Loop" testStepType="loop">
+                <subtestStep subtestStepId="1" name="Set_Audio_Encoding" method="Set_Audio_Encoding" revertSet="yes">
+                    <params>
+                        <param tag="audioPort" value="HDMI0"/>
+                        <param tag="encoding" value="NONE,DISPLAY,PCM,AC3" iteration="true" revertParam="yes"/>
+                    </params>
+                    <resultGeneration useMethodTag="display_settings_check_set_operation"/>
+                </subtestStep>
+                <subtestStep subtestStepId="2" name="Get_Audio_Encoding" method="Get_Audio_Encoding" revertFlag="yes">
+                    <params>
+                        <param tag="audioPort" value="HDMI0"/>
+                    </params>
+                    <resultGeneration useMethodTag="displaysettings_check_get_fields" arguments="encoding"/>
+                </subtestStep>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_123" testCaseName="DisplaySettings_Set_Audio_Encoding_Invalid" desc="Check setAudioEncoding with invalid encoding">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Audio_Encoding_Invalid" method="Set_Audio_Encoding">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                    <param tag="encoding" value="INVALID_ENCODING"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_124" testCaseName="DisplaySettings_Set_Audio_Encoding_Empty" desc="Check setAudioEncoding with empty encoding">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Audio_Encoding_Empty" method="Set_Audio_Encoding">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                    <param tag="encoding" value=""/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_125" testCaseName="DisplaySettings_Set_Audio_Encoding_Numeric" desc="Check setAudioEncoding with numeric encoding">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Audio_Encoding_Numeric" method="Set_Audio_Encoding">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                    <param tag="encoding" value="123"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_126" testCaseName="DisplaySettings_Set_Audio_Encoding_Special_Chars" desc="Check setAudioEncoding with special characters">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Audio_Encoding_Special" method="Set_Audio_Encoding">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                    <param tag="encoding" value="()^*!"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_127" testCaseName="DisplaySettings_Get_Display_Aspect_Ratio_HDMI0" desc="Check getDisplayAspectRatio for HDMI0">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Display_Aspect_Ratio" method="Get_Display_Aspect_Ratio">
+                <params>
+                    <param tag="videoDisplay" value="HDMI0"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_check_get_fields" arguments="aspectRatio,aspectRatioValue"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_128" testCaseName="DisplaySettings_Get_Display_Aspect_Ratio_Invalid_Display" desc="Check getDisplayAspectRatio with invalid videoDisplay">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Display_Aspect_Ratio_Invalid" method="Get_Display_Aspect_Ratio">
+                <params>
+                    <param tag="videoDisplay" value="INVALID_DISPLAY"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_129" testCaseName="DisplaySettings_Get_Enable_Video_Port_HDMI0" desc="Check getEnableVideoPort for HDMI0">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Enable_Video_Port" method="Get_Enable_Video_Port">
+                <params>
+                    <param tag="videoDisplay" value="HDMI0"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_check_field_value" arguments="enable">
+                    <expectedValues>true,false</expectedValues>
+                </resultGeneration>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_130" testCaseName="DisplaySettings_Get_Enable_Video_Port_Invalid_Display" desc="Check getEnableVideoPort with invalid videoDisplay">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Enable_Video_Port_Invalid" method="Get_Enable_Video_Port">
+                <params>
+                    <param tag="videoDisplay" value="INVALID_DISPLAY"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_131" testCaseName="DisplaySettings_Get_Enable_Video_Port_Without_Param" desc="Check getEnableVideoPort without the required videoDisplay param">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Enable_Video_Port_No_Param" method="Get_Enable_Video_Port">
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_132" testCaseName="DisplaySettings_Set_Enable_Video_Port_Invalid_Display" desc="Check setEnableVideoPort with invalid videoDisplay">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Enable_Video_Port_Invalid" method="Set_Enable_Video_Port">
+                <params>
+                    <param tag="videoDisplay" value="INVALID_DISPLAY"/>
+                    <param tag="enable" value="true"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_133" testCaseName="DisplaySettings_Set_Enable_Video_Port_Empty_Display" desc="Check setEnableVideoPort with empty videoDisplay">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Enable_Video_Port_Empty" method="Set_Enable_Video_Port">
+                <params>
+                    <param tag="videoDisplay" value=""/>
+                    <param tag="enable" value="true"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_134" testCaseName="DisplaySettings_Set_Enable_Video_Port_Without_Enable" desc="Check setEnableVideoPort without the enable param">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Enable_Video_Port_No_Enable" method="Set_Enable_Video_Port">
+                <params>
+                    <param tag="videoDisplay" value="HDMI0"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_135" testCaseName="DisplaySettings_Set_And_Get_Enable_Video_Port_HDMI0" desc="Set video port enabled true and read it back, then revert">
+            <testCaseInfo testCaseType="setandget" revert="true"/>
+            <testStep testStepId="1" name="Get_Enable_Video_Port" method="Get_Enable_Video_Port" saveResult="true" revertGet="yes">
+                <params>
+                    <param tag="videoDisplay" value="HDMI0"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_check_get_fields" arguments="enable"/>
+            </testStep>
+            <testStep testStepId="2" name="Set_Enable_Video_Port" method="Set_Enable_Video_Port" revertSet="yes">
+                <params>
+                    <param tag="videoDisplay" value="HDMI0"/>
+                    <param tag="enable" value="true" revertParam="yes"/>
+                </params>
+                <resultGeneration useMethodTag="display_settings_check_set_operation"/>
+            </testStep>
+            <testStep testStepId="3" name="Get_Enable_Video_Port" method="Get_Enable_Video_Port" revertFlag="yes">
+                <params>
+                    <param tag="videoDisplay" value="HDMI0"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_check_field_value" arguments="enable" expectedValues="true"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_136" testCaseName="DisplaySettings_Get_Primary_Language_HDMI0" desc="Check getPrimaryLanguage for HDMI0">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Primary_Language" method="Get_Primary_Language">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_check_get_fields" arguments="lang"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_137" testCaseName="DisplaySettings_Get_Primary_Language_Invalid_Port" desc="Check getPrimaryLanguage with invalid audioPort">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Primary_Language_Invalid" method="Get_Primary_Language">
+                <params>
+                    <param tag="audioPort" value="INVALID_PORT"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_138" testCaseName="DisplaySettings_Set_And_Get_Primary_Language_HDMI0" desc="Set primary language eng and read it back, then revert">
+            <testCaseInfo testCaseType="setandget" revert="true"/>
+            <testStep testStepId="1" name="Get_Primary_Language" method="Get_Primary_Language" saveResult="true" revertGet="yes">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_check_get_fields" arguments="lang"/>
+            </testStep>
+            <testStep testStepId="2" name="Set_Primary_Language" method="Set_Primary_Language" revertSet="yes">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                    <param tag="lang" value="eng" revertParam="yes"/>
+                </params>
+                <resultGeneration useMethodTag="display_settings_check_set_operation"/>
+            </testStep>
+            <testStep testStepId="3" name="Get_Primary_Language" method="Get_Primary_Language" revertFlag="yes">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_check_field_value" arguments="lang" expectedValues="eng"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_139" testCaseName="DisplaySettings_Set_Primary_Language_Empty" desc="Check setPrimaryLanguage with empty lang">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Primary_Language_Empty" method="Set_Primary_Language">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                    <param tag="lang" value=""/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_140" testCaseName="DisplaySettings_Set_Primary_Language_Without_Lang" desc="Check setPrimaryLanguage without lang param">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Primary_Language_No_Lang" method="Set_Primary_Language">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_141" testCaseName="DisplaySettings_Get_Secondary_Language_HDMI0" desc="Check getSecondaryLanguage for HDMI0">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Secondary_Language" method="Get_Secondary_Language">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_check_get_fields" arguments="lang"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_142" testCaseName="DisplaySettings_Get_Secondary_Language_Invalid_Port" desc="Check getSecondaryLanguage with invalid audioPort">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Secondary_Language_Invalid" method="Get_Secondary_Language">
+                <params>
+                    <param tag="audioPort" value="INVALID_PORT"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_143" testCaseName="DisplaySettings_Set_And_Get_Secondary_Language_HDMI0" desc="Set secondary language eng and read it back, then revert">
+            <testCaseInfo testCaseType="setandget" revert="true"/>
+            <testStep testStepId="1" name="Get_Secondary_Language" method="Get_Secondary_Language" saveResult="true" revertGet="yes">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_check_get_fields" arguments="lang"/>
+            </testStep>
+            <testStep testStepId="2" name="Set_Secondary_Language" method="Set_Secondary_Language" revertSet="yes">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                    <param tag="lang" value="eng" revertParam="yes"/>
+                </params>
+                <resultGeneration useMethodTag="display_settings_check_set_operation"/>
+            </testStep>
+            <testStep testStepId="3" name="Get_Secondary_Language" method="Get_Secondary_Language" revertFlag="yes">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_check_field_value" arguments="lang" expectedValues="eng"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_144" testCaseName="DisplaySettings_Set_Secondary_Language_Empty" desc="Check setSecondaryLanguage with empty lang">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Secondary_Language_Empty" method="Set_Secondary_Language">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                    <param tag="lang" value=""/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_145" testCaseName="DisplaySettings_Set_Secondary_Language_Without_Lang" desc="Check setSecondaryLanguage without lang param">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Secondary_Language_No_Lang" method="Set_Secondary_Language">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_146" testCaseName="DisplaySettings_Get_Supported_MS12_Config" desc="Check getSupportedMS12Config returns a documented config">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Supported_MS12_Config" method="Get_Supported_MS12_Config">
+                <resultGeneration useMethodTag="displaysettings_check_field_value" arguments="ms12config">
+                    <expectedValues>CONFIG_Z,CONFIG_X,CONFIG_Y,CONFIG_NONE</expectedValues>
+                </resultGeneration>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_147" testCaseName="DisplaySettings_Get_Supported_Video_Coding_Formats" desc="Check getSupportedVideoCodingFormats returns supportedFormats">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Supported_Video_Coding_Formats" method="Get_Supported_Video_Coding_Formats">
+                <resultGeneration useMethodTag="displaysettings_check_get_fields" arguments="supportedFormats"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_148" testCaseName="DisplaySettings_Get_Video_Codec_Info_Loop" desc="Check getVideoCodecInfo for every documented codec">
+            <testCaseInfo testCaseType="loop"/>
+            <testStep testStepId="1" name="Get_Video_Codec_Info_Loop" testStepType="loop">
+                <subtestStep subtestStepId="1" name="Get_Video_Codec_Info" method="Get_Video_Codec_Info">
+                    <params>
+                        <param tag="codec" value="MPEGH-Part2,MPEG4-Part10,MPEG2" iteration="true"/>
+                    </params>
+                    <resultGeneration useMethodTag="displaysettings_check_get_fields" arguments="numberOfEntries,entries"/>
+                </subtestStep>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_149" testCaseName="DisplaySettings_Get_Video_Codec_Info_Invalid" desc="Check getVideoCodecInfo with invalid codec">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Video_Codec_Info_Invalid" method="Get_Video_Codec_Info">
+                <params>
+                    <param tag="codec" value="INVALID_CODEC"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_150" testCaseName="DisplaySettings_Get_Video_Codec_Info_Empty" desc="Check getVideoCodecInfo with empty codec">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Video_Codec_Info_Empty" method="Get_Video_Codec_Info">
+                <params>
+                    <param tag="codec" value=""/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_151" testCaseName="DisplaySettings_Set_Audio_Ducking_Mute_HDMI0" desc="Check setAudioDucking in mute mode (audible effect needs manual verification); stop ducking afterwards">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Audio_Ducking_Mute_Start" method="Set_Audio_Ducking">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                    <param tag="mode" value="mute"/>
+                    <param tag="mute" value="true"/>
+                </params>
+                <resultGeneration useMethodTag="display_settings_check_set_operation"/>
+            </testStep>
+            <testStep testStepId="2" name="Set_Audio_Ducking_Mute_Stop" method="Set_Audio_Ducking">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                    <param tag="mode" value="mute"/>
+                    <param tag="mute" value="false"/>
+                </params>
+                <resultGeneration useMethodTag="display_settings_check_set_operation"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_152" testCaseName="DisplaySettings_Set_Audio_Ducking_Attenuate_HDMI0" desc="Check setAudioDucking in attenuate mode and stop it">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Audio_Ducking_Attenuate_Start" method="Set_Audio_Ducking">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                    <param tag="mode" value="attenuate"/>
+                    <param tag="enable" value="true"/>
+                    <param tag="relative" value="false"/>
+                    <param tag="volume" value="0.5"/>
+                </params>
+                <resultGeneration useMethodTag="display_settings_check_set_operation"/>
+            </testStep>
+            <testStep testStepId="2" name="Set_Audio_Ducking_Attenuate_Stop" method="Set_Audio_Ducking">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                    <param tag="mode" value="attenuate"/>
+                    <param tag="enable" value="false"/>
+                    <param tag="relative" value="false"/>
+                    <param tag="volume" value="0.5"/>
+                </params>
+                <resultGeneration useMethodTag="display_settings_check_set_operation"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_153" testCaseName="DisplaySettings_Set_Audio_Ducking_Raw_HDMI0" desc="Check setAudioDucking in raw mode and stop it">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Audio_Ducking_Raw_Start" method="Set_Audio_Ducking">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                    <param tag="mode" value="raw"/>
+                    <param tag="action" value="start"/>
+                    <param tag="duckingType" value="absolute"/>
+                    <param tag="level" value="25"/>
+                </params>
+                <resultGeneration useMethodTag="display_settings_check_set_operation"/>
+            </testStep>
+            <testStep testStepId="2" name="Set_Audio_Ducking_Raw_Stop" method="Set_Audio_Ducking">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                    <param tag="mode" value="raw"/>
+                    <param tag="action" value="stop"/>
+                    <param tag="duckingType" value="absolute"/>
+                    <param tag="level" value="25"/>
+                </params>
+                <resultGeneration useMethodTag="display_settings_check_set_operation"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_154" testCaseName="DisplaySettings_Set_Audio_Ducking_Invalid_Mode" desc="Check setAudioDucking with invalid mode">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Audio_Ducking_Invalid_Mode" method="Set_Audio_Ducking">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                    <param tag="mode" value="INVALID_MODE"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_155" testCaseName="DisplaySettings_Set_Audio_Ducking_Without_Mode" desc="Check setAudioDucking without mode param">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Audio_Ducking_No_Mode" method="Set_Audio_Ducking">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_156" testCaseName="DisplaySettings_Set_Audio_Ducking_Raw_Level_Out_Of_Range" desc="Check setAudioDucking raw mode with level above 100">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Audio_Ducking_Level_High" method="Set_Audio_Ducking">
+                <params>
+                    <param tag="audioPort" value="HDMI0"/>
+                    <param tag="mode" value="raw"/>
+                    <param tag="action" value="start"/>
+                    <param tag="duckingType" value="absolute"/>
+                    <param tag="level" value="1000"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_157" testCaseName="DisplaySettings_Set_Force_HDR_Mode_None" desc="Set forced HDR mode to NONE (default); visible effect needs manual verification">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Force_HDR_Mode_None" method="Set_Force_HDR_Mode">
+                <params>
+                    <param tag="hdr_mode" value="NONE"/>
+                </params>
+                <resultGeneration useMethodTag="display_settings_check_set_operation"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_158" testCaseName="DisplaySettings_Set_Force_HDR_Mode_Invalid" desc="Check setForceHDRMode with invalid hdr_mode">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Force_HDR_Mode_Invalid" method="Set_Force_HDR_Mode">
+                <params>
+                    <param tag="hdr_mode" value="INVALID_MODE"/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_159" testCaseName="DisplaySettings_Set_Force_HDR_Mode_Empty" desc="Check setForceHDRMode with empty hdr_mode">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Force_HDR_Mode_Empty" method="Set_Force_HDR_Mode">
+                <params>
+                    <param tag="hdr_mode" value=""/>
+                </params>
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_160" testCaseName="DisplaySettings_Set_Force_HDR_Mode_Without_Param" desc="Check setForceHDRMode without hdr_mode param">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Set_Force_HDR_Mode_No_Param" method="Set_Force_HDR_Mode">
+                <resultGeneration useMethodTag="displaysettings_negative_scenario_validation" expectedValues="ERROR_GENERAL"/>
+            </testStep>
+        </testCase>
+
+        <!-- Event testcases: these require a real device trigger (hotplug, input change, format change); the listener waits for the event -->
+        <testCase testCaseId="DS_161" testCaseName="DisplaySettings_Active_Input_Changed_Event" desc="Wait for activeInputChanged; trigger RxSense change on the device manually">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Check_Active_Input_Changed_Event" event="Event_Active_Input_Changed" action="eventListener" delay="30">
+                <resultGeneration useMethodTag="displaysettings_check_active_input_changed_event"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_162" testCaseName="DisplaySettings_Atmos_Capability_Changed_Event" desc="Wait for AtmosCapabilityChanged; toggle sink Atmos capability manually">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Check_Atmos_Capability_Changed_Event" event="Event_Atmos_Capability_Changed" action="eventListener" delay="30">
+                <resultGeneration useMethodTag="displaysettings_check_atmos_capability_changed_event"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_163" testCaseName="DisplaySettings_Audio_Format_Changed_Event" desc="Wait for audioFormatChanged; change the audio format manually">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Check_Audio_Format_Changed_Event" event="Event_Audio_Format_Changed" action="eventListener" delay="30">
+                <resultGeneration useMethodTag="displaysettings_check_audio_format_changed_event"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_164" testCaseName="DisplaySettings_Connected_AudioPort_Updated_Event" desc="Wait for connectedAudioPortUpdated; hotplug an audio port manually">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Check_Connected_AudioPort_Updated_Event" event="Event_Connected_AudioPort_Updated" action="eventListener" delay="30">
+                <resultGeneration useMethodTag="displaysettings_check_connected_audioport_updated_event"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_165" testCaseName="DisplaySettings_Connected_VideoDisplays_Updated_Event" desc="Wait for connectedVideoDisplaysUpdated; hotplug a display manually">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Check_Connected_VideoDisplays_Updated_Event" event="Event_Connected_VideoDisplays_Updated" action="eventListener" delay="30">
+                <resultGeneration useMethodTag="displaysettings_check_connected_videodisplays_updated_event"/>
+            </testStep>
+        </testCase>
+
+        <testCase testCaseId="DS_166" testCaseName="DisplaySettings_Video_Format_Changed_Event" desc="Wait for videoFormatChanged; change the video format manually">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Check_Video_Format_Changed_Event" event="Event_Video_Format_Changed" action="eventListener" delay="30">
+                <resultGeneration useMethodTag="displaysettings_check_video_format_changed_event"/>
+            </testStep>
+        </testCase>
 </testPlugin>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ If not stated otherwise in this file or this component's Licenses.txt file the
+ following copyright and licenses apply:
+ Copyright 2026 RDK Management
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+ http://www.apache.org/licenses/LICENSE-2.0
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+<testPlugin pluginName="AmazonPrime" pluginVersion="1">
+    <pluginPreRequisite>
+        <prerequisite requisiteId="1" requisiteName="Activate_AmazonPrime_Plugin">
+            <testStep testStepId="1" name="Check_PluginActive_Status" method="Get_Plugin_Status" saveResult="true" pluginName="Controller">
+                <params>
+                    <param tag="plugin" value="org.rdk.AmazonPrime" indexOnly="true" />
+                </params>
+                <resultGeneration useMethodTag="controller_get_plugin_state" arguments="check_status,org.rdk.AmazonPrime" />
+            </testStep>
+            <testStep testStepId="2" name="Activate_Plugin" method="Activate_Plugin" pluginName="Controller">
+                <conditionalExecution enable="true" Id="1" useMethodTag="controller_get_plugin_state" arguments="isDeactivated,org.rdk.AmazonPrime" />
+                <params>
+                    <param tag="callsign" value="org.rdk.AmazonPrime" />
+                </params>
+            </testStep>
+            <testStep testStepId="3" name="Check_PluginActive_Status" method="Get_Plugin_Status" pluginName="Controller">
+                <conditionalExecution enable="true" Id="1" useMethodTag="controller_get_plugin_state" arguments="isDeactivated,org.rdk.AmazonPrime" />
+                <params>
+                    <param tag="plugin" value="org.rdk.AmazonPrime" indexOnly="true" />
+                </params>
+                <resultGeneration useMethodTag="controller_get_plugin_state" arguments="check_status,org.rdk.AmazonPrime" expectedValues="activated" />
+            </testStep>
+        </prerequisite>
+        <prerequisite requisiteId="2" requisiteName="Register_And_Listen_Events" type="eventRegister" trace="false">
+            <event pluginName="AmazonPrime" eventName="Event_AmazonPrime_State_Change" />
+        </prerequisite>
+    </pluginPreRequisite>
+
+    <!-- AmazonPrime L1 Testcases -->
+
+    <!-- Test case 01 -->
+    <testCase testCaseId="AP_01" testCaseName="AmazonPrime_Factory_Reset_Request" desc="Requests factory reset of amazon prime app data; returns null on success">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Factory_Reset_Request" method="Factory_Reset_Request">
+            <resultGeneration useMethodTag="amazonprime_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 02 -->
+    <testCase testCaseId="AP_02" testCaseName="AmazonPrime_Personal_Info_Request" desc="Requests personal access token for amazon prime app; returns null on success">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Personal_Info_Request" method="Personal_Info_Request">
+            <resultGeneration useMethodTag="amazonprime_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 03 -->
+    <testCase testCaseId="AP_03" testCaseName="AmazonPrime_Set_Deep_Link_Valid_Params" desc="Sets the deeplink command with a string value">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Deep_Link" method="Set_Deep_Link">
+            <params>
+                <param tag="command" value="amazonprime://home" />
+            </params>
+            <resultGeneration useMethodTag="amazonprime_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 04 -->
+    <testCase testCaseId="AP_04" testCaseName="AmazonPrime_Set_Deep_Link_Numeric_Command" desc="Sets the deeplink command with a numeric value instead of a string">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Deep_Link_Numeric" method="Set_Deep_Link_Int">
+            <params>
+                <param tag="command" value="123" />
+            </params>
+            <resultGeneration useMethodTag="amazonprime_negative_scenario_validation" expectedValues="invalid" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 05 -->
+    <testCase testCaseId="AP_05" testCaseName="AmazonPrime_Set_Deep_Link_Without_Command" desc="Sets the deeplink command without the command parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Deep_Link_Without_Param" method="Set_Deep_Link">
+            <resultGeneration useMethodTag="amazonprime_negative_scenario_validation" expectedValues="invalid" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 06 -->
+    <testCase testCaseId="AP_06" testCaseName="AmazonPrime_Set_Launch_Reason_Valid_Params" desc="Sets the launch reason with a string value (manual check of app state required)">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Launch_Reason" method="Set_Launch_Reason">
+            <params>
+                <param tag="command" value="PLAYBACK_START" />
+            </params>
+            <resultGeneration useMethodTag="amazonprime_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 07 -->
+    <testCase testCaseId="AP_07" testCaseName="AmazonPrime_Set_Launch_Reason_Numeric_Command" desc="Sets the launch reason with a numeric value instead of a string">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Launch_Reason_Numeric" method="Set_Launch_Reason_Int">
+            <params>
+                <param tag="command" value="123" />
+            </params>
+            <resultGeneration useMethodTag="amazonprime_negative_scenario_validation" expectedValues="invalid" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 08 -->
+    <testCase testCaseId="AP_08" testCaseName="AmazonPrime_Set_Launch_Reason_Without_Command" desc="Sets the launch reason without the command parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Launch_Reason_Without_Param" method="Set_Launch_Reason">
+            <resultGeneration useMethodTag="amazonprime_negative_scenario_validation" expectedValues="invalid" />
+        </testStep>
+    </testCase>
+
+    <!-- AmazonPrime L2 Testcases -->
+
+    <!-- TestCase L2_01 -->
+    <testCase testCaseId="AP_L2_01" testCaseName="AmazonPrime_Set_Launch_Reason_State_Change_Event" desc="Sets launch reason and listens for StateChange event; state must be PLAYING, STOPPED or SUSPENDING (needs a real app session; no API is documented to fire the event)">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Launch_Reason" method="Set_Launch_Reason">
+            <params>
+                <param tag="command" value="PLAYBACK_START" />
+            </params>
+            <resultGeneration useMethodTag="amazonprime_success_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Check_State_Change_Event" event="Event_AmazonPrime_State_Change" action="eventListener" delay="10">
+            <resultGeneration useMethodTag="amazonprime_check_state_change_event" expectedValues="PLAYING,STOPPED,SUSPENDING" />
+        </testStep>
+    </testCase>
+</testPlugin>

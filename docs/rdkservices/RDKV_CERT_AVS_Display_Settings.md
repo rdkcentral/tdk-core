@@ -78,6 +78,82 @@ RDKV_CERT_AVS_Display_Settings
    - [DisplaySettings_Set_Invalid_Persist](#displaysettings_set_invalid_persist)
    - [DisplaySettings_Set_Resolution_WithoutParameter](#displaysettings_set_resolution_withoutparameter)
    - [DisplaySettings_Display_Connected_Status_After_Light_Sleep_HDMI0](#displaysettings_display_connected_status_after_light_sleep_hdmi0)
+   - [DisplaySettings_Resolution_Persisted_For_30Seconds_After_Reboot](#displaysettings_resolution_persisted_for_30seconds_after_reboot)
+   - [DisplaySettings_Mute_Status_Changed_Event_HDMI0](#displaysettings_mute_status_changed_event_hdmi0)
+   - [DisplaySettings_Volume_Level_Changed_Event_HDMI0](#displaysettings_volume_level_changed_event_hdmi0)
+   - [DisplaySettings_Set_And_Get_Negative_Volume_Level_HDMI0](#displaysettings_set_and_get_negative_volume_level_hdmi0)
+   - [DisplaySettings_Set_and_Get_Fader_Control_HDMI0](#displaysettings_set_and_get_fader_control_hdmi0)
+   - [DisplaySettings_Set_Empty_Fader_Control_HDMI0](#displaysettings_set_empty_fader_control_hdmi0)
+   - [DisplaySettings_Set_Fader_Control_OutofRange_HDMI0](#displaysettings_set_fader_control_outofrange_hdmi0)
+   - [DisplaySettings_Set_and_Get_Audio_Mixing_Status_HDMI0](#displaysettings_set_and_get_audio_mixing_status_hdmi0)
+   - [DisplaySettings_ActivateDeactivate_Event_Test](#displaysettings_activatedeactivate_event_test)
+   - [DisplaySettings_Using_KeyCode_MuteStatus_After_Increasing_Volume_HDMI0](#displaysettings_using_keycode_mutestatus_after_increasing_volume_hdmi0)
+   - [DisplaySettings_Using_KeyCode_MuteStatus_After_decreasing_Volume_HDMI0](#displaysettings_using_keycode_mutestatus_after_decreasing_volume_hdmi0)
+   - [DisplaySettings_Using_KeyCode_MuteStatus_HDMI0](#displaysettings_using_keycode_mutestatus_hdmi0)
+   - [DisplaySettings_Set_Mute_Invalid_audioPort](#displaysettings_set_mute_invalid_audioport)
+   - [DisplaySettings_Set_Mute_empty_audioPort](#displaysettings_set_mute_empty_audioport)
+   - [DisplaySettings_Get_Dialog_Enhancement_InvalidAudioPort](#displaysettings_get_dialog_enhancement_invalidaudioport)
+   - [DisplaySettings_Get_Dialog_Enhancement_EmptyAudioPort](#displaysettings_get_dialog_enhancement_emptyaudioport)
+   - [DisplaySettings_Get_Volume_Level_Invalid](#displaysettings_get_volume_level_invalid)
+   - [DisplaySettings_Get_Volume_Level_EmptyAudioPort](#displaysettings_get_volume_level_emptyaudioport)
+   - [DisplaySettings_VolumeLevelChanged_Event_Not_Triggered_with_Same_VolumeLevel_HDMI0](#displaysettings_volumelevelchanged_event_not_triggered_with_same_volumelevel_hdmi0)
+   - [DisplaySettings_MuteStatusChanged_Event_Not_Triggered_with_Same_MuteStatus_HDMI0](#displaysettings_mutestatuschanged_event_not_triggered_with_same_mutestatus_hdmi0)
+   - [DisplaySettings_Set_Invalid_Resolution](#displaysettings_set_invalid_resolution)
+   - [DisplaySettings_Set_Empty_Resolution](#displaysettings_set_empty_resolution)
+   - [DisplaySettings_Set_InvalidDataType_Resolution](#displaysettings_set_invaliddatatype_resolution)
+   - [DisplaySettings_Set_Empty_VideoDisplay](#displaysettings_set_empty_videodisplay)
+   - [DisplaySettings_Set_Invalid_VideoDisplay](#displaysettings_set_invalid_videodisplay)
+   - [DisplaySettings_Set_Invalid_Persist](#displaysettings_set_invalid_persist)
+   - [DisplaySettings_Set_Resolution_WithoutParameter](#displaysettings_set_resolution_withoutparameter)
+   - [DisplaySettings_Display_Connected_Status_After_Light_Sleep_HDMI0](#displaysettings_display_connected_status_after_light_sleep_hdmi0)
+   - [DisplaySettings_Get_Audio_Encoding_HDMI0](#displaysettings_get_audio_encoding_hdmi0)
+   - [DisplaySettings_Get_Audio_Encoding_Invalid_Port](#displaysettings_get_audio_encoding_invalid_port)
+   - [DisplaySettings_Get_Audio_Encoding_Empty_Port](#displaysettings_get_audio_encoding_empty_port)
+   - [DisplaySettings_Set_Audio_Encoding_Loop_HDMI0](#displaysettings_set_audio_encoding_loop_hdmi0)
+   - [DisplaySettings_Set_Audio_Encoding_Invalid](#displaysettings_set_audio_encoding_invalid)
+   - [DisplaySettings_Set_Audio_Encoding_Empty](#displaysettings_set_audio_encoding_empty)
+   - [DisplaySettings_Set_Audio_Encoding_Numeric](#displaysettings_set_audio_encoding_numeric)
+   - [DisplaySettings_Set_Audio_Encoding_Special_Chars](#displaysettings_set_audio_encoding_special_chars)
+   - [DisplaySettings_Get_Display_Aspect_Ratio_HDMI0](#displaysettings_get_display_aspect_ratio_hdmi0)
+   - [DisplaySettings_Get_Display_Aspect_Ratio_Invalid_Display](#displaysettings_get_display_aspect_ratio_invalid_display)
+   - [DisplaySettings_Get_Enable_Video_Port_HDMI0](#displaysettings_get_enable_video_port_hdmi0)
+   - [DisplaySettings_Get_Enable_Video_Port_Invalid_Display](#displaysettings_get_enable_video_port_invalid_display)
+   - [DisplaySettings_Get_Enable_Video_Port_Without_Param](#displaysettings_get_enable_video_port_without_param)
+   - [DisplaySettings_Set_Enable_Video_Port_Invalid_Display](#displaysettings_set_enable_video_port_invalid_display)
+   - [DisplaySettings_Set_Enable_Video_Port_Empty_Display](#displaysettings_set_enable_video_port_empty_display)
+   - [DisplaySettings_Set_Enable_Video_Port_Without_Enable](#displaysettings_set_enable_video_port_without_enable)
+   - [DisplaySettings_Set_And_Get_Enable_Video_Port_HDMI0](#displaysettings_set_and_get_enable_video_port_hdmi0)
+   - [DisplaySettings_Get_Primary_Language_HDMI0](#displaysettings_get_primary_language_hdmi0)
+   - [DisplaySettings_Get_Primary_Language_Invalid_Port](#displaysettings_get_primary_language_invalid_port)
+   - [DisplaySettings_Set_And_Get_Primary_Language_HDMI0](#displaysettings_set_and_get_primary_language_hdmi0)
+   - [DisplaySettings_Set_Primary_Language_Empty](#displaysettings_set_primary_language_empty)
+   - [DisplaySettings_Set_Primary_Language_Without_Lang](#displaysettings_set_primary_language_without_lang)
+   - [DisplaySettings_Get_Secondary_Language_HDMI0](#displaysettings_get_secondary_language_hdmi0)
+   - [DisplaySettings_Get_Secondary_Language_Invalid_Port](#displaysettings_get_secondary_language_invalid_port)
+   - [DisplaySettings_Set_And_Get_Secondary_Language_HDMI0](#displaysettings_set_and_get_secondary_language_hdmi0)
+   - [DisplaySettings_Set_Secondary_Language_Empty](#displaysettings_set_secondary_language_empty)
+   - [DisplaySettings_Set_Secondary_Language_Without_Lang](#displaysettings_set_secondary_language_without_lang)
+   - [DisplaySettings_Get_Supported_MS12_Config](#displaysettings_get_supported_ms12_config)
+   - [DisplaySettings_Get_Supported_Video_Coding_Formats](#displaysettings_get_supported_video_coding_formats)
+   - [DisplaySettings_Get_Video_Codec_Info_Loop](#displaysettings_get_video_codec_info_loop)
+   - [DisplaySettings_Get_Video_Codec_Info_Invalid](#displaysettings_get_video_codec_info_invalid)
+   - [DisplaySettings_Get_Video_Codec_Info_Empty](#displaysettings_get_video_codec_info_empty)
+   - [DisplaySettings_Set_Audio_Ducking_Mute_HDMI0](#displaysettings_set_audio_ducking_mute_hdmi0)
+   - [DisplaySettings_Set_Audio_Ducking_Attenuate_HDMI0](#displaysettings_set_audio_ducking_attenuate_hdmi0)
+   - [DisplaySettings_Set_Audio_Ducking_Raw_HDMI0](#displaysettings_set_audio_ducking_raw_hdmi0)
+   - [DisplaySettings_Set_Audio_Ducking_Invalid_Mode](#displaysettings_set_audio_ducking_invalid_mode)
+   - [DisplaySettings_Set_Audio_Ducking_Without_Mode](#displaysettings_set_audio_ducking_without_mode)
+   - [DisplaySettings_Set_Audio_Ducking_Raw_Level_Out_Of_Range](#displaysettings_set_audio_ducking_raw_level_out_of_range)
+   - [DisplaySettings_Set_Force_HDR_Mode_None](#displaysettings_set_force_hdr_mode_none)
+   - [DisplaySettings_Set_Force_HDR_Mode_Invalid](#displaysettings_set_force_hdr_mode_invalid)
+   - [DisplaySettings_Set_Force_HDR_Mode_Empty](#displaysettings_set_force_hdr_mode_empty)
+   - [DisplaySettings_Set_Force_HDR_Mode_Without_Param](#displaysettings_set_force_hdr_mode_without_param)
+   - [DisplaySettings_Active_Input_Changed_Event](#displaysettings_active_input_changed_event)
+   - [DisplaySettings_Atmos_Capability_Changed_Event](#displaysettings_atmos_capability_changed_event)
+   - [DisplaySettings_Audio_Format_Changed_Event](#displaysettings_audio_format_changed_event)
+   - [DisplaySettings_Connected_AudioPort_Updated_Event](#displaysettings_connected_audioport_updated_event)
+   - [DisplaySettings_Connected_VideoDisplays_Updated_Event](#displaysettings_connected_videodisplays_updated_event)
+   - [DisplaySettings_Video_Format_Changed_Event](#displaysettings_video_format_changed_event)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -1742,6 +1818,1567 @@ Verify that the getConnectedVideoDisplays method returns the TV connected status
 | 1 | Check power state | Get Power State from System<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.System.1.getPowerState"}' http://127.0.0.1:9998/jsonrpc` | Verify that `powerState` is a valid power state string and `success` is `true`  |
 | 2 | Set power state | *(Conditional statement executed only if previous step condition is met)*<br>Set Power State on System<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.System.1.setPowerState", "params": {"standbyReason": "<value>", "powerState": "ON"}}' http://127.0.0.1:9998/jsonrpc` | Verify that `success` is `true`  |
 | 3 | Check power state | *(Conditional statement executed only if previous step condition is met)*<br>Get Power State from System<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.System.1.getPowerState"}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned power state is `ON` as expected  |
+
+---
+
+<a id="displaysettings_resolution_persisted_for_30seconds_after_reboot"></a>
+### TestCase Name
+DisplaySettings_Resolution_Persisted_For_30Seconds_After_Reboot
+
+### TestCase ID
+DS_73
+
+### TestCase Objective
+Checks whether resolution persisted for 30 seconds after reboot if persist set as true
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get connected video displays | Invoke getConnectedVideoDisplays on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedVideoDisplays"}' http://127.0.0.1:9998/jsonrpc` | Ensure `connectedVideoDisplays` is returned and the connected video display is stored for later steps |
+| 2 | Get supported resolutions | Invoke getSupportedResolutions on org.rdk.DisplaySettings with videoDisplay: "<result_step_1>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getSupportedResolutions", "params": {"videoDisplay": "<result_step_1>"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `supportedResolutions` is returned |
+| 3 | Get current resolution | Invoke getCurrentResolution on org.rdk.DisplaySettings with videoDisplay: "<result_step_1>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getCurrentResolution", "params": {"videoDisplay": "<result_step_1>"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and the current `resolution` is returned |
+| 4 | Set current resolution | Invoke setCurrentResolution on org.rdk.DisplaySettings with videoDisplay: "<result_step_1>", resolution: "<result_step_2,3>", persist: "true"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setCurrentResolution", "params": {"videoDisplay": "<result_step_1>", "resolution": "<result_step_2,3>", "persist": true}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 5 | System reboot | Invoke reboot on org.rdk.PowerManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.PowerManager.1.reboot"}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and Check set operation |
+| 6 | Get current resolution | Invoke getCurrentResolution on org.rdk.DisplaySettings (wait 30 second(s) before invoking)<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getCurrentResolution"}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and returned value matches the iterated value set in the previous step |
+
+---
+
+<a id="displaysettings_mute_status_changed_event_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Mute_Status_Changed_Event_HDMI0
+
+### TestCase ID
+DS_74
+
+### TestCase Objective
+Check whether audio is able to mute and unmute  for HDMI0 port and check Mute status changed event
+
+### Test Steps
+
+> **Value Loop (Steps 3–5):** Steps 3–5 repeat **2 times**, once for each value of `muted`: `True`, `False`.
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get connected audio ports | Invoke getConnectedAudioPorts on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedAudioPorts"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `connectedAudioPorts` contains `HDMI0` |
+| 2 | Get muted | Invoke getMuted on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the muted is returned successfully |
+| 3 | Set muted | *(Value loop: iterates for each `muted` value: `True`, `False`)*<br>Invoke setMuted on org.rdk.DisplaySettings with audioPort: "HDMI0", muted: each of True, False<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setMuted", "params": {"audioPort": "HDMI0", "muted": <MUTED_VALUE>}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 4 | Get muted | *(Value loop: runs once per `muted` value iteration)*<br>Invoke getMuted on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and returned value matches the iterated value set in the previous step |
+| 5 | Listen for event mute status changed event | *(Value loop: runs once per `muted` value iteration)*<br>Listen for `Event_MuteStatus_Changed` event and wait up to 3 second(s) | API should return `success`: `true` and returned value matches the iterated value set in the previous step |
+
+---
+
+<a id="displaysettings_volume_level_changed_event_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Volume_Level_Changed_Event_HDMI0
+
+### TestCase ID
+DS_75
+
+### TestCase Objective
+Check whether volume level values are able to set and get for HDMI0 port and check for volume level changed event
+
+### Test Steps
+
+> **Value Loop (Steps 2–4):** Steps 2–4 repeat **4 times**, once for each value of `volumeLevel`: `0`, `25`, `50`, `100`.
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get connected audio ports | Invoke getConnectedAudioPorts on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedAudioPorts"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `connectedAudioPorts` contains `HDMI0` |
+| 2 | Set volume level | *(Value loop: iterates for each `volumeLevel` value: `0`, `25`, `50`, `100`)*<br>Invoke setVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0", volumeLevel: each of 0, 25, 50, 100<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setVolumeLevel", "params": {"audioPort": "HDMI0", "volumeLevel": "<VOLUMELEVEL_VALUE>"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 3 | Get volume level | *(Value loop: runs once per `volumeLevel` value iteration)*<br>Invoke getVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVolumeLevel", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and returned value matches the iterated value set in the previous step |
+| 4 | Listen for event volume level changed event | *(Value loop: runs once per `volumeLevel` value iteration)*<br>Listen for `Event_VolumeLevel_Changed` event and wait up to 3 second(s) | API should return `success`: `true` and returned value matches the iterated value set in the previous step |
+
+---
+
+<a id="displaysettings_set_and_get_negative_volume_level_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Set_And_Get_Negative_Volume_Level_HDMI0
+
+### TestCase ID
+DS_76
+
+### TestCase Objective
+Check whether negative volume level values are able to set and get for HDMI0 port
+
+### Test Steps
+
+> **Value Loop (Steps 2–3):** Steps 2–3 repeat **4 times**, once for each value of `volumeLevel`: `-10`, `-25`, `-50`, `-100`.
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get connected audio ports | Invoke getConnectedAudioPorts on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedAudioPorts"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `connectedAudioPorts` contains `HDMI0` |
+| 2 | Set volume level | *(Value loop: iterates for each `volumeLevel` value: `-10`, `-25`, `-50`, `-100`)*<br>Invoke setVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0", volumeLevel: each of -10, -25, -50, -100<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setVolumeLevel", "params": {"audioPort": "HDMI0", "volumeLevel": "<VOLUMELEVEL_VALUE>"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 3 | Get volume level | *(Value loop: runs once per `volumeLevel` value iteration)*<br>Invoke getVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVolumeLevel", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the volume level is returned successfully |
+
+---
+
+<a id="displaysettings_set_and_get_fader_control_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Set_and_Get_Fader_Control_HDMI0
+
+### TestCase ID
+DS_77
+
+### TestCase Objective
+Checks if able to set and get the mixerbalance betweeen main and associated audio
+
+### Test Steps
+
+> **Value Loop (Steps 3–4):** Steps 3–4 repeat **5 times**, once for each value of `mixerBalance`: `-31`, `-10`, `0`, `10`, `31`.
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get connected audio ports | Invoke getConnectedAudioPorts on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedAudioPorts"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `connectedAudioPorts` contains `HDMI0` |
+| 2 | Get fader control | Invoke getFaderControl on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getFaderControl", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the fader control is returned successfully |
+| 3 | Set fader control | *(Value loop: iterates for each `mixerBalance` value: `-31`, `-10`, `0`, `10`, `31`)*<br>Invoke setFaderControl on org.rdk.DisplaySettings with audioPort: "HDMI0", mixerBalance: each of -31, -10, 0, 10, 31<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setFaderControl", "params": {"audioPort": "HDMI0", "mixerBalance": "<MIXERBALANCE_VALUE>"}}' http://127.0.0.1:9998/jsonrpc` | Confirm that fader control is set successfully |
+| 4 | Get fader control | *(Value loop: runs once per `mixerBalance` value iteration)*<br>Invoke getFaderControl on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getFaderControl", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and returned value matches the iterated value set in the previous step |
+
+---
+
+<a id="displaysettings_set_empty_fader_control_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Set_Empty_Fader_Control_HDMI0
+
+### TestCase ID
+DS_78
+
+### TestCase Objective
+Checks if able to set the mixerbalance as empty
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get connected audio ports | Invoke getConnectedAudioPorts on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedAudioPorts"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `connectedAudioPorts` contains `HDMI0` |
+| 2 | Set fader control | Invoke setFaderControl on org.rdk.DisplaySettings with audioPort: "HDMI0", mixerBalance: ""<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setFaderControl", "params": {"audioPort": "HDMI0", "mixerBalance": ""}}' http://127.0.0.1:9998/jsonrpc` | Confirm that fader control is set successfully |
+
+---
+
+<a id="displaysettings_set_fader_control_outofrange_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Set_Fader_Control_OutofRange_HDMI0
+
+### TestCase ID
+DS_79
+
+### TestCase Objective
+Checks if able to set the mixerbalance as out of range
+
+### Test Steps
+
+> **Value Loop (Step 2):** Step 2 repeats **6 times**, once for each value of `mixerBalance`: `-60`, `-40`, `-38`, `38`, `40`, `60`.
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get connected audio ports | Invoke getConnectedAudioPorts on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedAudioPorts"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `connectedAudioPorts` contains `HDMI0` |
+| 2 | Set fader control | *(Value loop: iterates for each `mixerBalance` value: `-60`, `-40`, `-38`, `38`, `40`, `60`)*<br>Invoke setFaderControl on org.rdk.DisplaySettings with audioPort: "HDMI0", mixerBalance: each of -60, -40, -38, 38, 40, 60<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setFaderControl", "params": {"audioPort": "HDMI0", "mixerBalance": "<MIXERBALANCE_VALUE>"}}' http://127.0.0.1:9998/jsonrpc` | Confirm that fader control is set successfully |
+
+---
+
+<a id="displaysettings_set_and_get_audio_mixing_status_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Set_and_Get_Audio_Mixing_Status_HDMI0
+
+### TestCase ID
+DS_80
+
+### TestCase Objective
+Checks if able to enable/disable associated audio mixing
+
+### Test Steps
+
+> **Value Loop (Steps 3–4):** Steps 3–4 repeat **2 times**, once for each value of `mixing`: `true`, `false`.
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get connected audio ports | Invoke getConnectedAudioPorts on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedAudioPorts"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `connectedAudioPorts` contains `HDMI0` |
+| 2 | Get associated audio mixing | Invoke getAssociatedAudioMixing on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getAssociatedAudioMixing", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the associated audio mixing is returned successfully |
+| 3 | Set associated audio mixing | *(Value loop: iterates for each `mixing` value: `true`, `false`)*<br>Invoke setAssociatedAudioMixing on org.rdk.DisplaySettings with audioPort: "HDMI0", mixing: each of true, false<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setAssociatedAudioMixing", "params": {"audioPort": "HDMI0", "mixing": <MIXING_VALUE>}}' http://127.0.0.1:9998/jsonrpc` | Confirm that associated audio mixing is set successfully |
+| 4 | Get associated audio mixing | *(Value loop: runs once per `mixing` value iteration)*<br>Invoke getAssociatedAudioMixing on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getAssociatedAudioMixing", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and returned value matches the iterated value set in the previous step |
+
+---
+
+<a id="displaysettings_activatedeactivate_event_test"></a>
+### TestCase Name
+DisplaySettings_ActivateDeactivate_Event_Test
+
+### TestCase ID
+DS_81
+
+### TestCase Objective
+Validates statechange event on Activating/deactivating the plugin
+
+### TestCase Pre-condition
+
+#### TestCase Pre-condition 1: Activate_Plugins
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Check Plugin Active Status | Check Active Status of DisplaySettings Plugin<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.status@org.rdk.DisplaySettings"}' http://127.0.0.1:9998/jsonrpc` | Verify that the plugin state is returned successfully |
+| 2 | Activate Plugin | *(Conditional statement executed only if plugin is currently deactivated)*<br>Activate DisplaySettings Plugin<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.activate", "params": {"callsign": "org.rdk.DisplaySettings"}}' http://127.0.0.1:9998/jsonrpc` | Confirm that the plugin is activated successfully |
+| 3 | Check Plugin Active Status | *(Conditional statement executed only if plugin is activated in step 2)*<br>Check Active Status of DisplaySettings Plugin<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.status@org.rdk.DisplaySettings"}' http://127.0.0.1:9998/jsonrpc` | Verify plugin state is activated |
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Deactivate display settings plugin | Invoke deactivate on Controller with callsign: "org.rdk.DisplaySettings"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.deactivate", "params": {"callsign": "org.rdk.DisplaySettings"}}' http://127.0.0.1:9998/jsonrpc` | Confirm that the plugin is deactivated successfully |
+| 2 | Listen for event controller state changed event | Listen for `Event_Controller_State_Changed` event and wait up to 2 second(s) | Verify that the `statechange` event is received for callsign `org.rdk.displaysettings` with state `deactivated` |
+| 3 | Check plugin active status | Invoke status on Controller<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.status@org.rdk.DisplaySettings"}' http://127.0.0.1:9998/jsonrpc` | Verify plugin state is deactivated |
+| 4 | Activate display settings plugin | Invoke activate on Controller with callsign: "org.rdk.DisplaySettings" (wait 1 second(s) before invoking)<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.activate", "params": {"callsign": "org.rdk.DisplaySettings"}}' http://127.0.0.1:9998/jsonrpc` | Confirm that the plugin is activated successfully |
+| 5 | Listen for event controller state changed event | Listen for `Event_Controller_State_Changed` event and wait up to 2 second(s) | Verify that the `statechange` event is received for callsign `org.rdk.displaysettings` with state `activated` |
+| 6 | Check plugin active status | Invoke status on Controller<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.status@org.rdk.DisplaySettings"}' http://127.0.0.1:9998/jsonrpc` | Verify plugin state is activated |
+
+---
+
+<a id="displaysettings_using_keycode_mutestatus_after_increasing_volume_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Using_KeyCode_MuteStatus_After_Increasing_Volume_HDMI0
+
+### TestCase ID
+DS_82
+
+### TestCase Objective
+Verify the mute status after adjusting the volume (increase) using keycode on HDMI0
+
+### TestCase Pre-condition
+
+#### TestCase Pre-condition 1: Activate_RDKWindowManager_Plugin
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Check Plugin Active Status | Check Active Status of RDKWindowManager Plugin<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.status@org.rdk.RDKWindowManager"}' http://127.0.0.1:9998/jsonrpc` | Verify that the plugin state is returned successfully |
+| 2 | Activate Plugin | *(Conditional statement executed only if plugin is currently deactivated)*<br>Activate RDKWindowManager Plugin<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.activate", "params": {"callsign": "org.rdk.RDKWindowManager"}}' http://127.0.0.1:9998/jsonrpc` | Confirm that the plugin is activated successfully |
+| 3 | Check Plugin Active Status | *(Conditional statement executed only if plugin is activated in step 2)*<br>Check Active Status of RDKWindowManager Plugin<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.status@org.rdk.RDKWindowManager"}' http://127.0.0.1:9998/jsonrpc` | Verify plugin state is activated |
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get connected audio ports | Invoke getConnectedAudioPorts on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedAudioPorts"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `connectedAudioPorts` contains `HDMI0` |
+| 2 | Get volume level | Invoke getVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVolumeLevel", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the volume level is returned successfully |
+| 3 | Generate key | *(Conditional statement executed only if previous step condition is met)*<br>Invoke generateKey on org.rdk.RDKWindowManager with keyCode: 174, modifiers: "", delay: 1.0<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.RDKWindowManager.1.generateKey", "params": {"keys": [{"keyCode": 174, "modifiers": "", "delay": 1.0}]}}' http://127.0.0.1:9998/jsonrpc` | Verify that the API call succeeds with null/empty result |
+| 4 | Get volume level | *(Conditional statement executed only if previous step condition is met)*<br>Invoke getVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVolumeLevel", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and decrease keycode volume level matches value from step 2 |
+| 5 | Get muted | Invoke getMuted on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the muted is returned successfully |
+| 6 | Set muted | *(Conditional statement executed only if previous step condition is met)*<br>Invoke setMuted on org.rdk.DisplaySettings with audioPort: "HDMI0", muted: "True"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setMuted", "params": {"audioPort": "HDMI0", "muted": true}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 7 | Get muted | *(Conditional statement executed only if previous step condition is met)*<br>Invoke getMuted on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `True` |
+| 8 | Get volume level | Invoke getVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVolumeLevel", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the volume level is returned successfully |
+| 9 | Generate key | Invoke generateKey on org.rdk.RDKWindowManager with keyCode: 175, modifiers: "", delay: 1.0<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.RDKWindowManager.1.generateKey", "params": {"keys": [{"keyCode": 175, "modifiers": "", "delay": 1.0}]}}' http://127.0.0.1:9998/jsonrpc` | Verify that the API call succeeds with null/empty result |
+| 10 | Get volume level | Invoke getVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVolumeLevel", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and increase keycode volume level matches value from step 8 |
+| 11 | Get muted | Invoke getMuted on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `False` |
+
+### TestCase Post-condition
+
+#### TestCase Post-condition 1: Reverting_Muted_Status
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Check Connected Audio Ports | Get Connected Audio Ports from DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedAudioPorts"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `connectedAudioPorts` contains `HDMI0` |
+| 2 | Get Muted | Get Muted from DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the muted is returned successfully |
+| 3 | Set Muted | *(Conditional statement executed only if previous step condition is met)*<br>Set Muted on DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setMuted", "params": {"audioPort": "HDMI0", "muted": false}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 4 | Get Muted | *(Conditional statement executed only if previous step condition is met)*<br>Get Muted from DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `False` |
+
+---
+
+<a id="displaysettings_using_keycode_mutestatus_after_decreasing_volume_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Using_KeyCode_MuteStatus_After_decreasing_Volume_HDMI0
+
+### TestCase ID
+DS_83
+
+### TestCase Objective
+Verify the mute status after adjusting the volume (decrease) using keycode on HDMI0
+
+### TestCase Pre-condition
+
+#### TestCase Pre-condition 1: Activate_RDKWindowManager_Plugin
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Check Plugin Active Status | Check Active Status of RDKWindowManager Plugin<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.status@org.rdk.RDKWindowManager"}' http://127.0.0.1:9998/jsonrpc` | Verify that the plugin state is returned successfully |
+| 2 | Activate Plugin | *(Conditional statement executed only if plugin is currently deactivated)*<br>Activate RDKWindowManager Plugin<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.activate", "params": {"callsign": "org.rdk.RDKWindowManager"}}' http://127.0.0.1:9998/jsonrpc` | Confirm that the plugin is activated successfully |
+| 3 | Check Plugin Active Status | *(Conditional statement executed only if plugin is activated in step 2)*<br>Check Active Status of RDKWindowManager Plugin<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.status@org.rdk.RDKWindowManager"}' http://127.0.0.1:9998/jsonrpc` | Verify plugin state is activated |
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get connected audio ports | Invoke getConnectedAudioPorts on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedAudioPorts"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `connectedAudioPorts` contains `HDMI0` |
+| 2 | Get volume level | Invoke getVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVolumeLevel", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the volume level is returned successfully |
+| 3 | Generate key | *(Conditional statement executed only if previous step condition is met)*<br>Invoke generateKey on org.rdk.RDKWindowManager with keyCode: 175, modifiers: "", delay: 1.0<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.RDKWindowManager.1.generateKey", "params": {"keys": [{"keyCode": 175, "modifiers": "", "delay": 1.0}]}}' http://127.0.0.1:9998/jsonrpc` | Verify that the API call succeeds with null/empty result |
+| 4 | Get volume level | *(Conditional statement executed only if previous step condition is met)*<br>Invoke getVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVolumeLevel", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and increase keycode volume level matches value from step 2 |
+| 5 | Get muted | Invoke getMuted on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the muted is returned successfully |
+| 6 | Set muted | *(Conditional statement executed only if previous step condition is met)*<br>Invoke setMuted on org.rdk.DisplaySettings with audioPort: "HDMI0", muted: "True"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setMuted", "params": {"audioPort": "HDMI0", "muted": true}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 7 | Get muted | *(Conditional statement executed only if previous step condition is met)*<br>Invoke getMuted on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `True` |
+| 8 | Get volume level | Invoke getVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVolumeLevel", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the volume level is returned successfully |
+| 9 | Generate key | Invoke generateKey on org.rdk.RDKWindowManager with keyCode: 174, modifiers: "", delay: 1.0<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.RDKWindowManager.1.generateKey", "params": {"keys": [{"keyCode": 174, "modifiers": "", "delay": 1.0}]}}' http://127.0.0.1:9998/jsonrpc` | Verify that the API call succeeds with null/empty result |
+| 10 | Get volume level | Invoke getVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVolumeLevel", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and decrease keycode volume level matches value from step 8 |
+| 11 | Get muted | Invoke getMuted on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `False` |
+
+### TestCase Post-condition
+
+#### TestCase Post-condition 1: Reverting_Muted_Status
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Check Connected Audio Ports | Get Connected Audio Ports from DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedAudioPorts"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `connectedAudioPorts` contains `HDMI0` |
+| 2 | Get Muted | Get Muted from DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the muted is returned successfully |
+| 3 | Set Muted | *(Conditional statement executed only if previous step condition is met)*<br>Set Muted on DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setMuted", "params": {"audioPort": "HDMI0", "muted": false}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 4 | Get Muted | *(Conditional statement executed only if previous step condition is met)*<br>Get Muted from DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `False` |
+
+---
+
+<a id="displaysettings_using_keycode_mutestatus_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Using_KeyCode_MuteStatus_HDMI0
+
+### TestCase ID
+DS_84
+
+### TestCase Objective
+Verify the mute status using keycode on HDMI0
+
+### TestCase Pre-condition
+
+#### TestCase Pre-condition 1: Activate_RDKWindowManager_Plugin
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Check Plugin Active Status | Check Active Status of RDKWindowManager Plugin<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.status@org.rdk.RDKWindowManager"}' http://127.0.0.1:9998/jsonrpc` | Verify that the plugin state is returned successfully |
+| 2 | Activate Plugin | *(Conditional statement executed only if plugin is currently deactivated)*<br>Activate RDKWindowManager Plugin<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.activate", "params": {"callsign": "org.rdk.RDKWindowManager"}}' http://127.0.0.1:9998/jsonrpc` | Confirm that the plugin is activated successfully |
+| 3 | Check Plugin Active Status | *(Conditional statement executed only if plugin is activated in step 2)*<br>Check Active Status of RDKWindowManager Plugin<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.status@org.rdk.RDKWindowManager"}' http://127.0.0.1:9998/jsonrpc` | Verify plugin state is activated |
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get connected audio ports | Invoke getConnectedAudioPorts on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedAudioPorts"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `connectedAudioPorts` contains `HDMI0` |
+| 2 | Get muted | Invoke getMuted on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the muted is returned successfully |
+| 3 | Generate key | Invoke generateKey on org.rdk.RDKWindowManager with keyCode: 173, modifiers: "", delay: 1.0<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.RDKWindowManager.1.generateKey", "params": {"keys": [{"keyCode": 173, "modifiers": "", "delay": 1.0}]}}' http://127.0.0.1:9998/jsonrpc` | Verify that the API call succeeds with null/empty result |
+| 4 | Get muted | Invoke getMuted on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | API should return `success`: `true` and keycode mute matches value from step 2 |
+
+### TestCase Post-condition
+
+#### TestCase Post-condition 1: Reverting_Muted_Status
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Check Connected Audio Ports | Get Connected Audio Ports from DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedAudioPorts"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `connectedAudioPorts` contains `HDMI0` |
+| 2 | Get Muted | Get Muted from DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the muted is returned successfully |
+| 3 | Set Muted | *(Conditional statement executed only if previous step condition is met)*<br>Set Muted on DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setMuted", "params": {"audioPort": "HDMI0", "muted": false}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 4 | Get Muted | *(Conditional statement executed only if previous step condition is met)*<br>Get Muted from DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `False` |
+
+---
+
+<a id="displaysettings_set_mute_invalid_audioport"></a>
+### TestCase Name
+DisplaySettings_Set_Mute_Invalid_audioPort
+
+### TestCase ID
+DS_85
+
+### TestCase Objective
+Validate by setting up mute for invalid audioport
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set muted | Invoke setMuted on org.rdk.DisplaySettings with audioPort: "INVALID", muted: "true"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setMuted", "params": {"audioPort": "INVALID", "muted": true}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_set_mute_empty_audioport"></a>
+### TestCase Name
+DisplaySettings_Set_Mute_empty_audioPort
+
+### TestCase ID
+DS_86
+
+### TestCase Objective
+Validate by setting up mute for empty audioport
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set muted | Invoke setMuted on org.rdk.DisplaySettings with audioPort: "null", muted: "true"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setMuted", "params": {"audioPort": null, "muted": true}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_get_dialog_enhancement_invalidaudioport"></a>
+### TestCase Name
+DisplaySettings_Get_Dialog_Enhancement_InvalidAudioPort
+
+### TestCase ID
+DS_87
+
+### TestCase Objective
+Validate by getting dialogEnhancement for invalid audioport
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get dialog enhancement | Invoke getDialogEnhancement on org.rdk.DisplaySettings with audioPort: "INVALID"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getDialogEnhancement", "params": {"audioPort": "INVALID"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_get_dialog_enhancement_emptyaudioport"></a>
+### TestCase Name
+DisplaySettings_Get_Dialog_Enhancement_EmptyAudioPort
+
+### TestCase ID
+DS_88
+
+### TestCase Objective
+Validate by getting dialogEnhancement for empty audioport
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get dialog enhancement | Invoke getDialogEnhancement on org.rdk.DisplaySettings with audioPort: " "<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getDialogEnhancement", "params": {"audioPort": " "}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_get_volume_level_invalid"></a>
+### TestCase Name
+DisplaySettings_Get_Volume_Level_Invalid
+
+### TestCase ID
+DS_89
+
+### TestCase Objective
+Validate by getting VolumeLevel for invalid audioport
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get volume level | Invoke getVolumeLevel on org.rdk.DisplaySettings with audioPort: "INVALID"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVolumeLevel", "params": {"audioPort": "INVALID"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_get_volume_level_emptyaudioport"></a>
+### TestCase Name
+DisplaySettings_Get_Volume_Level_EmptyAudioPort
+
+### TestCase ID
+DS_90
+
+### TestCase Objective
+Validate by getting VolumeLevel for empty audioport
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get volume level | Invoke getVolumeLevel on org.rdk.DisplaySettings with audioPort: " "<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVolumeLevel", "params": {"audioPort": " "}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_volumelevelchanged_event_not_triggered_with_same_volumelevel_hdmi0"></a>
+### TestCase Name
+DisplaySettings_VolumeLevelChanged_Event_Not_Triggered_with_Same_VolumeLevel_HDMI0
+
+### TestCase ID
+DS_91
+
+### TestCase Objective
+To confirm that the volume level change event is not triggered when the volume remains the same for HDMI0
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get connected audio ports | Invoke getConnectedAudioPorts on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedAudioPorts"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `connectedAudioPorts` contains `HDMI0` |
+| 2 | Get volume level | Invoke getVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVolumeLevel", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the volume level is returned successfully |
+| 3 | Set volume level | *(Conditional statement executed only if previous step condition is met)*<br>Invoke setVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0", volumeLevel: 50<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setVolumeLevel", "params": {"audioPort": "HDMI0", "volumeLevel": 50}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 4 | Get volume level | *(Conditional statement executed only if previous step condition is met)*<br>Invoke getVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVolumeLevel", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `50` |
+| 5 | Set volume level | Invoke setVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0", volumeLevel: 100<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setVolumeLevel", "params": {"audioPort": "HDMI0", "volumeLevel": 100}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 6 | Get volume level | Invoke getVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVolumeLevel", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `100` |
+| 7 | Listen for event volume level changed event | Listen for `Event_VolumeLevel_Changed` event and wait up to 3 second(s) | Verify that the event is received and validated successfully |
+| 8 | Set volume level | Invoke setVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0", volumeLevel: 100<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setVolumeLevel", "params": {"audioPort": "HDMI0", "volumeLevel": 100}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 9 | Get volume level | Invoke getVolumeLevel on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVolumeLevel", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `100` |
+| 10 | Listen for event volume level changed event | Listen for `Event_VolumeLevel_Changed` event and wait up to 3 second(s) | Verify that the event is received and validated successfully |
+
+---
+
+<a id="displaysettings_mutestatuschanged_event_not_triggered_with_same_mutestatus_hdmi0"></a>
+### TestCase Name
+DisplaySettings_MuteStatusChanged_Event_Not_Triggered_with_Same_MuteStatus_HDMI0
+
+### TestCase ID
+DS_92
+
+### TestCase Objective
+To confirm that the mute status change event is not triggered when the mute status remains the same for HDMI0
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get connected audio ports | Invoke getConnectedAudioPorts on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedAudioPorts"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `connectedAudioPorts` contains `HDMI0` |
+| 2 | Get muted | Invoke getMuted on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the muted is returned successfully |
+| 3 | Set muted | *(Conditional statement executed only if previous step condition is met)*<br>Invoke setMuted on org.rdk.DisplaySettings with audioPort: "HDMI0", muted: "True"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setMuted", "params": {"audioPort": "HDMI0", "muted": true}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 4 | Get muted | *(Conditional statement executed only if previous step condition is met)*<br>Invoke getMuted on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `True` |
+| 5 | Set muted | Invoke setMuted on org.rdk.DisplaySettings with audioPort: "HDMI0", muted: "False"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setMuted", "params": {"audioPort": "HDMI0", "muted": false}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 6 | Get muted | Invoke getMuted on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `False` |
+| 7 | Listen for event mute status changed event | Listen for `Event_MuteStatus_Changed` event and wait up to 3 second(s) | Verify that the event is received and validated successfully |
+| 8 | Set muted | Invoke setMuted on org.rdk.DisplaySettings with audioPort: "HDMI0", muted: "False"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setMuted", "params": {"audioPort": "HDMI0", "muted": false}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 9 | Get muted | Invoke getMuted on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `False` |
+| 10 | Listen for event mute status changed event | Listen for `Event_MuteStatus_Changed` event and wait up to 3 second(s) | Verify that the event is received and validated successfully |
+
+### TestCase Post-condition
+
+#### TestCase Post-condition 1: Reverting_Muted_Status
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Check Connected Audio Ports | Get Connected Audio Ports from DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedAudioPorts"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and `connectedAudioPorts` contains `HDMI0` |
+| 2 | Get Muted | Get Muted from DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the muted is returned successfully |
+| 3 | Set Muted | *(Conditional statement executed only if previous step condition is met)*<br>Set Muted on DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setMuted", "params": {"audioPort": "HDMI0", "muted": false}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 4 | Get Muted | *(Conditional statement executed only if previous step condition is met)*<br>Get Muted from DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getMuted", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `False` |
+
+---
+
+<a id="displaysettings_set_invalid_resolution"></a>
+### TestCase Name
+DisplaySettings_Set_Invalid_Resolution
+
+### TestCase ID
+DS_93
+
+### TestCase Objective
+Validate by setting up invalid resolution
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set current resolution | Invoke setCurrentResolution on org.rdk.DisplaySettings with videoDisplay: "HDMI0", resolution: 7, persist: "true"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setCurrentResolution", "params": {"videoDisplay": "HDMI0", "resolution": 7, "persist": true}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_set_empty_resolution"></a>
+### TestCase Name
+DisplaySettings_Set_Empty_Resolution
+
+### TestCase ID
+DS_94
+
+### TestCase Objective
+Validate by setting up empty resolution
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set current resolution | Invoke setCurrentResolution on org.rdk.DisplaySettings with videoDisplay: "HDMI0", resolution: "", persist: "true"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setCurrentResolution", "params": {"videoDisplay": "HDMI0", "resolution": "", "persist": true}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_set_invaliddatatype_resolution"></a>
+### TestCase Name
+DisplaySettings_Set_InvalidDataType_Resolution
+
+### TestCase ID
+DS_95
+
+### TestCase Objective
+Validate by setting up invalid data type in resolution
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set current resolution | Invoke setCurrentResolution on org.rdk.DisplaySettings with videoDisplay: "HDMI0", resolution: "invalid", persist: "true"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setCurrentResolution", "params": {"videoDisplay": "HDMI0", "resolution": "invalid", "persist": true}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_set_empty_videodisplay"></a>
+### TestCase Name
+DisplaySettings_Set_Empty_VideoDisplay
+
+### TestCase ID
+DS_96
+
+### TestCase Objective
+Validate by setting up empty videoDisplay
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set current resolution | Invoke setCurrentResolution on org.rdk.DisplaySettings with videoDisplay: "", resolution: "720p", persist: "true"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setCurrentResolution", "params": {"videoDisplay": "", "resolution": "720p", "persist": true}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_set_invalid_videodisplay"></a>
+### TestCase Name
+DisplaySettings_Set_Invalid_VideoDisplay
+
+### TestCase ID
+DS_97
+
+### TestCase Objective
+Validate by setting up invalid videoDisplay
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set current resolution | Invoke setCurrentResolution on org.rdk.DisplaySettings with videoDisplay: "invalid", resolution: "720p", persist: "true"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setCurrentResolution", "params": {"videoDisplay": "invalid", "resolution": "720p", "persist": true}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_set_invalid_persist"></a>
+### TestCase Name
+DisplaySettings_Set_Invalid_Persist
+
+### TestCase ID
+DS_98
+
+### TestCase Objective
+Validate by setting up invalid persist
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set current resolution | Invoke setCurrentResolution on org.rdk.DisplaySettings with videoDisplay: "HDMI0", resolution: "720p", persist: "invalid"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setCurrentResolution", "params": {"videoDisplay": "HDMI0", "resolution": "720p", "persist": "invalid"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_set_resolution_withoutparameter"></a>
+### TestCase Name
+DisplaySettings_Set_Resolution_WithoutParameter
+
+### TestCase ID
+DS_99
+
+### TestCase Objective
+Validate set currentResolution API without passing the parameter
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set current resolution | Invoke setCurrentResolution on org.rdk.DisplaySettings with videoDisplay: "HDMI0", persist: "invalid"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setCurrentResolution", "params": {"videoDisplay": "HDMI0", "persist": "invalid"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_display_connected_status_after_light_sleep_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Display_Connected_Status_After_Light_Sleep_HDMI0
+
+### TestCase ID
+DS_100
+
+### TestCase Objective
+Verify that the getConnectedVideoDisplays method returns the TV connected status when the device in light sleep mode
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get connected video displays | Invoke getConnectedVideoDisplays on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedVideoDisplays"}' http://127.0.0.1:9998/jsonrpc` | Ensure `connectedVideoDisplays` is returned and the connected video display is stored for later steps |
+| 2 | Get power state | Invoke getPowerState on org.rdk.PowerManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.PowerManager.1.getPowerState"}' http://127.0.0.1:9998/jsonrpc` | Verify that the power state is returned successfully |
+| 3 | Set power state | *(Conditional statement executed only if previous step condition is met)*<br>Invoke setPowerState on org.rdk.PowerManager with standbyReason: "<value>", powerState: "LIGHT_SLEEP"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.PowerManager.1.setPowerState", "params": {"standbyReason": "<value>", "powerState": "LIGHT_SLEEP"}}' http://127.0.0.1:9998/jsonrpc` | Confirm that power state is set successfully |
+| 4 | Get power state | *(Conditional statement executed only if previous step condition is met)*<br>Invoke getPowerState on org.rdk.PowerManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.PowerManager.1.getPowerState"}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `STANDBY,LIGHT_SLEEP` |
+| 5 | Get connected video displays | Invoke getConnectedVideoDisplays on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getConnectedVideoDisplays"}' http://127.0.0.1:9998/jsonrpc` | Ensure `connectedVideoDisplays` is returned and the connected video display is stored for later steps |
+
+### TestCase Post-condition
+
+#### TestCase Post-condition 1: Reverting_PowerState_ON
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Check power state | Get Power State from PowerManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.PowerManager.1.getPowerState"}' http://127.0.0.1:9998/jsonrpc` | Verify that the power state is returned successfully |
+| 2 | Set Power State | *(Conditional statement executed only if previous step condition is met)*<br>Set Power State on PowerManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.PowerManager.1.setPowerState", "params": {"standbyReason": "<value>", "powerState": "ON"}}' http://127.0.0.1:9998/jsonrpc` | Confirm that power state is set successfully |
+| 3 | Check power state | *(Conditional statement executed only if previous step condition is met)*<br>Get Power State from PowerManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.PowerManager.1.getPowerState"}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `ON` |
+
+---
+
+<a id="displaysettings_get_audio_encoding_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Get_Audio_Encoding_HDMI0
+
+### TestCase ID
+DS_119
+
+### TestCase Objective
+Check getAudioEncoding returns encoding for HDMI0
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get audio encoding | Invoke getAudioEncoding on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getAudioEncoding", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `NONE,DISPLAY,PCM,AC3` |
+
+---
+
+<a id="displaysettings_get_audio_encoding_invalid_port"></a>
+### TestCase Name
+DisplaySettings_Get_Audio_Encoding_Invalid_Port
+
+### TestCase ID
+DS_120
+
+### TestCase Objective
+Check getAudioEncoding with invalid audioPort
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get audio encoding | Invoke getAudioEncoding on org.rdk.DisplaySettings with audioPort: "INVALID_PORT"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getAudioEncoding", "params": {"audioPort": "INVALID_PORT"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_get_audio_encoding_empty_port"></a>
+### TestCase Name
+DisplaySettings_Get_Audio_Encoding_Empty_Port
+
+### TestCase ID
+DS_121
+
+### TestCase Objective
+Check getAudioEncoding with empty audioPort
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get audio encoding | Invoke getAudioEncoding on org.rdk.DisplaySettings with audioPort: ""<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getAudioEncoding", "params": {"audioPort": ""}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_audio_encoding_loop_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Set_Audio_Encoding_Loop_HDMI0
+
+### TestCase ID
+DS_122
+
+### TestCase Objective
+Set all documented audio encodings on HDMI0 and revert
+
+### Test Steps
+
+> **Value Loop (Steps 2–3):** Steps 2–3 repeat **4 times**, once for each value of `encoding`: `NONE`, `DISPLAY`, `PCM`, `AC3`.
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get audio encoding | Invoke getAudioEncoding on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getAudioEncoding", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the audio encoding is returned successfully |
+| 2 | Set audio encoding | *(Value loop: iterates for each `encoding` value: `NONE`, `DISPLAY`, `PCM`, `AC3`)*<br>Invoke setAudioEncoding on org.rdk.DisplaySettings with audioPort: "HDMI0", encoding: each of NONE, DISPLAY, PCM, AC3<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setAudioEncoding", "params": {"audioPort": "HDMI0", "encoding": "<ENCODING_VALUE>"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 3 | Get audio encoding | *(Value loop: runs once per `encoding` value iteration)*<br>Invoke getAudioEncoding on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getAudioEncoding", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the audio encoding is returned successfully |
+
+---
+
+<a id="displaysettings_set_audio_encoding_invalid"></a>
+### TestCase Name
+DisplaySettings_Set_Audio_Encoding_Invalid
+
+### TestCase ID
+DS_123
+
+### TestCase Objective
+Check setAudioEncoding with invalid encoding
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set audio encoding | Invoke setAudioEncoding on org.rdk.DisplaySettings with audioPort: "HDMI0", encoding: "INVALID_ENCODING"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setAudioEncoding", "params": {"audioPort": "HDMI0", "encoding": "INVALID_ENCODING"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_audio_encoding_empty"></a>
+### TestCase Name
+DisplaySettings_Set_Audio_Encoding_Empty
+
+### TestCase ID
+DS_124
+
+### TestCase Objective
+Check setAudioEncoding with empty encoding
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set audio encoding | Invoke setAudioEncoding on org.rdk.DisplaySettings with audioPort: "HDMI0", encoding: ""<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setAudioEncoding", "params": {"audioPort": "HDMI0", "encoding": ""}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_audio_encoding_numeric"></a>
+### TestCase Name
+DisplaySettings_Set_Audio_Encoding_Numeric
+
+### TestCase ID
+DS_125
+
+### TestCase Objective
+Check setAudioEncoding with numeric encoding
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set audio encoding | Invoke setAudioEncoding on org.rdk.DisplaySettings with audioPort: "HDMI0", encoding: 123<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setAudioEncoding", "params": {"audioPort": "HDMI0", "encoding": 123}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_audio_encoding_special_chars"></a>
+### TestCase Name
+DisplaySettings_Set_Audio_Encoding_Special_Chars
+
+### TestCase ID
+DS_126
+
+### TestCase Objective
+Check setAudioEncoding with special characters
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set audio encoding | Invoke setAudioEncoding on org.rdk.DisplaySettings with audioPort: "HDMI0", encoding: "()^*!"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setAudioEncoding", "params": {"audioPort": "HDMI0", "encoding": "()^*!"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_get_display_aspect_ratio_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Get_Display_Aspect_Ratio_HDMI0
+
+### TestCase ID
+DS_127
+
+### TestCase Objective
+Check getDisplayAspectRatio for HDMI0
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get display aspect ratio | Invoke getDisplayAspectRatio on org.rdk.DisplaySettings with videoDisplay: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getDisplayAspectRatio", "params": {"videoDisplay": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the display aspect ratio is returned successfully |
+
+---
+
+<a id="displaysettings_get_display_aspect_ratio_invalid_display"></a>
+### TestCase Name
+DisplaySettings_Get_Display_Aspect_Ratio_Invalid_Display
+
+### TestCase ID
+DS_128
+
+### TestCase Objective
+Check getDisplayAspectRatio with invalid videoDisplay
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get display aspect ratio | Invoke getDisplayAspectRatio on org.rdk.DisplaySettings with videoDisplay: "INVALID_DISPLAY"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getDisplayAspectRatio", "params": {"videoDisplay": "INVALID_DISPLAY"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_get_enable_video_port_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Get_Enable_Video_Port_HDMI0
+
+### TestCase ID
+DS_129
+
+### TestCase Objective
+Check getEnableVideoPort for HDMI0
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get enable video port | Invoke getEnableVideoPort on org.rdk.DisplaySettings with videoDisplay: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getEnableVideoPort", "params": {"videoDisplay": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `true,false` |
+
+---
+
+<a id="displaysettings_get_enable_video_port_invalid_display"></a>
+### TestCase Name
+DisplaySettings_Get_Enable_Video_Port_Invalid_Display
+
+### TestCase ID
+DS_130
+
+### TestCase Objective
+Check getEnableVideoPort with invalid videoDisplay
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get enable video port | Invoke getEnableVideoPort on org.rdk.DisplaySettings with videoDisplay: "INVALID_DISPLAY"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getEnableVideoPort", "params": {"videoDisplay": "INVALID_DISPLAY"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_get_enable_video_port_without_param"></a>
+### TestCase Name
+DisplaySettings_Get_Enable_Video_Port_Without_Param
+
+### TestCase ID
+DS_131
+
+### TestCase Objective
+Check getEnableVideoPort without the required videoDisplay param
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get enable video port | Invoke getEnableVideoPort on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getEnableVideoPort"}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_enable_video_port_invalid_display"></a>
+### TestCase Name
+DisplaySettings_Set_Enable_Video_Port_Invalid_Display
+
+### TestCase ID
+DS_132
+
+### TestCase Objective
+Check setEnableVideoPort with invalid videoDisplay
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set enable video port | Invoke setEnableVideoPort on org.rdk.DisplaySettings with videoDisplay: "INVALID_DISPLAY", enable: "true"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setEnableVideoPort", "params": {"videoDisplay": "INVALID_DISPLAY", "enable": true}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_enable_video_port_empty_display"></a>
+### TestCase Name
+DisplaySettings_Set_Enable_Video_Port_Empty_Display
+
+### TestCase ID
+DS_133
+
+### TestCase Objective
+Check setEnableVideoPort with empty videoDisplay
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set enable video port | Invoke setEnableVideoPort on org.rdk.DisplaySettings with videoDisplay: "", enable: "true"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setEnableVideoPort", "params": {"videoDisplay": "", "enable": true}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_enable_video_port_without_enable"></a>
+### TestCase Name
+DisplaySettings_Set_Enable_Video_Port_Without_Enable
+
+### TestCase ID
+DS_134
+
+### TestCase Objective
+Check setEnableVideoPort without the enable param
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set enable video port | Invoke setEnableVideoPort on org.rdk.DisplaySettings with videoDisplay: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setEnableVideoPort", "params": {"videoDisplay": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_and_get_enable_video_port_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Set_And_Get_Enable_Video_Port_HDMI0
+
+### TestCase ID
+DS_135
+
+### TestCase Objective
+Set video port enabled true and read it back, then revert
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get enable video port | Invoke getEnableVideoPort on org.rdk.DisplaySettings with videoDisplay: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getEnableVideoPort", "params": {"videoDisplay": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the enable video port is returned successfully |
+| 2 | Set enable video port | Invoke setEnableVideoPort on org.rdk.DisplaySettings with videoDisplay: "HDMI0", enable: "true"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setEnableVideoPort", "params": {"videoDisplay": "HDMI0", "enable": true}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 3 | Get enable video port | Invoke getEnableVideoPort on org.rdk.DisplaySettings with videoDisplay: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getEnableVideoPort", "params": {"videoDisplay": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `true` |
+
+---
+
+<a id="displaysettings_get_primary_language_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Get_Primary_Language_HDMI0
+
+### TestCase ID
+DS_136
+
+### TestCase Objective
+Check getPrimaryLanguage for HDMI0
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get primary language | Invoke getPrimaryLanguage on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getPrimaryLanguage", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the primary language is returned successfully |
+
+---
+
+<a id="displaysettings_get_primary_language_invalid_port"></a>
+### TestCase Name
+DisplaySettings_Get_Primary_Language_Invalid_Port
+
+### TestCase ID
+DS_137
+
+### TestCase Objective
+Check getPrimaryLanguage with invalid audioPort
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get primary language | Invoke getPrimaryLanguage on org.rdk.DisplaySettings with audioPort: "INVALID_PORT"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getPrimaryLanguage", "params": {"audioPort": "INVALID_PORT"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_and_get_primary_language_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Set_And_Get_Primary_Language_HDMI0
+
+### TestCase ID
+DS_138
+
+### TestCase Objective
+Set primary language eng and read it back, then revert
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get primary language | Invoke getPrimaryLanguage on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getPrimaryLanguage", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the primary language is returned successfully |
+| 2 | Set primary language | Invoke setPrimaryLanguage on org.rdk.DisplaySettings with audioPort: "HDMI0", lang: "eng"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setPrimaryLanguage", "params": {"audioPort": "HDMI0", "lang": "eng"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 3 | Get primary language | Invoke getPrimaryLanguage on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getPrimaryLanguage", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `eng` |
+
+---
+
+<a id="displaysettings_set_primary_language_empty"></a>
+### TestCase Name
+DisplaySettings_Set_Primary_Language_Empty
+
+### TestCase ID
+DS_139
+
+### TestCase Objective
+Check setPrimaryLanguage with empty lang
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set primary language | Invoke setPrimaryLanguage on org.rdk.DisplaySettings with audioPort: "HDMI0", lang: ""<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setPrimaryLanguage", "params": {"audioPort": "HDMI0", "lang": ""}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_primary_language_without_lang"></a>
+### TestCase Name
+DisplaySettings_Set_Primary_Language_Without_Lang
+
+### TestCase ID
+DS_140
+
+### TestCase Objective
+Check setPrimaryLanguage without lang param
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set primary language | Invoke setPrimaryLanguage on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setPrimaryLanguage", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_get_secondary_language_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Get_Secondary_Language_HDMI0
+
+### TestCase ID
+DS_141
+
+### TestCase Objective
+Check getSecondaryLanguage for HDMI0
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get secondary language | Invoke getSecondaryLanguage on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getSecondaryLanguage", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the secondary language is returned successfully |
+
+---
+
+<a id="displaysettings_get_secondary_language_invalid_port"></a>
+### TestCase Name
+DisplaySettings_Get_Secondary_Language_Invalid_Port
+
+### TestCase ID
+DS_142
+
+### TestCase Objective
+Check getSecondaryLanguage with invalid audioPort
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get secondary language | Invoke getSecondaryLanguage on org.rdk.DisplaySettings with audioPort: "INVALID_PORT"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getSecondaryLanguage", "params": {"audioPort": "INVALID_PORT"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_and_get_secondary_language_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Set_And_Get_Secondary_Language_HDMI0
+
+### TestCase ID
+DS_143
+
+### TestCase Objective
+Set secondary language eng and read it back, then revert
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get secondary language | Invoke getSecondaryLanguage on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getSecondaryLanguage", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the secondary language is returned successfully |
+| 2 | Set secondary language | Invoke setSecondaryLanguage on org.rdk.DisplaySettings with audioPort: "HDMI0", lang: "eng"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setSecondaryLanguage", "params": {"audioPort": "HDMI0", "lang": "eng"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 3 | Get secondary language | Invoke getSecondaryLanguage on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getSecondaryLanguage", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `eng` |
+
+---
+
+<a id="displaysettings_set_secondary_language_empty"></a>
+### TestCase Name
+DisplaySettings_Set_Secondary_Language_Empty
+
+### TestCase ID
+DS_144
+
+### TestCase Objective
+Check setSecondaryLanguage with empty lang
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set secondary language | Invoke setSecondaryLanguage on org.rdk.DisplaySettings with audioPort: "HDMI0", lang: ""<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setSecondaryLanguage", "params": {"audioPort": "HDMI0", "lang": ""}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_secondary_language_without_lang"></a>
+### TestCase Name
+DisplaySettings_Set_Secondary_Language_Without_Lang
+
+### TestCase ID
+DS_145
+
+### TestCase Objective
+Check setSecondaryLanguage without lang param
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set secondary language | Invoke setSecondaryLanguage on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setSecondaryLanguage", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_get_supported_ms12_config"></a>
+### TestCase Name
+DisplaySettings_Get_Supported_MS12_Config
+
+### TestCase ID
+DS_146
+
+### TestCase Objective
+Check getSupportedMS12Config returns a documented config
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get supported m S12 config | Invoke getSupportedMS12Config on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getSupportedMS12Config"}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned value matches the expected value `CONFIG_Z,CONFIG_X,CONFIG_Y,CONFIG_NONE` |
+
+---
+
+<a id="displaysettings_get_supported_video_coding_formats"></a>
+### TestCase Name
+DisplaySettings_Get_Supported_Video_Coding_Formats
+
+### TestCase ID
+DS_147
+
+### TestCase Objective
+Check getSupportedVideoCodingFormats returns supportedFormats
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get supported video coding formats | Invoke getSupportedVideoCodingFormats on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getSupportedVideoCodingFormats"}' http://127.0.0.1:9998/jsonrpc` | Verify that the supported video coding formats is returned successfully |
+
+---
+
+<a id="displaysettings_get_video_codec_info_loop"></a>
+### TestCase Name
+DisplaySettings_Get_Video_Codec_Info_Loop
+
+### TestCase ID
+DS_148
+
+### TestCase Objective
+Check getVideoCodecInfo for every documented codec
+
+### Test Steps
+
+> **Value Loop (Step 1):** Step 1 repeats **3 times**, once for each value of `codec`: `MPEGH-Part2`, `MPEG4-Part10`, `MPEG2`.
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get video codec info | *(Value loop: iterates for each `codec` value: `MPEGH-Part2`, `MPEG4-Part10`, `MPEG2`)*<br>Invoke getVideoCodecInfo on org.rdk.DisplaySettings with codec: each of MPEGH-Part2, MPEG4-Part10, MPEG2<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVideoCodecInfo", "params": {"codec": "<CODEC_VALUE>"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the video codec info is returned successfully |
+
+---
+
+<a id="displaysettings_get_video_codec_info_invalid"></a>
+### TestCase Name
+DisplaySettings_Get_Video_Codec_Info_Invalid
+
+### TestCase ID
+DS_149
+
+### TestCase Objective
+Check getVideoCodecInfo with invalid codec
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get video codec info | Invoke getVideoCodecInfo on org.rdk.DisplaySettings with codec: "INVALID_CODEC"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVideoCodecInfo", "params": {"codec": "INVALID_CODEC"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_get_video_codec_info_empty"></a>
+### TestCase Name
+DisplaySettings_Get_Video_Codec_Info_Empty
+
+### TestCase ID
+DS_150
+
+### TestCase Objective
+Check getVideoCodecInfo with empty codec
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get video codec info | Invoke getVideoCodecInfo on org.rdk.DisplaySettings with codec: ""<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getVideoCodecInfo", "params": {"codec": ""}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_audio_ducking_mute_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Set_Audio_Ducking_Mute_HDMI0
+
+### TestCase ID
+DS_151
+
+### TestCase Objective
+Check setAudioDucking in mute mode (audible effect needs manual verification); stop ducking afterwards
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set audio ducking | Invoke setAudioDucking on org.rdk.DisplaySettings with audioPort: "HDMI0", mode: "mute", mute: "true"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setAudioDucking", "params": {"audioPort": "HDMI0", "mode": "mute", "mute": true}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 2 | Set audio ducking | Invoke setAudioDucking on org.rdk.DisplaySettings with audioPort: "HDMI0", mode: "mute", mute: "false"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setAudioDucking", "params": {"audioPort": "HDMI0", "mode": "mute", "mute": false}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_set_audio_ducking_attenuate_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Set_Audio_Ducking_Attenuate_HDMI0
+
+### TestCase ID
+DS_152
+
+### TestCase Objective
+Check setAudioDucking in attenuate mode and stop it
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set audio ducking | Invoke setAudioDucking on org.rdk.DisplaySettings with audioPort: "HDMI0", mode: "attenuate", enable: "true", relative: "false", volume: 0.5<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setAudioDucking", "params": {"audioPort": "HDMI0", "mode": "attenuate", "enable": true, "relative": false, "volume": 0.5}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 2 | Set audio ducking | Invoke setAudioDucking on org.rdk.DisplaySettings with audioPort: "HDMI0", mode: "attenuate", enable: "false", relative: "false", volume: 0.5<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setAudioDucking", "params": {"audioPort": "HDMI0", "mode": "attenuate", "enable": false, "relative": false, "volume": 0.5}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_set_audio_ducking_raw_hdmi0"></a>
+### TestCase Name
+DisplaySettings_Set_Audio_Ducking_Raw_HDMI0
+
+### TestCase ID
+DS_153
+
+### TestCase Objective
+Check setAudioDucking in raw mode and stop it
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set audio ducking | Invoke setAudioDucking on org.rdk.DisplaySettings with audioPort: "HDMI0", mode: "raw", action: "start", duckingType: "absolute", level: 25<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setAudioDucking", "params": {"audioPort": "HDMI0", "mode": "raw", "action": "start", "duckingType": "absolute", "level": 25}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 2 | Set audio ducking | Invoke setAudioDucking on org.rdk.DisplaySettings with audioPort: "HDMI0", mode: "raw", action: "stop", duckingType: "absolute", level: 25<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setAudioDucking", "params": {"audioPort": "HDMI0", "mode": "raw", "action": "stop", "duckingType": "absolute", "level": 25}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_set_audio_ducking_invalid_mode"></a>
+### TestCase Name
+DisplaySettings_Set_Audio_Ducking_Invalid_Mode
+
+### TestCase ID
+DS_154
+
+### TestCase Objective
+Check setAudioDucking with invalid mode
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set audio ducking | Invoke setAudioDucking on org.rdk.DisplaySettings with audioPort: "HDMI0", mode: "INVALID_MODE"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setAudioDucking", "params": {"audioPort": "HDMI0", "mode": "INVALID_MODE"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_audio_ducking_without_mode"></a>
+### TestCase Name
+DisplaySettings_Set_Audio_Ducking_Without_Mode
+
+### TestCase ID
+DS_155
+
+### TestCase Objective
+Check setAudioDucking without mode param
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set audio ducking | Invoke setAudioDucking on org.rdk.DisplaySettings with audioPort: "HDMI0"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setAudioDucking", "params": {"audioPort": "HDMI0"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_audio_ducking_raw_level_out_of_range"></a>
+### TestCase Name
+DisplaySettings_Set_Audio_Ducking_Raw_Level_Out_Of_Range
+
+### TestCase ID
+DS_156
+
+### TestCase Objective
+Check setAudioDucking raw mode with level above 100
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set audio ducking | Invoke setAudioDucking on org.rdk.DisplaySettings with audioPort: "HDMI0", mode: "raw", action: "start", duckingType: "absolute", level: 1000<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setAudioDucking", "params": {"audioPort": "HDMI0", "mode": "raw", "action": "start", "duckingType": "absolute", "level": 1000}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_force_hdr_mode_none"></a>
+### TestCase Name
+DisplaySettings_Set_Force_HDR_Mode_None
+
+### TestCase ID
+DS_157
+
+### TestCase Objective
+Set forced HDR mode to NONE (default); visible effect needs manual verification
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set force HDR mode | Invoke setForceHDRMode on org.rdk.DisplaySettings with hdr_mode: "NONE"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setForceHDRMode", "params": {"hdr_mode": "NONE"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="displaysettings_set_force_hdr_mode_invalid"></a>
+### TestCase Name
+DisplaySettings_Set_Force_HDR_Mode_Invalid
+
+### TestCase ID
+DS_158
+
+### TestCase Objective
+Check setForceHDRMode with invalid hdr_mode
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set force HDR mode | Invoke setForceHDRMode on org.rdk.DisplaySettings with hdr_mode: "INVALID_MODE"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setForceHDRMode", "params": {"hdr_mode": "INVALID_MODE"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_force_hdr_mode_empty"></a>
+### TestCase Name
+DisplaySettings_Set_Force_HDR_Mode_Empty
+
+### TestCase ID
+DS_159
+
+### TestCase Objective
+Check setForceHDRMode with empty hdr_mode
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set force HDR mode | Invoke setForceHDRMode on org.rdk.DisplaySettings with hdr_mode: ""<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setForceHDRMode", "params": {"hdr_mode": ""}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_set_force_hdr_mode_without_param"></a>
+### TestCase Name
+DisplaySettings_Set_Force_HDR_Mode_Without_Param
+
+### TestCase ID
+DS_160
+
+### TestCase Objective
+Check setForceHDRMode without hdr_mode param
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set force HDR mode | Invoke setForceHDRMode on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.setForceHDRMode"}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error response or `success` as `false` for the invalid input |
+
+---
+
+<a id="displaysettings_active_input_changed_event"></a>
+### TestCase Name
+DisplaySettings_Active_Input_Changed_Event
+
+### TestCase ID
+DS_161
+
+### TestCase Objective
+Wait for activeInputChanged; trigger RxSense change on the device manually
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Listen for event active input changed event | Listen for `Event_Active_Input_Changed` event and wait up to 30 second(s) | Verify that the event is received and validated successfully |
+
+---
+
+<a id="displaysettings_atmos_capability_changed_event"></a>
+### TestCase Name
+DisplaySettings_Atmos_Capability_Changed_Event
+
+### TestCase ID
+DS_162
+
+### TestCase Objective
+Wait for AtmosCapabilityChanged; toggle sink Atmos capability manually
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Listen for event atmos capability changed event | Listen for `Event_Atmos_Capability_Changed` event and wait up to 30 second(s) | Verify that the event is received and validated successfully |
+
+---
+
+<a id="displaysettings_audio_format_changed_event"></a>
+### TestCase Name
+DisplaySettings_Audio_Format_Changed_Event
+
+### TestCase ID
+DS_163
+
+### TestCase Objective
+Wait for audioFormatChanged; change the audio format manually
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Listen for event audio format changed event | Listen for `Event_Audio_Format_Changed` event and wait up to 30 second(s) | Verify that the event is received and validated successfully |
+
+---
+
+<a id="displaysettings_connected_audioport_updated_event"></a>
+### TestCase Name
+DisplaySettings_Connected_AudioPort_Updated_Event
+
+### TestCase ID
+DS_164
+
+### TestCase Objective
+Wait for connectedAudioPortUpdated; hotplug an audio port manually
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Listen for event connected audio port updated event | Listen for `Event_Connected_AudioPort_Updated` event and wait up to 30 second(s) | Verify that the `onnectedAudioportUpdatedEvent` event is received and validated |
+
+---
+
+<a id="displaysettings_connected_videodisplays_updated_event"></a>
+### TestCase Name
+DisplaySettings_Connected_VideoDisplays_Updated_Event
+
+### TestCase ID
+DS_165
+
+### TestCase Objective
+Wait for connectedVideoDisplaysUpdated; hotplug a display manually
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Listen for event connected video displays updated event | Listen for `Event_Connected_VideoDisplays_Updated` event and wait up to 30 second(s) | Verify that the `onnectedVideodisplaysUpdatedEvent` event is received and validated |
+
+---
+
+<a id="displaysettings_video_format_changed_event"></a>
+### TestCase Name
+DisplaySettings_Video_Format_Changed_Event
+
+### TestCase ID
+DS_166
+
+### TestCase Objective
+Wait for videoFormatChanged; change the video format manually
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Listen for event video format changed event | Listen for `Event_Video_Format_Changed` event and wait up to 30 second(s) | Verify that the event is received and validated successfully |
 
 ## Plugin Post-conditions
 

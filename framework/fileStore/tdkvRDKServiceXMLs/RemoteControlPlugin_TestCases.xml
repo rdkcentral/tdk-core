@@ -55,6 +55,9 @@
       <prerequisite requisiteId="5" requisiteName="Register_And_Listen_Events" type="eventRegister" trace="false">
 	      <event pluginName="Controller" eventName="Event_Controller_State_Changed" />
 	      <event pluginName="Controller" eventName="Event_Controller_All" />
+	      <event pluginName="RemoteControl" eventName="Event_On_FirmwareUpdateProgress" />
+	      <event pluginName="RemoteControl" eventName="Event_On_Status" />
+	      <event pluginName="RemoteControl" eventName="Event_On_Validation" />
       </prerequisite>
     </pluginPreRequisite>
 	
@@ -470,5 +473,675 @@
                  </params>
                  <resultGeneration useMethodTag="controller_get_plugin_state" arguments="check_status,org.rdk.RemoteControl" expectedValues="activated"/>
             </testStep>
+    </testCase>
+
+    <!-- Test case 21 -->
+    <testCase testCaseId="RC_21" testCaseName="RemoteControl_GetIRCodesByAutoLookup" desc="Check that getIRCodesByAutoLookup returns success">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_IRCodes_AutoLookup" method="RemoteControl_Get_IRCodes_AutoLookup">
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 22 -->
+    <testCase testCaseId="RC_22" testCaseName="RemoteControl_GetIRCodesByNames_Valid_Params" desc="Check that getIRCodesByNames returns success for documented parameters">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_IRCodes_ByNames" method="RemoteControl_Get_IRCodes_ByNames">
+            <params>
+                <param tag="avDevType" value="TV"/>
+                <param tag="manufacturer" value="ACME"/>
+                <param tag="model" value="ACM"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 23 -->
+    <testCase testCaseId="RC_23" testCaseName="RemoteControl_GetIRCodesByNames_Invalid_AvDevType" desc="Check that getIRCodesByNames fails for an invalid avDevType">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_IRCodes_ByNames_Invalid_AvDevType" method="RemoteControl_Get_IRCodes_ByNames">
+            <params>
+                <param tag="avDevType" value="INVALID_TYPE"/>
+                <param tag="manufacturer" value="ACME"/>
+                <param tag="model" value="ACM"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 24 -->
+    <testCase testCaseId="RC_24" testCaseName="RemoteControl_GetIRCodesByNames_Empty_Params" desc="Check that getIRCodesByNames fails when all parameters are empty">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_IRCodes_ByNames_Empty_Params" method="RemoteControl_Get_IRCodes_ByNames">
+            <params>
+                <param tag="avDevType" value=""/>
+                <param tag="manufacturer" value=""/>
+                <param tag="model" value=""/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 25 -->
+    <testCase testCaseId="RC_25" testCaseName="RemoteControl_GetIRCodesByNames_Numeric_Model" desc="Check that getIRCodesByNames fails for a numeric model">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_IRCodes_ByNames_Numeric_Model" method="RemoteControl_Get_IRCodes_ByNames">
+            <params>
+                <param tag="avDevType" value="TV"/>
+                <param tag="manufacturer" value="ACME"/>
+                <param tag="model" value="123"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 26 -->
+    <testCase testCaseId="RC_26" testCaseName="RemoteControl_GetIRCodesByNames_SpecialChar_Manufacturer" desc="Check that getIRCodesByNames fails for special characters in manufacturer">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_IRCodes_ByNames_SpecialChar_Manufacturer" method="RemoteControl_Get_IRCodes_ByNames">
+            <params>
+                <param tag="avDevType" value="TV"/>
+                <param tag="manufacturer" value="()^*!"/>
+                <param tag="model" value="ACM"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 27 -->
+    <testCase testCaseId="RC_27" testCaseName="RemoteControl_GetIRCodesByNames_Without_Parameters" desc="Check that getIRCodesByNames fails when no parameters are provided">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_IRCodes_ByNames_Without_Parameters" method="RemoteControl_Get_IRCodes_ByNames">
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 28 -->
+    <testCase testCaseId="RC_28" testCaseName="RemoteControl_ClearIRCodes_Valid_RemoteId" desc="Check that clearIRCodes returns success for a valid remoteId">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Clear_IRCodes" method="RemoteControl_Clear_IRCodes">
+            <params>
+                <param tag="remoteId" value="1"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 29 -->
+    <testCase testCaseId="RC_29" testCaseName="RemoteControl_ClearIRCodes_Invalid_RemoteId" desc="Check that clearIRCodes fails for a non-existent remoteId">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Clear_IRCodes_Invalid_RemoteId" method="RemoteControl_Clear_IRCodes">
+            <params>
+                <param tag="remoteId" value="9999"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 30 -->
+    <testCase testCaseId="RC_30" testCaseName="RemoteControl_ClearIRCodes_Empty_RemoteId" desc="Check that clearIRCodes fails for an empty remoteId">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Clear_IRCodes_Empty_RemoteId" method="RemoteControl_Clear_IRCodes_Negative">
+            <params>
+                <param tag="remoteId" value=""/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 31 -->
+    <testCase testCaseId="RC_31" testCaseName="RemoteControl_ClearIRCodes_SpecialChar_RemoteId" desc="Check that clearIRCodes fails for special characters in remoteId">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Clear_IRCodes_SpecialChar_RemoteId" method="RemoteControl_Clear_IRCodes_Negative">
+            <params>
+                <param tag="remoteId" value="()^*!"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 32 -->
+    <testCase testCaseId="RC_32" testCaseName="RemoteControl_ClearIRCodes_Without_Parameters" desc="Check that clearIRCodes fails when remoteId is not provided">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Clear_IRCodes_Without_Parameters" method="RemoteControl_Clear_IRCodes">
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 33 -->
+    <testCase testCaseId="RC_33" testCaseName="RemoteControl_SetIRCode_Valid_Params" desc="Check that setIRCode returns success for documented parameters">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Set_IRCode" method="RemoteControl_Set_IRCode">
+            <params>
+                <param tag="remoteId" value="1"/>
+                <param tag="avDevType" value="TV"/>
+                <param tag="code" value="PANASONIC_3DTV"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 34 -->
+    <testCase testCaseId="RC_34" testCaseName="RemoteControl_SetIRCode_Invalid_AvDevType" desc="Check that setIRCode fails for an invalid avDevType">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Set_IRCode_Invalid_AvDevType" method="RemoteControl_Set_IRCode">
+            <params>
+                <param tag="remoteId" value="1"/>
+                <param tag="avDevType" value="INVALID_TYPE"/>
+                <param tag="code" value="PANASONIC_3DTV"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 35 -->
+    <testCase testCaseId="RC_35" testCaseName="RemoteControl_SetIRCode_Empty_Code" desc="Check that setIRCode fails for an empty code">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Set_IRCode_Empty_Code" method="RemoteControl_Set_IRCode">
+            <params>
+                <param tag="remoteId" value="1"/>
+                <param tag="avDevType" value="TV"/>
+                <param tag="code" value=""/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 36 -->
+    <testCase testCaseId="RC_36" testCaseName="RemoteControl_SetIRCode_Invalid_RemoteId" desc="Check that setIRCode fails for a non-existent remoteId">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Set_IRCode_Invalid_RemoteId" method="RemoteControl_Set_IRCode">
+            <params>
+                <param tag="remoteId" value="9999"/>
+                <param tag="avDevType" value="TV"/>
+                <param tag="code" value="PANASONIC_3DTV"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 37 -->
+    <testCase testCaseId="RC_37" testCaseName="RemoteControl_SetIRCode_SpecialChar_Code" desc="Check that setIRCode fails for special characters in code">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Set_IRCode_SpecialChar_Code" method="RemoteControl_Set_IRCode">
+            <params>
+                <param tag="remoteId" value="1"/>
+                <param tag="avDevType" value="TV"/>
+                <param tag="code" value="()^*!"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 38 -->
+    <testCase testCaseId="RC_38" testCaseName="RemoteControl_SetIRCode_Empty_RemoteId" desc="Check that setIRCode fails for an empty remoteId">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Set_IRCode_Empty_RemoteId" method="RemoteControl_Set_IRCode_Negative">
+            <params>
+                <param tag="remoteId" value=""/>
+                <param tag="avDevType" value="TV"/>
+                <param tag="code" value="PANASONIC_3DTV"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 39 -->
+    <testCase testCaseId="RC_39" testCaseName="RemoteControl_SetIRCode_Without_Parameters" desc="Check that setIRCode fails when no parameters are provided">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Set_IRCode_Without_Parameters" method="RemoteControl_Set_IRCode">
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 40 -->
+    <testCase testCaseId="RC_40" testCaseName="RemoteControl_StatusFirmwareUpdate_Valid_SessionId" desc="Check that statusFirmwareUpdate succeeds for a session started by startFirmwareUpdate, then cancel the session. Requires firmware file and remote on the device">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_FirmwareUpdate" method="RemoteControl_Start_FirmwareUpdate" saveResult="true">
+            <params>
+                <param tag="macAddress" value="AA:BB:CC:DD:EE:FF"/>
+                <param tag="fileName" value="/tmp/remote_firmware.bin"/>
+                <param tag="fileType" value="mfg"/>
+                <param tag="percentIncrement" value="10"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+        <testStep testStepId="2" name="Status_FirmwareUpdate" method="RemoteControl_Status_FirmwareUpdate">
+            <params>
+                <param tag="sessionId" usePreviousResult="true" Id="1" useMethodTag="remotecontrol_get_session_id"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+        <testStep testStepId="3" name="Cancel_FirmwareUpdate" method="RemoteControl_Cancel_FirmwareUpdate">
+            <params>
+                <param tag="sessionId" usePreviousResult="true" Id="1" useMethodTag="remotecontrol_get_session_id"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 41 -->
+    <testCase testCaseId="RC_41" testCaseName="RemoteControl_StatusFirmwareUpdate_Empty_SessionId" desc="Check that statusFirmwareUpdate fails for an empty sessionId">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Status_FirmwareUpdate_Empty_SessionId" method="RemoteControl_Status_FirmwareUpdate">
+            <params>
+                <param tag="sessionId" value=""/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 42 -->
+    <testCase testCaseId="RC_42" testCaseName="RemoteControl_StatusFirmwareUpdate_Numeric_SessionId" desc="Check that statusFirmwareUpdate fails for a numeric non-existent sessionId">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Status_FirmwareUpdate_Numeric_SessionId" method="RemoteControl_Status_FirmwareUpdate">
+            <params>
+                <param tag="sessionId" value="123"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 43 -->
+    <testCase testCaseId="RC_43" testCaseName="RemoteControl_StatusFirmwareUpdate_SpecialChar_SessionId" desc="Check that statusFirmwareUpdate fails for special characters in sessionId">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Status_FirmwareUpdate_SpecialChar_SessionId" method="RemoteControl_Status_FirmwareUpdate">
+            <params>
+                <param tag="sessionId" value="()^*!"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 44 -->
+    <testCase testCaseId="RC_44" testCaseName="RemoteControl_StatusFirmwareUpdate_Without_Parameters" desc="Check that statusFirmwareUpdate fails when sessionId is not provided">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Status_FirmwareUpdate_Without_Parameters" method="RemoteControl_Status_FirmwareUpdate">
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 45 -->
+    <testCase testCaseId="RC_45" testCaseName="RemoteControl_CancelFirmwareUpdate_Valid_SessionId" desc="Check that cancelFirmwareUpdate returns success for an active session id. Requires an active firmware update session on the device">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_FirmwareUpdate" method="RemoteControl_Start_FirmwareUpdate" saveResult="true">
+            <params>
+                <param tag="macAddress" value="AA:BB:CC:DD:EE:FF"/>
+                <param tag="fileName" value="/tmp/remote_firmware.bin"/>
+                <param tag="fileType" value="mfg"/>
+                <param tag="percentIncrement" value="10"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+        <testStep testStepId="2" name="Cancel_FirmwareUpdate" method="RemoteControl_Cancel_FirmwareUpdate">
+            <params>
+                <param tag="sessionId" usePreviousResult="true" Id="1" useMethodTag="remotecontrol_get_session_id"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 46 -->
+    <testCase testCaseId="RC_46" testCaseName="RemoteControl_CancelFirmwareUpdate_Empty_SessionId" desc="Check that cancelFirmwareUpdate fails for an empty sessionId">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Cancel_FirmwareUpdate_Empty_SessionId" method="RemoteControl_Cancel_FirmwareUpdate">
+            <params>
+                <param tag="sessionId" value=""/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 47 -->
+    <testCase testCaseId="RC_47" testCaseName="RemoteControl_CancelFirmwareUpdate_Numeric_SessionId" desc="Check that cancelFirmwareUpdate fails for a numeric non-existent sessionId">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Cancel_FirmwareUpdate_Numeric_SessionId" method="RemoteControl_Cancel_FirmwareUpdate">
+            <params>
+                <param tag="sessionId" value="123"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 48 -->
+    <testCase testCaseId="RC_48" testCaseName="RemoteControl_CancelFirmwareUpdate_SpecialChar_SessionId" desc="Check that cancelFirmwareUpdate fails for special characters in sessionId">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Cancel_FirmwareUpdate_SpecialChar_SessionId" method="RemoteControl_Cancel_FirmwareUpdate">
+            <params>
+                <param tag="sessionId" value="()^*!"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 49 -->
+    <testCase testCaseId="RC_49" testCaseName="RemoteControl_CancelFirmwareUpdate_Without_Parameters" desc="Check that cancelFirmwareUpdate fails when sessionId is not provided">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Cancel_FirmwareUpdate_Without_Parameters" method="RemoteControl_Cancel_FirmwareUpdate">
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 50 -->
+    <testCase testCaseId="RC_50" testCaseName="RemoteControl_StartFirmwareUpdate_Valid_Params" desc="Check that startFirmwareUpdate returns success for documented parameters. Requires the firmware file to exist on the device">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_FirmwareUpdate" method="RemoteControl_Start_FirmwareUpdate">
+            <params>
+                <param tag="macAddress" value="AA:BB:CC:DD:EE:FF"/>
+                <param tag="fileName" value="/tmp/remote_firmware.bin"/>
+                <param tag="fileType" value="mfg"/>
+                <param tag="percentIncrement" value="10"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 51 -->
+    <testCase testCaseId="RC_51" testCaseName="RemoteControl_StartFirmwareUpdate_Empty_FileName" desc="Check that startFirmwareUpdate fails for an empty fileName">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_FirmwareUpdate_Empty_FileName" method="RemoteControl_Start_FirmwareUpdate">
+            <params>
+                <param tag="macAddress" value="AA:BB:CC:DD:EE:FF"/>
+                <param tag="fileName" value=""/>
+                <param tag="fileType" value="mfg"/>
+                <param tag="percentIncrement" value="10"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 52 -->
+    <testCase testCaseId="RC_52" testCaseName="RemoteControl_StartFirmwareUpdate_Invalid_FileName" desc="Check that startFirmwareUpdate fails for a non-existent firmware file">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_FirmwareUpdate_Invalid_FileName" method="RemoteControl_Start_FirmwareUpdate">
+            <params>
+                <param tag="macAddress" value="AA:BB:CC:DD:EE:FF"/>
+                <param tag="fileName" value="/tmp/invalid_nonexistent_file.bin"/>
+                <param tag="fileType" value="mfg"/>
+                <param tag="percentIncrement" value="10"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 53 -->
+    <testCase testCaseId="RC_53" testCaseName="RemoteControl_StartFirmwareUpdate_SpecialChar_FileName" desc="Check that startFirmwareUpdate fails for special characters in fileName">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_FirmwareUpdate_SpecialChar_FileName" method="RemoteControl_Start_FirmwareUpdate">
+            <params>
+                <param tag="macAddress" value="AA:BB:CC:DD:EE:FF"/>
+                <param tag="fileName" value="()^*!"/>
+                <param tag="fileType" value="mfg"/>
+                <param tag="percentIncrement" value="10"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 54 -->
+    <testCase testCaseId="RC_54" testCaseName="RemoteControl_StartFirmwareUpdate_Invalid_MacAddress" desc="Check that startFirmwareUpdate fails for an invalid macAddress">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_FirmwareUpdate_Invalid_MacAddress" method="RemoteControl_Start_FirmwareUpdate">
+            <params>
+                <param tag="macAddress" value="INVALID_MAC"/>
+                <param tag="fileName" value="/tmp/remote_firmware.bin"/>
+                <param tag="fileType" value="mfg"/>
+                <param tag="percentIncrement" value="10"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 55 -->
+    <testCase testCaseId="RC_55" testCaseName="RemoteControl_StartFirmwareUpdate_PercentIncrement_AboveMax" desc="Check that startFirmwareUpdate fails when percentIncrement is above the documented maximum of 100">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_FirmwareUpdate_PercentIncrement_AboveMax" method="RemoteControl_Start_FirmwareUpdate">
+            <params>
+                <param tag="macAddress" value="AA:BB:CC:DD:EE:FF"/>
+                <param tag="fileName" value="/tmp/remote_firmware.bin"/>
+                <param tag="fileType" value="mfg"/>
+                <param tag="percentIncrement" value="101"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 56 -->
+    <testCase testCaseId="RC_56" testCaseName="RemoteControl_StartFirmwareUpdate_PercentIncrement_SpecialChar" desc="Check that startFirmwareUpdate fails when percentIncrement is a non-numeric string">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_FirmwareUpdate_PercentIncrement_SpecialChar" method="RemoteControl_Start_FirmwareUpdate_Negative">
+            <params>
+                <param tag="macAddress" value="AA:BB:CC:DD:EE:FF"/>
+                <param tag="fileName" value="/tmp/remote_firmware.bin"/>
+                <param tag="fileType" value="mfg"/>
+                <param tag="percentIncrement" value="()^*!"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 57 -->
+    <testCase testCaseId="RC_57" testCaseName="RemoteControl_StartFirmwareUpdate_Without_Parameters" desc="Check that startFirmwareUpdate fails when mandatory fileName is not provided">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_FirmwareUpdate_Without_Parameters" method="RemoteControl_Start_FirmwareUpdate">
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 58 -->
+    <testCase testCaseId="RC_58" testCaseName="RemoteControl_StartPairing_Valid_Params" desc="Check that startPairing returns success for documented parameters. Requires a pairable remote; physical pairing outcome must be verified manually">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_Pairing" method="RemoteControl_Start_Pairing">
+            <params paramType="userGenerate" useMethodTag="remotecontrol_pairing_params">
+                <param tag="timeout" value="30"/>
+                <param tag="screenBindEnable" value="true"/>
+                <param tag="scanEnable" value="true"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+        <testStep testStepId="2" name="Stop_Pairing" method="RemoteControl_Stop_Pairing">
+            <params>
+                <param tag="screenBindDisable" value="true"/>
+                <param tag="scanDisable" value="true"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 59 -->
+    <testCase testCaseId="RC_59" testCaseName="RemoteControl_StartPairing_Invalid_Timeout_Type" desc="Check that startPairing fails when timeout is not an integer">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_Pairing_Invalid_Timeout_Type" method="RemoteControl_Start_Pairing_Negative">
+            <params>
+                <param tag="timeout" value="INVALID"/>
+                <param tag="screenBindEnable" value="true"/>
+                <param tag="scanEnable" value="true"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 60 -->
+    <testCase testCaseId="RC_60" testCaseName="RemoteControl_StartPairing_Invalid_ScreenBindEnable_Type" desc="Check that startPairing fails when screenBindEnable is not a boolean">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_Pairing_Invalid_ScreenBindEnable_Type" method="RemoteControl_Start_Pairing_Negative">
+            <params>
+                <param tag="timeout" value="30"/>
+                <param tag="screenBindEnable" value="()^*!"/>
+                <param tag="scanEnable" value="true"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 61 -->
+    <testCase testCaseId="RC_61" testCaseName="RemoteControl_StartPairing_Invalid_ScanEnable_Type" desc="Check that startPairing fails when scanEnable is not a boolean">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_Pairing_Invalid_ScanEnable_Type" method="RemoteControl_Start_Pairing_Negative">
+            <params>
+                <param tag="timeout" value="30"/>
+                <param tag="screenBindEnable" value="true"/>
+                <param tag="scanEnable" value="123"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 62 -->
+    <testCase testCaseId="RC_62" testCaseName="RemoteControl_StartPairing_Invalid_MacAddress" desc="Check that startPairing fails for an invalid MAC address in macAddressList">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_Pairing_Invalid_MacAddress" method="RemoteControl_Start_Pairing">
+            <params paramType="userGenerate" useMethodTag="remotecontrol_pairing_params">
+                <param tag="timeout" value="30"/>
+                <param tag="macAddressList" value="INVALID_MAC"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 63 -->
+    <testCase testCaseId="RC_63" testCaseName="RemoteControl_StopPairing_Valid_Params" desc="Check that stopPairing returns success for documented parameters">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Stop_Pairing" method="RemoteControl_Stop_Pairing">
+            <params>
+                <param tag="screenBindDisable" value="true"/>
+                <param tag="scanDisable" value="true"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 64 -->
+    <testCase testCaseId="RC_64" testCaseName="RemoteControl_StopPairing_Invalid_ScreenBindDisable_Type" desc="Check that stopPairing fails when screenBindDisable is not a boolean">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Stop_Pairing_Invalid_ScreenBindDisable_Type" method="RemoteControl_Stop_Pairing_Negative">
+            <params>
+                <param tag="screenBindDisable" value="()^*!"/>
+                <param tag="scanDisable" value="true"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 65 -->
+    <testCase testCaseId="RC_65" testCaseName="RemoteControl_StopPairing_Invalid_ScanDisable_Type" desc="Check that stopPairing fails when scanDisable is not a boolean">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Stop_Pairing_Invalid_ScanDisable_Type" method="RemoteControl_Stop_Pairing_Negative">
+            <params>
+                <param tag="screenBindDisable" value="true"/>
+                <param tag="scanDisable" value="123"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 66 -->
+    <testCase testCaseId="RC_66" testCaseName="RemoteControl_Unpair_Invalid_MacAddress" desc="Check that unpair fails for a MAC address that is not paired">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Unpair_Invalid_MacAddress" method="RemoteControl_Unpair">
+            <params paramType="userGenerate" useMethodTag="remotecontrol_pairing_params">
+                <param tag="macAddressList" value="00:00:00:00:00:00"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 67 -->
+    <testCase testCaseId="RC_67" testCaseName="RemoteControl_Unpair_SpecialChar_MacAddress" desc="Check that unpair fails for special characters in macAddressList">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Unpair_SpecialChar_MacAddress" method="RemoteControl_Unpair">
+            <params paramType="userGenerate" useMethodTag="remotecontrol_pairing_params">
+                <param tag="macAddressList" value="()^*!"/>
+            </params>
+            <resultGeneration useMethodTag="remotecontrol_negative_scenario_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 68 -->
+    <testCase testCaseId="RC_68" testCaseName="RemoteControl_Unpair_Valid_MacAddress" desc="Check that unpair returns success for a paired remote MAC address. Destructive: unpairs the remote from the device">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Unpair_Valid_MacAddress" method="RemoteControl_Unpair">
+            <params paramType="userGenerate" useMethodTag="remotecontrol_pairing_params">
+                <param tag="macAddressList" value="AA:BB:CC:DD:EE:FF"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 69 -->
+    <testCase testCaseId="RC_69" testCaseName="RemoteControl_InitializeIRDB" desc="Check that initializeIRDB returns success. Depends on IR database availability on the device">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Initialize_IRDB" method="RemoteControl_Initialize_IRDB">
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 70 -->
+    <testCase testCaseId="RC_70" testCaseName="RemoteControl_FirmwareUpdate_Progress_Event" desc="Start a firmware update, validate onFirmwareUpdateProgress event and cancel the session. Requires firmware file and remote on the device">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_FirmwareUpdate" method="RemoteControl_Start_FirmwareUpdate" saveResult="true">
+            <params>
+                <param tag="macAddress" value="AA:BB:CC:DD:EE:FF"/>
+                <param tag="fileName" value="/tmp/remote_firmware.bin"/>
+                <param tag="fileType" value="mfg"/>
+                <param tag="percentIncrement" value="10"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+        <testStep testStepId="2" name="Check_On_FirmwareUpdateProgress_Event" event="Event_On_FirmwareUpdateProgress" action="eventListener" delay="5">
+            <resultGeneration useMethodTag="remotecontrol_check_firmware_update_progress_event" expectedValues="pending,idle,success,retrying,canceled,error"/>
+        </testStep>
+        <testStep testStepId="3" name="Cancel_FirmwareUpdate" method="RemoteControl_Cancel_FirmwareUpdate">
+            <params>
+                <param tag="sessionId" usePreviousResult="true" Id="1" useMethodTag="remotecontrol_get_session_id"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 71 -->
+    <testCase testCaseId="RC_71" testCaseName="RemoteControl_StartPairing_OnStatus_Event" desc="Start pairing and validate onStatus event with pairing state; stop pairing afterwards. Requires remote hardware; outcome of physical pairing is manual">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_Pairing" method="RemoteControl_Start_Pairing">
+            <params paramType="userGenerate" useMethodTag="remotecontrol_pairing_params">
+                <param tag="timeout" value="30"/>
+                <param tag="screenBindEnable" value="true"/>
+                <param tag="scanEnable" value="true"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+        <testStep testStepId="2" name="Check_On_Status_Event" event="Event_On_Status" action="eventListener" delay="5">
+            <resultGeneration useMethodTag="remotecontrol_check_status_event" expectedValues="searching,pairing,idle,complete,failed,initialising"/>
+        </testStep>
+        <testStep testStepId="3" name="Stop_Pairing" method="RemoteControl_Stop_Pairing">
+            <params>
+                <param tag="screenBindDisable" value="true"/>
+                <param tag="scanDisable" value="true"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 72 -->
+    <testCase testCaseId="RC_72" testCaseName="RemoteControl_StartPairing_OnValidation_Event" desc="Start pairing and validate onValidation event status; stop pairing afterwards. Requires manual pairing flow on a remote (key presses) to generate the event">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Start_Pairing" method="RemoteControl_Start_Pairing">
+            <params paramType="userGenerate" useMethodTag="remotecontrol_pairing_params">
+                <param tag="timeout" value="30"/>
+                <param tag="screenBindEnable" value="true"/>
+                <param tag="scanEnable" value="true"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
+        <testStep testStepId="2" name="Check_On_Validation_Event" event="Event_On_Validation" action="eventListener" delay="10">
+            <resultGeneration useMethodTag="remotecontrol_check_validation_event" expectedValues="success,pending,timeout,collision,failure,abort,full_abort,failed,bind_table_full,in_progress,ctrlm_restart"/>
+        </testStep>
+        <testStep testStepId="3" name="Stop_Pairing" method="RemoteControl_Stop_Pairing">
+            <params>
+                <param tag="screenBindDisable" value="true"/>
+                <param tag="scanDisable" value="true"/>
+            </params>
+            <resultGeneration useMethodTag="success_status_validation"/>
+        </testStep>
     </testCase>
 </testPlugin>

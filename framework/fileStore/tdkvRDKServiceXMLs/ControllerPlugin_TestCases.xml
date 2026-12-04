@@ -762,4 +762,18 @@
             <resultGeneration useMethodTag="controller_check_error_message" expectedValues="ERROR_UNKNOWN_KEY" arguments="check_message"/>
         </testStep>
     </testCase>
+
+    <testCase testCaseId="Controller_27" testCaseName="Controller_Get_Build_Info" desc="Gets the build information of the framework">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Build_Info" method="Get_Build_Info">
+            <resultGeneration useMethodTag="controller_check_buildinfo"/>
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="Controller_28" testCaseName="Controller_Get_Versions" desc="Gets the list of JSON-RPC interfaces with version numbers">
+        <testCaseInfo testCaseType="direct"/>
+        <testStep testStepId="1" name="Get_Versions" method="Get_Versions">
+            <resultGeneration useMethodTag="controller_check_versions"/>
+        </testStep>
+    </testCase>
 </testPlugin>

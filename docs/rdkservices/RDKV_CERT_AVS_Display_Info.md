@@ -31,6 +31,7 @@ RDKV_CERT_AVS_Display_Info
    - [DisplayInfo_Get_EOTF](#displayinfo_get_eotf)
    - [DisplayInfo_ActivateDeactivate_Event_Test](#displayinfo_activatedeactivate_event_test)
    - [DisplayInfo_Resolution_PreChange_Event](#displayinfo_resolution_prechange_event)
+   - [DisplayInfo_Get_Current_Colorimetry](#displayinfo_get_current_colorimetry)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -721,6 +722,24 @@ Checks for the Resolution Pre Change event
 | 6 | Check applied resolution | Invoke getCurrentResolution on org.rdk.DisplaySettings<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.DisplaySettings.1.getCurrentResolution"}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned resolution matches the value set in step 5  |
 | 7 | Check updated pre resolution change event | *(Conditional statement executed only if resolution changed between Step 4 and Step 6)*<br>Listen for Event_Pre_Post_Resolution_Change event and wait up to 2 second(s) | Verify that the `preresolutionchange` event is received, confirming the display is about to apply the new resolution  |
 | 8 | Check updated pre resolution change event | *(Conditional statement executed only if resolution was unchanged between Step 4 and Step 6)*<br>Listen for Event_Pre_Post_Resolution_Change event and wait up to 2 second(s) | Verify that no `preresolutionchange` event is received — resolution was already at the target value; event is absent or empty  |
+
+---
+
+<a id="displayinfo_get_current_colorimetry"></a>
+### TestCase Name
+DisplayInfo_Get_Current_Colorimetry
+
+### TestCase ID
+DISP_26
+
+### TestCase Objective
+Gets the active colorimetry standard of the connected video port using getCurrentColorimetry
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get current colorimetry | Invoke getCurrentColorimetry on DisplayInfo<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "DisplayInfo.1.getCurrentColorimetry"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and the returned `colorimetry` is one of the expected values |
 
 ## Plugin Post-conditions
 

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ If not stated otherwise in this file or this component's Licenses.txt file the
+ following copyright and licenses apply:
+ Copyright 2026 RDK Management
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+ http://www.apache.org/licenses/LICENSE-2.0
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+<testPlugin pluginName="Netflix" pluginVersion="1">
+    <pluginPreRequisite>
+        <prerequisite requisiteId="1" requisiteName="Activate_Netflix_Plugin">
+            <testStep testStepId="1" name="Check_PluginActive_Status" method="Get_Plugin_Status" saveResult="true" pluginName="Controller">
+                <params>
+                    <param tag="plugin" value="org.rdk.Netflix" indexOnly="true" />
+                </params>
+                <resultGeneration useMethodTag="controller_get_plugin_state" arguments="check_status,org.rdk.Netflix" />
+            </testStep>
+            <testStep testStepId="2" name="Activate_Plugin" method="Activate_Plugin" pluginName="Controller">
+                <conditionalExecution enable="true" Id="1" useMethodTag="controller_get_plugin_state" arguments="isDeactivated,org.rdk.Netflix" />
+                <params>
+                    <param tag="callsign" value="org.rdk.Netflix" />
+                </params>
+            </testStep>
+            <testStep testStepId="3" name="Check_PluginActive_Status" method="Get_Plugin_Status" pluginName="Controller">
+                <conditionalExecution enable="true" Id="1" useMethodTag="controller_get_plugin_state" arguments="isDeactivated,org.rdk.Netflix" />
+                <params>
+                    <param tag="plugin" value="org.rdk.Netflix" indexOnly="true" />
+                </params>
+                <resultGeneration useMethodTag="controller_get_plugin_state" arguments="check_status,org.rdk.Netflix" expectedValues="activated" />
+            </testStep>
+        </prerequisite>
+        <prerequisite requisiteId="2" requisiteName="Register_And_Listen_Events" type="eventRegister" trace="false">
+            <event pluginName="Netflix" eventName="Event_Netflix_Visibility_Change" />
+            <event pluginName="Netflix" eventName="Event_Netflix_Playback_Change" />
+            <event pluginName="Netflix" eventName="Event_Netflix_State_Change" />
+        </prerequisite>
+    </pluginPreRequisite>
+
+    <!-- Netflix L1 Testcases -->
+
+    <!-- Test case 01 -->
+    <testCase testCaseId="NF_01" testCaseName="Netflix_Get_Esn" desc="Gets the ESN value; must be a non-empty string">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Esn" method="Netflix_Get_Esn">
+            <resultGeneration useMethodTag="netflix_esn_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 02 -->
+    <testCase testCaseId="NF_02" testCaseName="Netflix_Factory_Reset" desc="Performs Netflix factory reset; returns null on success">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Factory_Reset" method="Netflix_Factory_Reset">
+            <resultGeneration useMethodTag="netflix_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 03 -->
+    <testCase testCaseId="NF_03" testCaseName="Netflix_System_Command_Valid_Params" desc="Executes the documented system command 'config'">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="System_Command" method="Netflix_System_Command">
+            <params>
+                <param tag="command" value="config" />
+            </params>
+            <resultGeneration useMethodTag="netflix_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 04 -->
+    <testCase testCaseId="NF_04" testCaseName="Netflix_System_Command_Empty_Command" desc="Executes system command with empty command">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="System_Command_Empty" method="Netflix_System_Command">
+            <params>
+                <param tag="command" value="" />
+            </params>
+            <resultGeneration useMethodTag="netflix_negative_scenario_validation" expectedValues="ERROR_UNKNOWN_KEY,unknown,invalid" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 05 -->
+    <testCase testCaseId="NF_05" testCaseName="Netflix_System_Command_Numeric_Command" desc="Executes system command with numeric value instead of string">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="System_Command_Numeric" method="Netflix_System_Command_Int">
+            <params>
+                <param tag="command" value="123" />
+            </params>
+            <resultGeneration useMethodTag="netflix_negative_scenario_validation" expectedValues="invalid,ERROR_UNKNOWN_KEY" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 06 -->
+    <testCase testCaseId="NF_06" testCaseName="Netflix_System_Command_Without_Command" desc="Executes system command without the command parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="System_Command_Without_Param" method="Netflix_System_Command">
+            <resultGeneration useMethodTag="netflix_negative_scenario_validation" expectedValues="ERROR_UNKNOWN_KEY,unknown,invalid" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 07 -->
+    <testCase testCaseId="NF_07" testCaseName="Netflix_Set_Visibility_Loop" desc="Sets visibility to each documented value: visible, hidden">
+        <testCaseInfo testCaseType="loop" />
+        <testStep testStepId="1" name="Set_Visibility_Loop" testStepType="loop">
+            <subtestStep subtestStepId="1" name="Set_Visibility" method="Netflix_Set_Visibility">
+                <params>
+                    <param tag="visibility" value="hidden,visible" iteration="true" />
+                </params>
+                <resultGeneration useMethodTag="netflix_success_validation" />
+            </subtestStep>
+        </testStep>
+    </testCase>
+
+    <!-- Test case 08 -->
+    <testCase testCaseId="NF_08" testCaseName="Netflix_Voice_Command_Valid_Params" desc="Executes the documented voice command with structured utterance">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Voice_Command" method="Netflix_Voice_Command">
+            <params>
+                <param tag="assistant" value="XFINITY" />
+                <param tag="lang" value="en-US" />
+                <param tag="micType" value="NEAR_FIELD" />
+                <param tag="timeout" value="15000" />
+                <param tag="command" value="search" />
+                <param tag="intents" value="search" />
+                <param tag="resourceType" value="Query" />
+                <param tag="resourceValue" value="Comedy Movies" />
+                <param tag="utterancetext" value="Find Comedy Movies" />
+            </params>
+            <resultGeneration useMethodTag="netflix_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 09 -->
+    <testCase testCaseId="NF_09" testCaseName="Netflix_Voice_Command_Without_Command" desc="Executes voice command without any parameters; command is not set">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Voice_Command_Without_Params" method="Netflix_Voice_Command">
+            <resultGeneration useMethodTag="netflix_negative_scenario_validation" expectedValues="ERROR_UNKNOWN_KEY,unknown,invalid" />
+        </testStep>
+    </testCase>
+
+    <!-- Netflix L2 Testcases -->
+
+    <!-- TestCase L2_01 -->
+    <testCase testCaseId="NF_L2_01" testCaseName="Netflix_Visibility_Change_Event" desc="Sets visibility to hidden and validates visibilitychange event (hidden=true)">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Visibility_Hidden" method="Netflix_Set_Visibility">
+            <params>
+                <param tag="visibility" value="hidden" />
+            </params>
+            <resultGeneration useMethodTag="netflix_success_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Check_Visibility_Change_Event" event="Event_Netflix_Visibility_Change" action="eventListener" delay="5">
+            <resultGeneration useMethodTag="netflix_check_visibility_change_event" expectedValues="true" />
+        </testStep>
+        <testStep testStepId="3" name="Set_Visibility_Visible" method="Netflix_Set_Visibility">
+            <params>
+                <param tag="visibility" value="visible" />
+            </params>
+            <resultGeneration useMethodTag="netflix_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- TestCase L2_02 -->
+    <testCase testCaseId="NF_L2_02" testCaseName="Netflix_Playback_Change_Event" desc="Waits for playbackchange event; requires Netflix playback to be started/stopped on the device (manual trigger)">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Check_Playback_Change_Event" event="Event_Netflix_Playback_Change" action="eventListener" delay="30">
+            <resultGeneration useMethodTag="netflix_check_playback_change_event" expectedValues="true,false" />
+        </testStep>
+    </testCase>
+
+    <!-- TestCase L2_03 -->
+    <testCase testCaseId="NF_L2_03" testCaseName="Netflix_State_Change_Event" desc="Waits for statechange event; requires Netflix to be suspended/resumed on the device (manual trigger)">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Check_State_Change_Event" event="Event_Netflix_State_Change" action="eventListener" delay="30">
+            <resultGeneration useMethodTag="netflix_check_state_change_event" expectedValues="true,false" />
+        </testStep>
+    </testCase>
+</testPlugin>

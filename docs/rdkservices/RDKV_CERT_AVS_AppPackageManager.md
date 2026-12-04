@@ -46,6 +46,23 @@ RDKV_CERT_AVS_AppPackageManager
    - [AppPackageManager_GetPackageState_ValidPackageId_InvalidVersion](#apppackagemanager_getpackagestate_validpackageid_invalidversion)
    - [AppPackageManager_GetPackageState_InvalidPackageId_ValidVersion](#apppackagemanager_getpackagestate_invalidpackageid_validversion)
    - [AppPackageManager_GetPackageState_NoParameters](#apppackagemanager_getpackagestate_noparameters)
+   - [AppPackageManager_GetStorageInformation_Functionality](#apppackagemanager_getstorageinformation_functionality)
+   - [AppPackageManager_GetPackageSpecifierRuntimes_Functionality](#apppackagemanager_getpackagespecifierruntimes_functionality)
+   - [AppPackageManager_GetConfigForInstalledPackage_ValidParameters](#apppackagemanager_getconfigforinstalledpackage_validparameters)
+   - [AppPackageManager_GetConfigForInstalledPackage_EmptyPackageId](#apppackagemanager_getconfigforinstalledpackage_emptypackageid)
+   - [AppPackageManager_GetConfigForInstalledPackage_InvalidPackageId](#apppackagemanager_getconfigforinstalledpackage_invalidpackageid)
+   - [AppPackageManager_GetConfigForInstalledPackage_EmptyVersion](#apppackagemanager_getconfigforinstalledpackage_emptyversion)
+   - [AppPackageManager_GetConfigForInstalledPackage_NoParameters](#apppackagemanager_getconfigforinstalledpackage_noparameters)
+   - [AppPackageManager_GetConfigForPackage_EmptyFileLocator](#apppackagemanager_getconfigforpackage_emptyfilelocator)
+   - [AppPackageManager_GetConfigForPackage_InvalidFileLocator](#apppackagemanager_getconfigforpackage_invalidfilelocator)
+   - [AppPackageManager_GetConfigForPackage_NoParameters](#apppackagemanager_getconfigforpackage_noparameters)
+   - [AppPackageManager_GetConfigListForInstalledPackages_EmptyFilter](#apppackagemanager_getconfiglistforinstalledpackages_emptyfilter)
+   - [AppPackageManager_GetConfigListForInstalledPackages_NoParameters](#apppackagemanager_getconfiglistforinstalledpackages_noparameters)
+   - [AppPackageManager_GetRunningApplicationsUsingPackage_ValidParameters](#apppackagemanager_getrunningapplicationsusingpackage_validparameters)
+   - [AppPackageManager_GetRunningApplicationsUsingPackage_NoParameters](#apppackagemanager_getrunningapplicationsusingpackage_noparameters)
+   - [AppPackageManager_SetPackageSpecifier_NoParameters](#apppackagemanager_setpackagespecifier_noparameters)
+   - [AppPackageManager_SetPackageSpecifier_UnknownPackageId](#apppackagemanager_setpackagespecifier_unknownpackageid)
+   - [AppPackageManager_SetPackageSpecifier_EmptyPackageSpecifier](#apppackagemanager_setpackagespecifier_emptypackagespecifier)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -995,6 +1012,312 @@ Verify that the getPackageState method handles invalid packageId with valid vers
 | # | Step Name | Step Description | Expected Result |
 | --- | --- | --- | --- |
 | 1 | GetPackageState InvalidPackageId ValidVersion | Invoke packageState on org.rdk.AppPackageManager with packageId: "invalid_package_id", version: "<PACKAGEMANAGER_APPLICATION_VERSION>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.packageState", "params": {"packageId": "invalid_package_id", "version": "<PACKAGEMANAGER_APPLICATION_VERSION>"}}' http://127.0.0.1:9998/jsonrpc` | API returns expected error message `ERROR_GENERAL` |
+
+---
+
+<a id="apppackagemanager_getstorageinformation_functionality"></a>
+### TestCase Name
+AppPackageManager_GetStorageInformation_Functionality
+
+### TestCase ID
+PM_41
+
+### TestCase Objective
+Verify getStorageInformation returns a result
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get storage information | Invoke getStorageInformation on org.rdk.AppPackageManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.getStorageInformation"}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned result is non-empty |
+
+---
+
+<a id="apppackagemanager_getpackagespecifierruntimes_functionality"></a>
+### TestCase Name
+AppPackageManager_GetPackageSpecifierRuntimes_Functionality
+
+### TestCase ID
+PM_42
+
+### TestCase Objective
+Verify getPackageSpecifierRuntimes returns a result
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get package specifier runtimes | Invoke getPackageSpecifierRuntimes on org.rdk.AppPackageManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.getPackageSpecifierRuntimes"}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned result is non-empty |
+
+---
+
+<a id="apppackagemanager_getconfigforinstalledpackage_validparameters"></a>
+### TestCase Name
+AppPackageManager_GetConfigForInstalledPackage_ValidParameters
+
+### TestCase ID
+PM_43
+
+### TestCase Objective
+Verify getConfigForInstalledPackage with configured package id and version
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get config for installed package | Invoke getConfigForInstalledPackage on org.rdk.AppPackageManager with packageId: "<PACKAGEMANAGER_APPLICATION_NAME>", version: "<PACKAGEMANAGER_APPLICATION_VERSION>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.getConfigForInstalledPackage", "params": {"packageId": "<PACKAGEMANAGER_APPLICATION_NAME>", "version": "<PACKAGEMANAGER_APPLICATION_VERSION>"}}' http://127.0.0.1:9998/jsonrpc` | Verify that the returned result is non-empty |
+
+---
+
+<a id="apppackagemanager_getconfigforinstalledpackage_emptypackageid"></a>
+### TestCase Name
+AppPackageManager_GetConfigForInstalledPackage_EmptyPackageId
+
+### TestCase ID
+PM_44
+
+### TestCase Objective
+Verify getConfigForInstalledPackage handles empty packageId
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get config for installed package | Invoke getConfigForInstalledPackage on org.rdk.AppPackageManager with packageId: "", version: "<PACKAGEMANAGER_APPLICATION_VERSION>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.getConfigForInstalledPackage", "params": {"packageId": "", "version": "<PACKAGEMANAGER_APPLICATION_VERSION>"}}' http://127.0.0.1:9998/jsonrpc` | API returns expected error message: `ERROR_GENERAL` |
+
+---
+
+<a id="apppackagemanager_getconfigforinstalledpackage_invalidpackageid"></a>
+### TestCase Name
+AppPackageManager_GetConfigForInstalledPackage_InvalidPackageId
+
+### TestCase ID
+PM_45
+
+### TestCase Objective
+Verify getConfigForInstalledPackage handles invalid packageId
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get config for installed package | Invoke getConfigForInstalledPackage on org.rdk.AppPackageManager with packageId: "invalid_package_id", version: "<PACKAGEMANAGER_APPLICATION_VERSION>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.getConfigForInstalledPackage", "params": {"packageId": "invalid_package_id", "version": "<PACKAGEMANAGER_APPLICATION_VERSION>"}}' http://127.0.0.1:9998/jsonrpc` | API returns expected error message: `ERROR_GENERAL` |
+
+---
+
+<a id="apppackagemanager_getconfigforinstalledpackage_emptyversion"></a>
+### TestCase Name
+AppPackageManager_GetConfigForInstalledPackage_EmptyVersion
+
+### TestCase ID
+PM_46
+
+### TestCase Objective
+Verify getConfigForInstalledPackage handles empty version
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get config for installed package | Invoke getConfigForInstalledPackage on org.rdk.AppPackageManager with packageId: "<PACKAGEMANAGER_APPLICATION_NAME>", version: ""<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.getConfigForInstalledPackage", "params": {"packageId": "<PACKAGEMANAGER_APPLICATION_NAME>", "version": ""}}' http://127.0.0.1:9998/jsonrpc` | API returns expected error message: `ERROR_GENERAL` |
+
+---
+
+<a id="apppackagemanager_getconfigforinstalledpackage_noparameters"></a>
+### TestCase Name
+AppPackageManager_GetConfigForInstalledPackage_NoParameters
+
+### TestCase ID
+PM_47
+
+### TestCase Objective
+Verify getConfigForInstalledPackage handles missing parameters
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get config for installed package | Invoke getConfigForInstalledPackage on org.rdk.AppPackageManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.getConfigForInstalledPackage"}' http://127.0.0.1:9998/jsonrpc` | API returns expected error message: `ERROR_GENERAL` |
+
+---
+
+<a id="apppackagemanager_getconfigforpackage_emptyfilelocator"></a>
+### TestCase Name
+AppPackageManager_GetConfigForPackage_EmptyFileLocator
+
+### TestCase ID
+PM_48
+
+### TestCase Objective
+Verify getConfigForPackage handles empty fileLocator
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get config for package | Invoke getConfigForPackage on org.rdk.AppPackageManager with fileLocator: ""<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.getConfigForPackage", "params": {"fileLocator": ""}}' http://127.0.0.1:9998/jsonrpc` | API returns expected error message: `ERROR_GENERAL` |
+
+---
+
+<a id="apppackagemanager_getconfigforpackage_invalidfilelocator"></a>
+### TestCase Name
+AppPackageManager_GetConfigForPackage_InvalidFileLocator
+
+### TestCase ID
+PM_49
+
+### TestCase Objective
+Verify getConfigForPackage handles invalid fileLocator
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get config for package | Invoke getConfigForPackage on org.rdk.AppPackageManager with fileLocator: "invalid_file_locator"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.getConfigForPackage", "params": {"fileLocator": "invalid_file_locator"}}' http://127.0.0.1:9998/jsonrpc` | API returns expected error message: `ERROR_GENERAL` |
+
+---
+
+<a id="apppackagemanager_getconfigforpackage_noparameters"></a>
+### TestCase Name
+AppPackageManager_GetConfigForPackage_NoParameters
+
+### TestCase ID
+PM_50
+
+### TestCase Objective
+Verify getConfigForPackage handles missing fileLocator
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get config for package | Invoke getConfigForPackage on org.rdk.AppPackageManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.getConfigForPackage"}' http://127.0.0.1:9998/jsonrpc` | API returns expected error message: `ERROR_GENERAL` |
+
+---
+
+<a id="apppackagemanager_getconfiglistforinstalledpackages_emptyfilter"></a>
+### TestCase Name
+AppPackageManager_GetConfigListForInstalledPackages_EmptyFilter
+
+### TestCase ID
+PM_51
+
+### TestCase Objective
+Verify getConfigListForInstalledPackages with an empty capability filter
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get config list for installed packages | Invoke getConfigListForInstalledPackages on org.rdk.AppPackageManager with filter: ""<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.getConfigListForInstalledPackages", "params": {"filter": ""}}' http://127.0.0.1:9998/jsonrpc` | API returns expected error response |
+
+---
+
+<a id="apppackagemanager_getconfiglistforinstalledpackages_noparameters"></a>
+### TestCase Name
+AppPackageManager_GetConfigListForInstalledPackages_NoParameters
+
+### TestCase ID
+PM_52
+
+### TestCase Objective
+Verify getConfigListForInstalledPackages handles missing filter
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get config list for installed packages | Invoke getConfigListForInstalledPackages on org.rdk.AppPackageManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.getConfigListForInstalledPackages"}' http://127.0.0.1:9998/jsonrpc` | API returns expected error message: `ERROR_GENERAL` |
+
+---
+
+<a id="apppackagemanager_getrunningapplicationsusingpackage_validparameters"></a>
+### TestCase Name
+AppPackageManager_GetRunningApplicationsUsingPackage_ValidParameters
+
+### TestCase ID
+PM_53
+
+### TestCase Objective
+Verify getRunningApplicationsUsingPackage with configured package id
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get running applications using package | Invoke getRunningApplicationsUsingPackage on org.rdk.AppPackageManager with packageId: "<PACKAGEMANAGER_APPLICATION_NAME>"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.getRunningApplicationsUsingPackage", "params": {"packageId": "<PACKAGEMANAGER_APPLICATION_NAME>"}}' http://127.0.0.1:9998/jsonrpc` | API returns expected error response |
+
+---
+
+<a id="apppackagemanager_getrunningapplicationsusingpackage_noparameters"></a>
+### TestCase Name
+AppPackageManager_GetRunningApplicationsUsingPackage_NoParameters
+
+### TestCase ID
+PM_54
+
+### TestCase Objective
+Verify getRunningApplicationsUsingPackage handles missing packageId
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get running applications using package | Invoke getRunningApplicationsUsingPackage on org.rdk.AppPackageManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.getRunningApplicationsUsingPackage"}' http://127.0.0.1:9998/jsonrpc` | API returns expected error message: `ERROR_GENERAL` |
+
+---
+
+<a id="apppackagemanager_setpackagespecifier_noparameters"></a>
+### TestCase Name
+AppPackageManager_SetPackageSpecifier_NoParameters
+
+### TestCase ID
+PM_55
+
+### TestCase Objective
+Verify setPackageSpecifier handles missing parameters
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set package specifier | Invoke setPackageSpecifier on org.rdk.AppPackageManager<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.setPackageSpecifier"}' http://127.0.0.1:9998/jsonrpc` | API returns expected error message: `ERROR_GENERAL` |
+
+---
+
+<a id="apppackagemanager_setpackagespecifier_unknownpackageid"></a>
+### TestCase Name
+AppPackageManager_SetPackageSpecifier_UnknownPackageId
+
+### TestCase ID
+PM_56
+
+### TestCase Objective
+Verify setPackageSpecifier rejects a package id that is not installed
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set package specifier | Invoke setPackageSpecifier on org.rdk.AppPackageManager with packageId: "invalid_package_id", packageSpecifier: "test_specifier"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.setPackageSpecifier", "params": {"packageId": "invalid_package_id", "packageSpecifier": "test_specifier"}}' http://127.0.0.1:9998/jsonrpc` | API returns expected error message: `ERROR_UNKNOWN_KEY` / `ERROR_NOT_SUPPORTED` / `ERROR_GENERAL` |
+
+---
+
+<a id="apppackagemanager_setpackagespecifier_emptypackagespecifier"></a>
+### TestCase Name
+AppPackageManager_SetPackageSpecifier_EmptyPackageSpecifier
+
+### TestCase ID
+PM_57
+
+### TestCase Objective
+Verify setPackageSpecifier handles empty packageSpecifier
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set package specifier | Invoke setPackageSpecifier on org.rdk.AppPackageManager with packageId: "<PACKAGEMANAGER_APPLICATION_NAME>", packageSpecifier: ""<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AppPackageManager.1.setPackageSpecifier", "params": {"packageId": "<PACKAGEMANAGER_APPLICATION_NAME>", "packageSpecifier": ""}}' http://127.0.0.1:9998/jsonrpc` | API returns expected error message: `ERROR_GENERAL` / `ERROR_NOT_SUPPORTED` / `ERROR_UNKNOWN_KEY` |
 
 ## Plugin Post-conditions
 

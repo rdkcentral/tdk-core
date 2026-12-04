@@ -54,6 +54,11 @@
 		<event pluginName="UserSettings" eventName="Event_On_PrivacyModeChanged"/>
 		<event pluginName="UserSettings" eventName="Event_On_PreferredAudioLanguagesChanged"/>
 		<event pluginName="UserSettings" eventName="Event_On_PresentationLanguageChanged"/>
+		<event pluginName="UserSettings" eventName="Event_On_PreferredCaptionsLanguagesChanged"/>
+		<event pluginName="UserSettings" eventName="Event_On_PreferredClosedCaptionServiceChanged"/>
+		<event pluginName="UserSettings" eventName="Event_On_ViewingRestrictionsChanged"/>
+		<event pluginName="UserSettings" eventName="Event_On_ViewingRestrictionsWindowChanged"/>
+		<event pluginName="UserSettings" eventName="Event_On_VoiceGuidanceRateChanged"/>
       	  </prerequisite>
   	</pluginPreRequisite>
 
@@ -1189,13 +1194,302 @@
                         <expectedValues useDefault="true"/>
                 </resultGeneration>
                 </testStep>
-                <testStep testStepId="2" name="Set_HighContrast_Specialchars" method="UserSettings_Negative_setHighContrast">
+                <testStep testStepId="2" name="Set_HighContrast_Baseline_False" method="UserSettings_setHighContrast">
+                <params>
+                        <param tag="enabled" value="false"/>
+                </params>
+                </testStep>
+                <testStep testStepId="3" name="Set_HighContrast_Specialchars" method="UserSettings_Negative_setHighContrast">
                 <params>
                         <param tag="enabled" value="@#$%^*()"/>
                 </params>
                 </testStep>
-                <testStep testStepId="3" name="Get_HighContrast" method="UserSettings_getHighContrast">
+                <testStep testStepId="4" name="Get_HighContrast" method="UserSettings_getHighContrast">
                         <resultGeneration useMethodTag="usersettings_get_status" expectedValues="false" arguments="enabled,negative"/>
                 </testStep>
         </testCase>
+
+	<!-- Test case 59 -->
+	<testCase testCaseId="US_59" testCaseName="UserSettings_GetMigrationState_Valid_Key" desc="Verify getMigrationState returns a boolean requiresMigration for a documented key">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Get_MigrationState" method="UserSettings_getMigrationState">
+			<params>
+				<param tag="key" value="PRIVACY_MODE"/>
+			</params>
+			<resultGeneration useMethodTag="usersettings_migration_state_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 60 -->
+	<testCase testCaseId="US_60" testCaseName="UserSettings_GetMigrationStates" desc="Verify getMigrationStates returns the migration state of all keys">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Get_MigrationStates" method="UserSettings_getMigrationStates">
+			<resultGeneration useMethodTag="usersettings_success_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 61 -->
+	<testCase testCaseId="US_61" testCaseName="UserSettings_GetPreferredCaptionsLanguages" desc="Verify getPreferredCaptionsLanguages returns successfully">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Get_PreferredCaptionsLanguages" method="UserSettings_getPreferredCaptionsLanguages">
+			<resultGeneration useMethodTag="usersettings_success_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 62 -->
+	<testCase testCaseId="US_62" testCaseName="UserSettings_GetPreferredClosedCaptionService" desc="Verify getPreferredClosedCaptionService returns successfully">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Get_PreferredClosedCaptionService" method="UserSettings_getPreferredClosedCaptionService">
+			<resultGeneration useMethodTag="usersettings_success_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 63 -->
+	<testCase testCaseId="US_63" testCaseName="UserSettings_GetViewingRestrictions" desc="Verify getViewingRestrictions returns successfully">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Get_ViewingRestrictions" method="UserSettings_getViewingRestrictions">
+			<resultGeneration useMethodTag="usersettings_success_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 64 -->
+	<testCase testCaseId="US_64" testCaseName="UserSettings_GetViewingRestrictionsWindow" desc="Verify getViewingRestrictionsWindow returns successfully">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Get_ViewingRestrictionsWindow" method="UserSettings_getViewingRestrictionsWindow">
+			<resultGeneration useMethodTag="usersettings_success_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 65 -->
+	<testCase testCaseId="US_65" testCaseName="UserSettings_GetVoiceGuidanceRate" desc="Verify getVoiceGuidanceRate returns successfully">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Get_VoiceGuidanceRate" method="UserSettings_getVoiceGuidanceRate">
+			<resultGeneration useMethodTag="usersettings_success_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 66 -->
+	<testCase testCaseId="US_66" testCaseName="UserSettings_GetMigrationState_Invalid_Key" desc="Verify getMigrationState with an unrecognized key is rejected">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Get_MigrationState_Invalid" method="UserSettings_getMigrationState">
+			<params>
+				<param tag="key" value="INVALID_KEY"/>
+			</params>
+			<resultGeneration useMethodTag="usersettings_negative_scenario_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 67 -->
+	<testCase testCaseId="US_67" testCaseName="UserSettings_GetMigrationState_Empty_Key" desc="Verify getMigrationState with an empty key is rejected">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Get_MigrationState_Empty" method="UserSettings_getMigrationState">
+			<params>
+				<param tag="key" value=""/>
+			</params>
+			<resultGeneration useMethodTag="usersettings_negative_scenario_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 68 -->
+	<testCase testCaseId="US_68" testCaseName="UserSettings_GetMigrationState_Numeric_Key" desc="Verify getMigrationState with a numeric key is rejected">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Get_MigrationState_Numeric" method="UserSettings_getMigrationState">
+			<params>
+				<param tag="key" value="123"/>
+			</params>
+			<resultGeneration useMethodTag="usersettings_negative_scenario_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 69 -->
+	<testCase testCaseId="US_69" testCaseName="UserSettings_GetMigrationState_Specialchars_Key" desc="Verify getMigrationState with special characters in key is rejected">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Get_MigrationState_Specialchars" method="UserSettings_getMigrationState">
+			<params>
+				<param tag="key" value="()^*!"/>
+			</params>
+			<resultGeneration useMethodTag="usersettings_negative_scenario_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 70 -->
+	<testCase testCaseId="US_70" testCaseName="UserSettings_GetMigrationState_Without_Params" desc="Verify getMigrationState without the key parameter is rejected">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Get_MigrationState_Without_Params" method="UserSettings_getMigrationState">
+			<resultGeneration useMethodTag="usersettings_negative_scenario_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 71 -->
+	<testCase testCaseId="US_71" testCaseName="UserSettings_SetVoiceGuidanceRate_Above_Max" desc="Verify setVoiceGuidanceRate above the supported maximum is rejected (ERROR_INVALID_PARAMETER)">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Set_VoiceGuidanceRate_Above_Max" method="UserSettings_setVoiceGuidanceRate">
+			<params>
+				<param tag="rate" value="1000.0"/>
+			</params>
+			<resultGeneration useMethodTag="usersettings_negative_scenario_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 72 -->
+	<testCase testCaseId="US_72" testCaseName="UserSettings_SetVoiceGuidanceRate_Below_Min" desc="Verify setVoiceGuidanceRate below the supported minimum is rejected (ERROR_INVALID_PARAMETER)">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Set_VoiceGuidanceRate_Below_Min" method="UserSettings_setVoiceGuidanceRate">
+			<params>
+				<param tag="rate" value="-1000.0"/>
+			</params>
+			<resultGeneration useMethodTag="usersettings_negative_scenario_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 73 -->
+	<testCase testCaseId="US_73" testCaseName="UserSettings_SetVoiceGuidanceRate_Without_Params" desc="Verify setVoiceGuidanceRate without the rate parameter is rejected">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Set_VoiceGuidanceRate_Without_Params" method="UserSettings_setVoiceGuidanceRate">
+			<resultGeneration useMethodTag="usersettings_negative_scenario_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 74 -->
+	<testCase testCaseId="US_74" testCaseName="UserSettings_SetPreferredCaptionsLanguages_Without_Params" desc="Verify setPreferredCaptionsLanguages without preferredLanguages is rejected">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Set_PreferredCaptionsLanguages_Without_Params" method="UserSettings_setPreferredCaptionsLanguages">
+			<resultGeneration useMethodTag="usersettings_negative_scenario_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 75 -->
+	<testCase testCaseId="US_75" testCaseName="UserSettings_SetPreferredClosedCaptionService_Without_Params" desc="Verify setPreferredClosedCaptionService without service is rejected">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Set_PreferredClosedCaptionService_Without_Params" method="UserSettings_setPreferredClosedCaptionService">
+			<resultGeneration useMethodTag="usersettings_negative_scenario_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 76 -->
+	<testCase testCaseId="US_76" testCaseName="UserSettings_SetViewingRestrictions_Without_Params" desc="Verify setViewingRestrictions without viewingRestrictions is rejected">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Set_ViewingRestrictions_Without_Params" method="UserSettings_setViewingRestrictions">
+			<resultGeneration useMethodTag="usersettings_negative_scenario_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 77 -->
+	<testCase testCaseId="US_77" testCaseName="UserSettings_SetViewingRestrictionsWindow_Without_Params" desc="Verify setViewingRestrictionsWindow without viewingRestrictionsWindow is rejected">
+		<testCaseInfo testCaseType="direct"/>
+		<testStep testStepId="1" name="Set_ViewingRestrictionsWindow_Without_Params" method="UserSettings_setViewingRestrictionsWindow">
+			<resultGeneration useMethodTag="usersettings_negative_scenario_validation"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 78 -->
+	<testCase testCaseId="US_78" testCaseName="UserSettings_PreferredCaptionsLanguages_Set_And_Get_With_Event" desc="Set preferredLanguages, verify getter and onPreferredCaptionsLanguagesChanged event, then revert">
+		<testCaseInfo testCaseType="setandget" revert="true"/>
+		<testStep testStepId="1" name="Get_PreferredCaptionsLanguages" method="UserSettings_getPreferredCaptionsLanguages" saveResult="true" revertGet="yes">
+			<resultGeneration useMethodTag="usersettings_success_validation"/>
+		</testStep>
+		<testStep testStepId="2" name="Set_PreferredCaptionsLanguages" method="UserSettings_setPreferredCaptionsLanguages" revertSet="yes">
+			<params>
+				<param tag="preferredLanguages" value="eng" revertParam="yes"/>
+			</params>
+		</testStep>
+		<testStep testStepId="3" name="Check_On_PreferredCaptionsLanguagesChanged_Event" event="Event_On_PreferredCaptionsLanguagesChanged" action="eventListener" delay="3">
+			<resultGeneration useMethodTag="usersettings_check_state_change_event" arguments="preferredLanguages" expectedValues="eng"/>
+		</testStep>
+		<testStep testStepId="4" name="Get_PreferredCaptionsLanguages" method="UserSettings_getPreferredCaptionsLanguages" revertFlag="yes">
+			<resultGeneration useMethodTag="usersettings_get_status" arguments="preferredLanguages" expectedValues="eng"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 79 -->
+	<testCase testCaseId="US_79" testCaseName="UserSettings_PreferredClosedCaptionService_Set_And_Get_With_Event" desc="Set service, verify getter and onPreferredClosedCaptionServiceChanged event, then revert">
+		<testCaseInfo testCaseType="setandget" revert="true"/>
+		<testStep testStepId="1" name="Get_PreferredClosedCaptionService" method="UserSettings_getPreferredClosedCaptionService" saveResult="true" revertGet="yes">
+			<resultGeneration useMethodTag="usersettings_success_validation"/>
+		</testStep>
+		<testStep testStepId="2" name="Set_PreferredClosedCaptionService" method="UserSettings_setPreferredClosedCaptionService" revertSet="yes">
+			<params>
+				<param tag="service" value="CC3" revertParam="yes"/>
+			</params>
+		</testStep>
+		<testStep testStepId="3" name="Check_On_PreferredClosedCaptionServiceChanged_Event" event="Event_On_PreferredClosedCaptionServiceChanged" action="eventListener" delay="3">
+			<resultGeneration useMethodTag="usersettings_check_state_change_event" arguments="service" expectedValues="CC3"/>
+		</testStep>
+		<testStep testStepId="4" name="Get_PreferredClosedCaptionService" method="UserSettings_getPreferredClosedCaptionService" revertFlag="yes">
+			<resultGeneration useMethodTag="usersettings_get_status" arguments="service" expectedValues="CC3"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 80 -->
+	<testCase testCaseId="US_80" testCaseName="UserSettings_ViewingRestrictionsWindow_Set_And_Get_With_Event" desc="Set viewingRestrictionsWindow, verify getter and onViewingRestrictionsWindowChanged event, then revert">
+		<testCaseInfo testCaseType="setandget" revert="true"/>
+		<testStep testStepId="1" name="Get_ViewingRestrictionsWindow" method="UserSettings_getViewingRestrictionsWindow" saveResult="true" revertGet="yes">
+			<resultGeneration useMethodTag="usersettings_success_validation"/>
+		</testStep>
+		<testStep testStepId="2" name="Set_ViewingRestrictionsWindow" method="UserSettings_setViewingRestrictionsWindow" revertSet="yes">
+			<params>
+				<param tag="viewingRestrictionsWindow" value="ALWAYS" revertParam="yes"/>
+			</params>
+		</testStep>
+		<testStep testStepId="3" name="Check_On_ViewingRestrictionsWindowChanged_Event" event="Event_On_ViewingRestrictionsWindowChanged" action="eventListener" delay="3">
+			<resultGeneration useMethodTag="usersettings_check_state_change_event" arguments="viewingRestrictionsWindow" expectedValues="ALWAYS"/>
+		</testStep>
+		<testStep testStepId="4" name="Get_ViewingRestrictionsWindow" method="UserSettings_getViewingRestrictionsWindow" revertFlag="yes">
+			<resultGeneration useMethodTag="usersettings_get_status" arguments="viewingRestrictionsWindow" expectedValues="ALWAYS"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 81 -->
+	<testCase testCaseId="US_81" testCaseName="UserSettings_VoiceGuidanceRate_Set_And_Get_With_Event" desc="Set rate, verify getter and onVoiceGuidanceRateChanged event, then revert">
+		<testCaseInfo testCaseType="setandget" revert="true"/>
+		<testStep testStepId="1" name="Get_VoiceGuidanceRate" method="UserSettings_getVoiceGuidanceRate" saveResult="true" revertGet="yes">
+			<resultGeneration useMethodTag="usersettings_success_validation"/>
+		</testStep>
+		<testStep testStepId="2" name="Set_VoiceGuidanceRate" method="UserSettings_setVoiceGuidanceRate" revertSet="yes">
+			<params>
+				<param tag="rate" value="1.0" revertParam="yes"/>
+			</params>
+		</testStep>
+		<testStep testStepId="3" name="Check_On_VoiceGuidanceRateChanged_Event" event="Event_On_VoiceGuidanceRateChanged" action="eventListener" delay="3">
+			<resultGeneration useMethodTag="usersettings_check_rate_change_event" expectedValues="1.0"/>
+		</testStep>
+		<testStep testStepId="4" name="Get_VoiceGuidanceRate" method="UserSettings_getVoiceGuidanceRate" revertFlag="yes">
+			<resultGeneration useMethodTag="usersettings_get_rate_status" expectedValues="1.0"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 82 -->
+	<testCase testCaseId="US_82" testCaseName="UserSettings_ViewingRestrictions_Set_And_Get" desc="Set viewingRestrictions JSON string, verify getter succeeds, then revert. Event onViewingRestrictionsChanged is manual-only (object payload)">
+		<testCaseInfo testCaseType="setandget" revert="true"/>
+		<testStep testStepId="1" name="Get_ViewingRestrictions" method="UserSettings_getViewingRestrictions" saveResult="true" revertGet="yes">
+			<resultGeneration useMethodTag="usersettings_success_validation"/>
+		</testStep>
+		<testStep testStepId="2" name="Set_ViewingRestrictions" method="UserSettings_setViewingRestrictions" revertSet="yes">
+			<params>
+				<param tag="viewingRestrictions" value="MPAA" revertParam="yes"/>
+			</params>
+		</testStep>
+		<testStep testStepId="3" name="Get_ViewingRestrictions" method="UserSettings_getViewingRestrictions" revertFlag="yes">
+			<resultGeneration useMethodTag="usersettings_get_status" expectedValues="MPAA" arguments="viewingRestrictions"/>
+		</testStep>
+	</testCase>
+
+	<!-- Test case 83 -->
+	<testCase testCaseId="US_83" testCaseName="UserSettings_ViewingRestrictions_Set_And_Get_With_Event" desc="Set viewingRestrictions, verify getter and onViewingRestrictionsChanged event, then revert">
+		<testCaseInfo testCaseType="setandget" revert="true"/>
+		<testStep testStepId="1" name="Get_ViewingRestrictions" method="UserSettings_getViewingRestrictions" saveResult="true" revertGet="yes">
+			<resultGeneration useMethodTag="usersettings_success_validation"/>
+		</testStep>
+		<testStep testStepId="2" name="Set_ViewingRestrictions" method="UserSettings_setViewingRestrictions" revertSet="yes">
+			<params>
+				<param tag="viewingRestrictions" value="MPAA" revertParam="yes"/>
+			</params>
+		</testStep>
+		<testStep testStepId="3" name="Check_On_ViewingRestrictionsChanged_Event" event="Event_On_ViewingRestrictionsChanged" action="eventListener" delay="3">
+			<resultGeneration useMethodTag="usersettings_check_viewingrestrictions_event" expectedValues="MPAA"/>
+		</testStep>
+		<testStep testStepId="4" name="Get_ViewingRestrictions" method="UserSettings_getViewingRestrictions" revertFlag="yes">
+			<resultGeneration useMethodTag="usersettings_get_status" expectedValues="MPAA" arguments="viewingRestrictions"/>
+		</testStep>
+	</testCase>
 </testPlugin>

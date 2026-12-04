@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ If not stated otherwise in this file or this component's Licenses.txt file the
+ following copyright and licenses apply:
+ Copyright 2026 RDK Management
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+ http://www.apache.org/licenses/LICENSE-2.0
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+
+<testPlugin pluginName="SystemMode" pluginVersion="1">
+    <pluginPreRequisite>
+        <prerequisite requisiteId="1" requisiteName="Activate_Plugins">
+            <testStep testStepId="1" name="Check_PluginActive_Status" method="Get_Plugin_Status" saveResult="true" pluginName="Controller">
+                <params>
+                    <param tag="plugin" value="org.rdk.SystemMode" indexOnly="true" />
+                </params>
+                <resultGeneration useMethodTag="controller_get_plugin_state" arguments="check_status,org.rdk.SystemMode" />
+            </testStep>
+            <testStep testStepId="2" name="Activate_Plugin" method="Activate_Plugin" pluginName="Controller">
+                <conditionalExecution enable="true" Id="1" useMethodTag="controller_get_plugin_state" arguments="isDeactivated,org.rdk.SystemMode" />
+                <params>
+                    <param tag="callsign" value="org.rdk.SystemMode" />
+                </params>
+            </testStep>
+            <testStep testStepId="3" name="Check_PluginActive_Status" method="Get_Plugin_Status" pluginName="Controller">
+                <conditionalExecution enable="true" Id="1" useMethodTag="controller_get_plugin_state" arguments="isDeactivated,org.rdk.SystemMode" />
+                <params>
+                    <param tag="plugin" value="org.rdk.SystemMode" indexOnly="true" />
+                </params>
+                <resultGeneration useMethodTag="controller_get_plugin_state" arguments="check_status,org.rdk.SystemMode" />
+            </testStep>
+        </prerequisite>
+    </pluginPreRequisite>
+
+    <!-- SystemMode L1 Testcases -->
+
+    <!-- Test case 01 -->
+    <testCase testCaseId="SYSMODE_01" testCaseName="SystemMode_Get_State_Valid_Params" desc="getState with systemMode device_optimize returns video or game">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_State" method="Get_State">
+            <params>
+                <param tag="systemMode" value="device_optimize" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_get_state_validation" expectedValues="video,game" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 02 -->
+    <testCase testCaseId="SYSMODE_02" testCaseName="SystemMode_Request_State_Valid_Params" desc="requestState with device_optimize and state video succeeds">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Request_State" method="Request_State">
+            <params>
+                <param tag="systemMode" value="device_optimize" />
+                <param tag="state" value="video" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 03 -->
+    <testCase testCaseId="SYSMODE_03" testCaseName="SystemMode_Client_Activated_Valid_Params" desc="clientActivated with documented callsign and systemMode succeeds">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Client_Activated" method="Client_Activated">
+            <params>
+                <param tag="callsign" value="com.example.client" />
+                <param tag="systemMode" value="device_optimize" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 04 -->
+    <testCase testCaseId="SYSMODE_04" testCaseName="SystemMode_Client_Deactivated_Valid_Params" desc="clientDeactivated with documented callsign and systemMode succeeds">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Client_Deactivated" method="Client_Deactivated">
+            <params>
+                <param tag="callsign" value="com.example.client" />
+                <param tag="systemMode" value="device_optimize" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_success_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 05 -->
+    <testCase testCaseId="SYSMODE_05" testCaseName="SystemMode_Get_State_Invalid_SystemMode" desc="getState with an unrecognised systemMode returns an error">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_State_Invalid" method="Get_State">
+            <params>
+                <param tag="systemMode" value="INVALID_MODE" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 06 -->
+    <testCase testCaseId="SYSMODE_06" testCaseName="SystemMode_Get_State_Empty_SystemMode" desc="getState with empty systemMode returns an error">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_State_Empty" method="Get_State">
+            <params>
+                <param tag="systemMode" value="" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 07 -->
+    <testCase testCaseId="SYSMODE_07" testCaseName="SystemMode_Get_State_Numeric_SystemMode" desc="getState with numeric systemMode returns an error">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_State_Numeric" method="Get_State">
+            <params>
+                <param tag="systemMode" value="123" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 08 -->
+    <testCase testCaseId="SYSMODE_08" testCaseName="SystemMode_Get_State_Special_Chars_SystemMode" desc="getState with special characters in systemMode returns an error">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_State_Special_Chars" method="Get_State">
+            <params>
+                <param tag="systemMode" value="()^*!" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 09 -->
+    <testCase testCaseId="SYSMODE_09" testCaseName="SystemMode_Request_State_Invalid_State" desc="requestState with an unrecognised state returns an error">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Request_State_Invalid_State" method="Request_State">
+            <params>
+                <param tag="systemMode" value="device_optimize" />
+                <param tag="state" value="INVALID_STATE" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 10 -->
+    <testCase testCaseId="SYSMODE_10" testCaseName="SystemMode_Request_State_Empty_State" desc="requestState with empty state returns an error">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Request_State_Empty_State" method="Request_State">
+            <params>
+                <param tag="systemMode" value="device_optimize" />
+                <param tag="state" value="" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 11 -->
+    <testCase testCaseId="SYSMODE_11" testCaseName="SystemMode_Request_State_Numeric_State" desc="requestState with numeric state returns an error">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Request_State_Numeric_State" method="Request_State">
+            <params>
+                <param tag="systemMode" value="device_optimize" />
+                <param tag="state" value="123" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 12 -->
+    <testCase testCaseId="SYSMODE_12" testCaseName="SystemMode_Request_State_Special_Chars_State" desc="requestState with special characters in state returns an error">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Request_State_Special_Chars_State" method="Request_State">
+            <params>
+                <param tag="systemMode" value="device_optimize" />
+                <param tag="state" value="()^*!" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <!-- Test case 13 -->
+    <testCase testCaseId="SYSMODE_13" testCaseName="SystemMode_Request_State_Invalid_SystemMode" desc="requestState with an unrecognised systemMode returns an error">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Request_State_Invalid_SystemMode" method="Request_State">
+            <params>
+                <param tag="systemMode" value="INVALID_MODE" />
+                <param tag="state" value="video" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <!-- SystemMode L2 Testcases -->
+
+    <!-- TestCase L2_01 -->
+    <testCase testCaseId="SYSMODE_L2_01" testCaseName="SystemMode_Request_State_Game_And_Get" desc="Request game state, verify with getState, then restore the original state">
+        <testCaseInfo testCaseType="setandget" revert="true" />
+        <testStep testStepId="1" name="Get_State" method="Get_State" saveResult="true" revertGet="yes">
+            <params>
+                <param tag="systemMode" value="device_optimize" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_get_state_validation" expectedValues="video,game" />
+        </testStep>
+        <testStep testStepId="2" name="Request_State" method="Request_State" revertSet="yes">
+            <params>
+                <param tag="systemMode" value="device_optimize" />
+                <param tag="state" value="game" revertParam="yes" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_success_validation" />
+        </testStep>
+        <testStep testStepId="3" name="Get_State" method="Get_State" revertFlag="yes" delay="3">
+            <params>
+                <param tag="systemMode" value="device_optimize" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_get_state_validation" expectedValues="game" />
+        </testStep>
+    </testCase>
+
+    <!-- TestCase L2_02 -->
+    <testCase testCaseId="SYSMODE_L2_02" testCaseName="SystemMode_Request_State_Video_And_Get" desc="Request video state and verify with getState">
+        <testCaseInfo testCaseType="setandget" revert="true" />
+        <testStep testStepId="1" name="Get_State" method="Get_State" saveResult="true" revertGet="yes">
+            <params>
+                <param tag="systemMode" value="device_optimize" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_get_state_validation" expectedValues="video,game" />
+        </testStep>
+        <testStep testStepId="2" name="Request_State" method="Request_State" revertSet="yes">
+            <params>
+                <param tag="systemMode" value="device_optimize" />
+                <param tag="state" value="video" revertParam="yes" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_success_validation" />
+        </testStep>
+        <testStep testStepId="3" name="Get_State" method="Get_State" revertFlag="yes" delay="3">
+            <params>
+                <param tag="systemMode" value="device_optimize" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_get_state_validation" expectedValues="video" />
+        </testStep>
+    </testCase>
+
+    <!-- TestCase L2_03 -->
+    <testCase testCaseId="SYSMODE_L2_03" testCaseName="SystemMode_Client_Activate_Deactivate_Lifecycle" desc="Activate then deactivate a client for device_optimize">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Client_Activated" method="Client_Activated">
+            <params>
+                <param tag="callsign" value="com.example.client" />
+                <param tag="systemMode" value="device_optimize" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_success_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Client_Deactivated" method="Client_Deactivated">
+            <params>
+                <param tag="callsign" value="com.example.client" />
+                <param tag="systemMode" value="device_optimize" />
+            </params>
+            <resultGeneration useMethodTag="systemmode_success_validation" />
+        </testStep>
+    </testCase>
+</testPlugin>

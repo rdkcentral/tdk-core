@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ If not stated otherwise in this file or this component's Licenses.txt file the
+ following copyright and licenses apply:
+ Copyright 2026 RDK Management
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+ http://www.apache.org/licenses/LICENSE-2.0
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+<testPlugin pluginName="SharedStorage" pluginVersion="1">
+    <pluginPreRequisite>
+        <prerequisite requisiteId="1" requisiteName="Activate_SharedStorage_Plugin">
+            <testStep testStepId="1" name="Check_PluginActive_Status" method="Get_Plugin_Status" saveResult="true" pluginName="Controller">
+                <params>
+                    <param tag="plugin" value="org.rdk.SharedStorage" indexOnly="true" />
+                </params>
+                <resultGeneration useMethodTag="controller_get_plugin_state" arguments="check_status,org.rdk.SharedStorage" />
+            </testStep>
+            <testStep testStepId="2" name="Activate_Plugin" method="Activate_Plugin" pluginName="Controller">
+                <conditionalExecution enable="true" Id="1" useMethodTag="controller_get_plugin_state" arguments="isDeactivated,org.rdk.SharedStorage" />
+                <params>
+                    <param tag="callsign" value="org.rdk.SharedStorage" />
+                </params>
+            </testStep>
+            <testStep testStepId="3" name="Check_PluginActive_Status" method="Get_Plugin_Status" pluginName="Controller">
+                <conditionalExecution enable="true" Id="1" useMethodTag="controller_get_plugin_state" arguments="isDeactivated,org.rdk.SharedStorage" />
+                <params>
+                    <param tag="plugin" value="org.rdk.SharedStorage" indexOnly="true" />
+                </params>
+                <resultGeneration useMethodTag="controller_get_plugin_state" arguments="check_status,org.rdk.SharedStorage" expectedValues="activated" />
+            </testStep>
+        </prerequisite>
+        <prerequisite requisiteId="2" requisiteName="Register_And_Listen_Events" type="eventRegister" trace="false">
+            <event pluginName="SharedStorage" eventName="Event_On_Shared_Value_Changed" />
+            <event pluginName="Controller" eventName="Event_Controller_State_Changed" />
+        </prerequisite>
+    </pluginPreRequisite>
+
+    <!-- SharedStorage L1 Testcases -->
+    <testCase testCaseId="SHST_01" testCaseName="SharedStorage_Set_Value_Valid_Params" desc="Sets a value with documented parameters">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Value" method="Set_Value">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_1" />
+                <param tag="key" value="Key_1" />
+                <param tag="value" value="Value_1" />
+                <param tag="ttl" value="3580" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Delete_Namespace" method="Delete_Namespace">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_02" testCaseName="SharedStorage_Get_Value_Valid_Params" desc="Gets a stored value">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Value" method="Set_Value">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_1" />
+                <param tag="key" value="Key_2" />
+                <param tag="value" value="Value_2" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Get_Value" method="Get_Value">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_1" />
+                <param tag="key" value="Key_2" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_check_value" expectedValues="Value_2" />
+        </testStep>
+        <testStep testStepId="3" name="Delete_Namespace" method="Delete_Namespace">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_03" testCaseName="SharedStorage_Delete_Key_Valid_Params" desc="Deletes a stored key and verifies removal">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Value" method="Set_Value">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_2" />
+                <param tag="key" value="Key_3" />
+                <param tag="value" value="Value_3" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Delete_Key" method="Delete_Key">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_2" />
+                <param tag="key" value="Key_3" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+        <testStep testStepId="3" name="Get_Keys" method="Get_Keys">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_2" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_check_list" arguments="keys,check_not_exists" expectedValues="Key_3" />
+        </testStep>
+        <testStep testStepId="4" name="Delete_Namespace" method="Delete_Namespace">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_2" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_04" testCaseName="SharedStorage_Delete_Namespace_Valid_Params" desc="Deletes a namespace and verifies removal">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Value" method="Set_Value">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_3" />
+                <param tag="key" value="Key_1" />
+                <param tag="value" value="Value_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Get_Namespaces" method="Get_Namespaces">
+            <params>
+                <param tag="scope" value="device" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_check_list" arguments="namespaces,check_if_exists" expectedValues="Namespace_3" />
+        </testStep>
+        <testStep testStepId="3" name="Delete_Namespace" method="Delete_Namespace">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_3" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+        <testStep testStepId="4" name="Get_Namespaces" method="Get_Namespaces">
+            <params>
+                <param tag="scope" value="device" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_check_list" arguments="namespaces,check_not_exists" expectedValues="Namespace_3" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_05" testCaseName="SharedStorage_Flush_Cache" desc="Flushes the shared storage cache">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Flush_Cache" method="Flush_Cache">
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_06" testCaseName="SharedStorage_Get_Keys_Valid_Params" desc="Gets keys of a namespace">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Value" method="Set_Value">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_4" />
+                <param tag="key" value="Key_1" />
+                <param tag="value" value="Value_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Get_Keys" method="Get_Keys">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_4" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_check_list" arguments="keys,check_if_exists" expectedValues="Key_1" />
+        </testStep>
+        <testStep testStepId="3" name="Delete_Namespace" method="Delete_Namespace">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_4" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_07" testCaseName="SharedStorage_Get_Namespaces_Scope_Loop" desc="Gets namespaces for each documented scope">
+        <testCaseInfo testCaseType="loop" />
+        <testStep testStepId="1" name="Get_Namespaces_Loop" testStepType="loop">
+            <subtestStep subtestStepId="1" name="Get_Namespaces" method="Get_Namespaces">
+                <params>
+                    <param tag="scope" value="device,account" iteration="true" />
+                </params>
+                <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+            </subtestStep>
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_08" testCaseName="SharedStorage_Get_Storage_Sizes_Valid_Params" desc="Gets the storage sizes for the device scope">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Storage_Sizes" method="Get_Storage_Sizes">
+            <params>
+                <param tag="scope" value="device" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_get_storage_sizes" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_09" testCaseName="SharedStorage_Get_Namespace_Storage_Limit_Valid_Params" desc="Gets the storage limit of a namespace">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Value" method="Set_Value">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_5" />
+                <param tag="key" value="Key_1" />
+                <param tag="value" value="Value_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Get_Namespace_Storage_Limit" method="Get_Namespace_Storage_Limit">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_5" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_get_storage_limit" />
+        </testStep>
+        <testStep testStepId="3" name="Delete_Namespace" method="Delete_Namespace">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_5" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_10" testCaseName="SharedStorage_Set_Namespace_Storage_Limit_Valid_Params" desc="Sets the storage limit of a namespace">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Namespace_Storage_Limit" method="Set_Namespace_Storage_Limit">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_6" />
+                <param tag="storageLimit" value="1024" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Delete_Namespace" method="Delete_Namespace">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_6" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- Negative testcases -->
+    <testCase testCaseId="SHST_11" testCaseName="SharedStorage_Set_Value_Invalid_Scope" desc="setValue with an unrecognised scope">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Value" method="Set_Value">
+            <params>
+                <param tag="scope" value="INVALID_SCOPE" />
+                <param tag="namespace" value="Namespace_1" />
+                <param tag="key" value="Key_1" />
+                <param tag="value" value="Value_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_12" testCaseName="SharedStorage_Set_Value_Empty_Scope" desc="setValue with an empty scope">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Value" method="Set_Value">
+            <params>
+                <param tag="scope" value="" />
+                <param tag="namespace" value="Namespace_1" />
+                <param tag="key" value="Key_1" />
+                <param tag="value" value="Value_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_13" testCaseName="SharedStorage_Set_Value_Without_Scope" desc="setValue without the scope parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Value" method="Set_Value">
+            <params>
+                <param tag="namespace" value="Namespace_1" />
+                <param tag="key" value="Key_1" />
+                <param tag="value" value="Value_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_14" testCaseName="SharedStorage_Set_Value_Empty_Namespace" desc="setValue with an empty namespace">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Value" method="Set_Value">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="" />
+                <param tag="key" value="Key_1" />
+                <param tag="value" value="Value_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_15" testCaseName="SharedStorage_Set_Value_Empty_Key" desc="setValue with an empty key">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Value" method="Set_Value">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_1" />
+                <param tag="key" value="" />
+                <param tag="value" value="Value_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_16" testCaseName="SharedStorage_Set_Value_Without_Key" desc="setValue without the key parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Value" method="Set_Value">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_1" />
+                <param tag="value" value="Value_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_17" testCaseName="SharedStorage_Set_Value_Without_Value" desc="setValue without the value parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Value" method="Set_Value">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_1" />
+                <param tag="key" value="Key_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_18" testCaseName="SharedStorage_Get_Value_Invalid_Scope" desc="getValue with an unrecognised scope">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Value" method="Get_Value">
+            <params>
+                <param tag="scope" value="INVALID_SCOPE" />
+                <param tag="namespace" value="Namespace_1" />
+                <param tag="key" value="Key_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_19" testCaseName="SharedStorage_Get_Value_Numeric_Scope" desc="getValue with a numeric scope">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Value" method="Numeric_Scope_Get_Value">
+            <params>
+                <param tag="scope" value="123" />
+                <param tag="namespace" value="Namespace_1" />
+                <param tag="key" value="Key_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_20" testCaseName="SharedStorage_Get_Value_Without_Key" desc="getValue without the key parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Value" method="Get_Value">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_21" testCaseName="SharedStorage_Get_Value_Nonexistent_Key" desc="getValue for a key that does not exist">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Value" method="Get_Value">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_Missing" />
+                <param tag="key" value="Key_Missing" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_22" testCaseName="SharedStorage_Delete_Key_Invalid_Scope" desc="deleteKey with an unrecognised scope">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Delete_Key" method="Delete_Key">
+            <params>
+                <param tag="scope" value="INVALID_SCOPE" />
+                <param tag="namespace" value="Namespace_1" />
+                <param tag="key" value="Key_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_23" testCaseName="SharedStorage_Delete_Key_Without_Key" desc="deleteKey without the key parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Delete_Key" method="Delete_Key">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_24" testCaseName="SharedStorage_Delete_Namespace_Invalid_Scope" desc="deleteNamespace with an unrecognised scope">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Delete_Namespace" method="Delete_Namespace">
+            <params>
+                <param tag="scope" value="INVALID_SCOPE" />
+                <param tag="namespace" value="Namespace_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_25" testCaseName="SharedStorage_Delete_Namespace_Without_Namespace" desc="deleteNamespace without the namespace parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Delete_Namespace" method="Delete_Namespace">
+            <params>
+                <param tag="scope" value="device" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_26" testCaseName="SharedStorage_Get_Keys_Invalid_Scope" desc="getKeys with an unrecognised scope">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Keys" method="Get_Keys">
+            <params>
+                <param tag="scope" value="INVALID_SCOPE" />
+                <param tag="namespace" value="Namespace_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_27" testCaseName="SharedStorage_Get_Keys_Without_Namespace" desc="getKeys without the namespace parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Keys" method="Get_Keys">
+            <params>
+                <param tag="scope" value="device" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_28" testCaseName="SharedStorage_Get_Namespaces_Invalid_Scope" desc="getNamespaces with an unrecognised scope">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Namespaces" method="Get_Namespaces">
+            <params>
+                <param tag="scope" value="INVALID_SCOPE" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_29" testCaseName="SharedStorage_Get_Storage_Sizes_Invalid_Scope" desc="getStorageSizes with an unrecognised scope">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Storage_Sizes" method="Get_Storage_Sizes">
+            <params>
+                <param tag="scope" value="INVALID_SCOPE" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_30" testCaseName="SharedStorage_Get_Namespace_Storage_Limit_Invalid_Scope" desc="getNamespaceStorageLimit with an unrecognised scope">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Get_Namespace_Storage_Limit" method="Get_Namespace_Storage_Limit">
+            <params>
+                <param tag="scope" value="INVALID_SCOPE" />
+                <param tag="namespace" value="Namespace_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_31" testCaseName="SharedStorage_Set_Namespace_Storage_Limit_Invalid_Scope" desc="setNamespaceStorageLimit with an unrecognised scope">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Namespace_Storage_Limit" method="Set_Namespace_Storage_Limit">
+            <params>
+                <param tag="scope" value="INVALID_SCOPE" />
+                <param tag="namespace" value="Namespace_1" />
+                <param tag="storageLimit" value="1024" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_32" testCaseName="SharedStorage_Set_Namespace_Storage_Limit_String_Limit" desc="setNamespaceStorageLimit with a string storageLimit">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Namespace_Storage_Limit" method="String_Set_Namespace_Storage_Limit">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_1" />
+                <param tag="storageLimit" value="INVALID_LIMIT" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL,invalid" />
+        </testStep>
+    </testCase>
+
+    <testCase testCaseId="SHST_33" testCaseName="SharedStorage_Set_Namespace_Storage_Limit_Without_Limit" desc="setNamespaceStorageLimit without the storageLimit parameter">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Namespace_Storage_Limit" method="String_Set_Namespace_Storage_Limit">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL,invalid" />
+        </testStep>
+    </testCase>
+
+    <!-- SharedStorage L2 Testcases -->
+    <!-- TestCase L2_01 -->
+    <testCase testCaseId="SHST_L2_01" testCaseName="SharedStorage_Set_And_Get_Value_Loop_With_Event" desc="Sets values, reads them back and validates the onValueChanged event">
+        <testCaseInfo testCaseType="loop" />
+        <testStep testStepId="1" name="Set_Get_Value_Loop" testStepType="loop">
+            <subtestStep subtestStepId="1" name="Set_Value" method="Set_Value">
+                <params>
+                    <param tag="scope" value="device" />
+                    <param tag="namespace" value="Namespace_7" />
+                    <param tag="key" value="Key_1" />
+                    <param tag="value" value="Value_1,Value_2,Value_3" iteration="true" />
+                </params>
+                <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+            </subtestStep>
+            <subtestStep subtestStepId="2" name="Get_Value" method="Get_Value">
+                <params>
+                    <param tag="scope" value="device" />
+                    <param tag="namespace" value="Namespace_7" />
+                    <param tag="key" value="Key_1" />
+                </params>
+                <resultGeneration useMethodTag="sharedstorage_check_value">
+                    <expectedValues useIterableValue="true" />
+                </resultGeneration>
+            </subtestStep>
+            <subtestStep subtestStepId="3" name="Check_On_Value_Changed_Event" event="Event_On_Shared_Value_Changed" action="eventListener" delay="3">
+                <resultGeneration useMethodTag="sharedstorage_check_on_value_changed_event">
+                    <expectedValues value="device,Namespace_7,Key_1" useIterableValue="true" />
+                </resultGeneration>
+            </subtestStep>
+        </testStep>
+        <testStep testStepId="2" name="Delete_Namespace" method="Delete_Namespace">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_7" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- TestCase L2_02 -->
+    <testCase testCaseId="SHST_L2_02" testCaseName="SharedStorage_Set_And_Get_Storage_Limit" desc="Sets the namespace storage limit and reads it back">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Namespace_Storage_Limit" method="Set_Namespace_Storage_Limit">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_8" />
+                <param tag="storageLimit" value="2048" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Get_Namespace_Storage_Limit" method="Get_Namespace_Storage_Limit">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_8" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_get_storage_limit" expectedValues="2048" />
+        </testStep>
+        <testStep testStepId="3" name="Delete_Namespace" method="Delete_Namespace">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_8" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+    </testCase>
+
+    <!-- TestCase L2_03 -->
+    <testCase testCaseId="SHST_L2_03" testCaseName="SharedStorage_Get_Value_After_Delete_Key" desc="Operating on a deleted key must not return the old value">
+        <testCaseInfo testCaseType="direct" />
+        <testStep testStepId="1" name="Set_Value" method="Set_Value">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_9" />
+                <param tag="key" value="Key_1" />
+                <param tag="value" value="Value_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+        <testStep testStepId="2" name="Delete_Key" method="Delete_Key">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_9" />
+                <param tag="key" value="Key_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+        <testStep testStepId="3" name="Get_Value" method="Get_Value">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_9" />
+                <param tag="key" value="Key_1" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_negative_scenario_validation" expectedValues="ERROR_GENERAL" />
+        </testStep>
+        <testStep testStepId="4" name="Delete_Namespace" method="Delete_Namespace">
+            <params>
+                <param tag="scope" value="device" />
+                <param tag="namespace" value="Namespace_9" />
+            </params>
+            <resultGeneration useMethodTag="sharedstorage_null_result_validation" />
+        </testStep>
+    </testCase>
+</testPlugin>

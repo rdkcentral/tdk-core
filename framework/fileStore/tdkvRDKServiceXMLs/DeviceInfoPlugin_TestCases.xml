@@ -553,5 +553,29 @@
             <testStep testStepId="1" name="Get_Hardware_ID" method="Get_Hardware_ID">
                 <resultGeneration useMethodTag="deviceinfo_get_api_info"/>
             </testStep>
-       </testCase>
+        </testCase>
+
+        <!-- Test case 36 -->
+        <testCase testCaseId="DI_36" testCaseName="DeviceInfo_Get_Display_Brand_Name" desc="Checks the display brand name of the device">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_Display_Brand_Name" method="Get_Display_Brand_Name">
+                <resultGeneration useMethodTag="deviceinfo_get_api_info"/>
+            </testStep>
+        </testCase>
+
+        <!-- Test case 37 -->
+        <testCase testCaseId="DI_37" testCaseName="DeviceInfo_Get_OS_Name" desc="Checks the operating system name of the device">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_OS_Name" method="Get_OS_Name">
+                <resultGeneration useMethodTag="deviceinfo_get_api_info"/>
+            </testStep>
+        </testCase>
+
+        <!-- Test case 38 -->
+        <testCase testCaseId="DI_38" testCaseName="DeviceInfo_Get_OS_Version" desc="Checks the operating system version of the device">
+            <testCaseInfo testCaseType="direct"/>
+            <testStep testStepId="1" name="Get_OS_Version" method="Get_OS_Version">
+                <resultGeneration useMethodTag="deviceinfo_get_api_info"/>
+            </testStep>
+        </testCase>
 </testPlugin>

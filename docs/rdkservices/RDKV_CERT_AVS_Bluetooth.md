@@ -16,6 +16,35 @@ RDKV_CERT_AVS_Bluetooth
    - [Bluetooth_Connect_Disconnect_LoudSpeaker_Device](#bluetooth_connect_disconnect_loudspeaker_device)
    - [Bluetooth_ActivateDeactivate_All_Event_Test](#bluetooth_activatedeactivate_all_event_test)
    - [Bluetooth_Connect_Error](#bluetooth_connect_error)
+   - [Bluetooth_Disable_Enable_Stack](#bluetooth_disable_enable_stack)
+   - [Bluetooth_Enable_Stack](#bluetooth_enable_stack)
+   - [Bluetooth_Get_Audio_Info_Valid_DeviceID](#bluetooth_get_audio_info_valid_deviceid)
+   - [Bluetooth_Get_Audio_Info_Empty_DeviceID](#bluetooth_get_audio_info_empty_deviceid)
+   - [Bluetooth_Get_Audio_Info_Invalid_DeviceID](#bluetooth_get_audio_info_invalid_deviceid)
+   - [Bluetooth_Get_Device_Volume_Mute_Info_Valid](#bluetooth_get_device_volume_mute_info_valid)
+   - [Bluetooth_Get_Device_Volume_Mute_Info_Empty_DeviceID](#bluetooth_get_device_volume_mute_info_empty_deviceid)
+   - [Bluetooth_Get_Device_Volume_Mute_Info_Invalid_Profile](#bluetooth_get_device_volume_mute_info_invalid_profile)
+   - [Bluetooth_Set_Device_Volume_Mute_Info_Valid](#bluetooth_set_device_volume_mute_info_valid)
+   - [Bluetooth_Set_Device_Volume_Mute_Info_Empty_DeviceID](#bluetooth_set_device_volume_mute_info_empty_deviceid)
+   - [Bluetooth_Set_Device_Volume_Mute_Info_Volume_Out_Of_Range](#bluetooth_set_device_volume_mute_info_volume_out_of_range)
+   - [Bluetooth_Respond_To_Event_Valid](#bluetooth_respond_to_event_valid)
+   - [Bluetooth_Respond_To_Event_Invalid_Response](#bluetooth_respond_to_event_invalid_response)
+   - [Bluetooth_Respond_To_Event_Empty_DeviceID](#bluetooth_respond_to_event_empty_deviceid)
+   - [Bluetooth_Send_Audio_Playback_Command_Loop](#bluetooth_send_audio_playback_command_loop)
+   - [Bluetooth_Send_Audio_Playback_Command_Invalid_Command](#bluetooth_send_audio_playback_command_invalid_command)
+   - [Bluetooth_Send_Audio_Playback_Command_Empty_DeviceID](#bluetooth_send_audio_playback_command_empty_deviceid)
+   - [Bluetooth_Set_Audio_Stream_Loop](#bluetooth_set_audio_stream_loop)
+   - [Bluetooth_Set_Audio_Stream_Invalid_Stream](#bluetooth_set_audio_stream_invalid_stream)
+   - [Bluetooth_Set_Audio_Stream_Empty_DeviceID](#bluetooth_set_audio_stream_empty_deviceid)
+   - [Bluetooth_On_Connection_Request_Event](#bluetooth_on_connection_request_event)
+   - [Bluetooth_On_Device_Found_Event](#bluetooth_on_device_found_event)
+   - [Bluetooth_On_Device_Lost_Event](#bluetooth_on_device_lost_event)
+   - [Bluetooth_On_Discovered_Device_Event_Scan](#bluetooth_on_discovered_device_event_scan)
+   - [Bluetooth_On_Pairing_Request_Event](#bluetooth_on_pairing_request_event)
+   - [Bluetooth_On_Playback_Change_Event](#bluetooth_on_playback_change_event)
+   - [Bluetooth_On_Playback_New_Track_Event](#bluetooth_on_playback_new_track_event)
+   - [Bluetooth_On_Playback_Progress_Event](#bluetooth_on_playback_progress_event)
+   - [Bluetooth_On_Playback_Request_Event](#bluetooth_on_playback_request_event)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -352,6 +381,540 @@ Verify that the connect method returns an error when the plugin is in a deactiva
 | 5 | Activate Bluetooth plugin | Invoke activate on Controller with callsign: "org.rdk.Bluetooth"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.activate", "params": {"callsign": "org.rdk.Bluetooth"}}' http://127.0.0.1:9998/jsonrpc` | Confirm that the feature is enabled successfully |
 | 6 | Check state change event | Listen for event Event_Controller_State_Changed | Verify that the event is received with callsign `org.rdk.bluetooth`, state `activated`, and reason `requested`  |
 | 7 | Check plugin active status | Invoke status on Controller for org.rdk.Bluetooth<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "Controller.1.status@org.rdk.Bluetooth"}' http://127.0.0.1:9998/jsonrpc` | Verify plugin state is activated |
+
+---
+
+<a id="bluetooth_disable_enable_stack"></a>
+### TestCase Name
+Bluetooth_Disable_Enable_Stack
+
+### TestCase ID
+BT_18
+
+### TestCase Objective
+Disables and re-enables the Bluetooth stack
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Disable Bluetooth stack | Invoke disable on org.rdk.Bluetooth<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.disable"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 2 | Enable Bluetooth stack | Invoke enable on org.rdk.Bluetooth<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.enable"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="bluetooth_enable_stack"></a>
+### TestCase Name
+Bluetooth_Enable_Stack
+
+### TestCase ID
+BT_19
+
+### TestCase Objective
+Enables the Bluetooth stack
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Enable Bluetooth stack | Invoke enable on org.rdk.Bluetooth<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.enable"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="bluetooth_get_audio_info_valid_deviceid"></a>
+### TestCase Name
+Bluetooth_Get_Audio_Info_Valid_DeviceID
+
+### TestCase ID
+BT_20
+
+### TestCase Objective
+Gets audio track info for a connected source device (needs a connected device)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get audio info | Invoke getAudioInfo on org.rdk.Bluetooth with deviceID: 61579454946360<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.getAudioInfo", "params": {"deviceID": 61579454946360}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and the requested field is returned in the response |
+
+---
+
+<a id="bluetooth_get_audio_info_empty_deviceid"></a>
+### TestCase Name
+Bluetooth_Get_Audio_Info_Empty_DeviceID
+
+### TestCase ID
+BT_21
+
+### TestCase Objective
+Get audio info with empty deviceID
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get audio info | Invoke getAudioInfo on org.rdk.Bluetooth with deviceID: ""<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.getAudioInfo", "params": {"deviceID": ""}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error whose message matches one of `ERROR_GENERAL` or `success` as `false` |
+
+---
+
+<a id="bluetooth_get_audio_info_invalid_deviceid"></a>
+### TestCase Name
+Bluetooth_Get_Audio_Info_Invalid_DeviceID
+
+### TestCase ID
+BT_22
+
+### TestCase Objective
+Get audio info with an unknown deviceID
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get audio info | Invoke getAudioInfo on org.rdk.Bluetooth with deviceID: "INVALID_DEVICE"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.getAudioInfo", "params": {"deviceID": "INVALID_DEVICE"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error whose message matches one of `ERROR_GENERAL` or `success` as `false` |
+
+---
+
+<a id="bluetooth_get_device_volume_mute_info_valid"></a>
+### TestCase Name
+Bluetooth_Get_Device_Volume_Mute_Info_Valid
+
+### TestCase ID
+BT_23
+
+### TestCase Objective
+Gets volume and mute info of a connected device (needs a connected device)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get device volume mute info | Invoke getDeviceVolumeMuteInfo on org.rdk.Bluetooth with deviceID: 61579454946360, deviceProfile: "SMARTPHONE"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.getDeviceVolumeMuteInfo", "params": {"deviceID": 61579454946360, "deviceProfile": "SMARTPHONE"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and the requested field is returned in the response |
+
+---
+
+<a id="bluetooth_get_device_volume_mute_info_empty_deviceid"></a>
+### TestCase Name
+Bluetooth_Get_Device_Volume_Mute_Info_Empty_DeviceID
+
+### TestCase ID
+BT_24
+
+### TestCase Objective
+Get volume info with empty deviceID
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get device volume mute info | Invoke getDeviceVolumeMuteInfo on org.rdk.Bluetooth with deviceID: "", deviceProfile: "SMARTPHONE"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.getDeviceVolumeMuteInfo", "params": {"deviceID": "", "deviceProfile": "SMARTPHONE"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error whose message matches one of `ERROR_GENERAL` or `success` as `false` |
+
+---
+
+<a id="bluetooth_get_device_volume_mute_info_invalid_profile"></a>
+### TestCase Name
+Bluetooth_Get_Device_Volume_Mute_Info_Invalid_Profile
+
+### TestCase ID
+BT_25
+
+### TestCase Objective
+Get volume info with invalid deviceProfile
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Get device volume mute info | Invoke getDeviceVolumeMuteInfo on org.rdk.Bluetooth with deviceID: 61579454946360, deviceProfile: "INVALID_PROFILE"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.getDeviceVolumeMuteInfo", "params": {"deviceID": 61579454946360, "deviceProfile": "INVALID_PROFILE"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error whose message matches one of `ERROR_GENERAL` or `success` as `false` |
+
+---
+
+<a id="bluetooth_set_device_volume_mute_info_valid"></a>
+### TestCase Name
+Bluetooth_Set_Device_Volume_Mute_Info_Valid
+
+### TestCase ID
+BT_26
+
+### TestCase Objective
+Sets volume and mute on a connected device and checks onDeviceMediaStatus (needs a connected device)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set device volume mute info | Invoke setDeviceVolumeMuteInfo on org.rdk.Bluetooth with deviceID: 61579454946360, deviceProfile: "SMARTPHONE", volume: 50, mute: 1<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.setDeviceVolumeMuteInfo", "params": {"deviceID": 61579454946360, "deviceProfile": "SMARTPHONE", "volume": 50, "mute": 1}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 2 | Listen for device media status event | Listen for `Event_On_Device_Media_Status` event and wait up to 3 second(s) | Ensure the media status event is received for `deviceID` `61579454946360` |
+| 3 | Set device volume mute info | Invoke setDeviceVolumeMuteInfo on org.rdk.Bluetooth with deviceID: 61579454946360, deviceProfile: "SMARTPHONE", volume: 50, mute: 0<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.setDeviceVolumeMuteInfo", "params": {"deviceID": 61579454946360, "deviceProfile": "SMARTPHONE", "volume": 50, "mute": 0}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="bluetooth_set_device_volume_mute_info_empty_deviceid"></a>
+### TestCase Name
+Bluetooth_Set_Device_Volume_Mute_Info_Empty_DeviceID
+
+### TestCase ID
+BT_27
+
+### TestCase Objective
+Set volume info with empty deviceID
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set device volume mute info | Invoke setDeviceVolumeMuteInfo on org.rdk.Bluetooth with deviceID: "", deviceProfile: "SMARTPHONE", volume: 50, mute: 1<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.setDeviceVolumeMuteInfo", "params": {"deviceID": "", "deviceProfile": "SMARTPHONE", "volume": 50, "mute": 1}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error whose message matches one of `ERROR_GENERAL` or `success` as `false` |
+
+---
+
+<a id="bluetooth_set_device_volume_mute_info_volume_out_of_range"></a>
+### TestCase Name
+Bluetooth_Set_Device_Volume_Mute_Info_Volume_Out_Of_Range
+
+### TestCase ID
+BT_28
+
+### TestCase Objective
+Set volume above the documented maximum of 255
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set device volume mute info | Invoke setDeviceVolumeMuteInfo on org.rdk.Bluetooth with deviceID: 61579454946360, deviceProfile: "SMARTPHONE", volume: 1000, mute: 0<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.setDeviceVolumeMuteInfo", "params": {"deviceID": 61579454946360, "deviceProfile": "SMARTPHONE", "volume": 1000, "mute": 0}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error whose message matches one of `ERROR_GENERAL` or `success` as `false` |
+
+---
+
+<a id="bluetooth_respond_to_event_valid"></a>
+### TestCase Name
+Bluetooth_Respond_To_Event_Valid
+
+### TestCase ID
+BT_29
+
+### TestCase Objective
+Responds ACCEPTED to a pairing request (needs a pending request from a remote device)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Respond to event | Invoke respondToEvent on org.rdk.Bluetooth with deviceID: 61579454946360, eventType: "onPairingRequest", responseValue: "ACCEPTED"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.respondToEvent", "params": {"deviceID": 61579454946360, "eventType": "onPairingRequest", "responseValue": "ACCEPTED"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="bluetooth_respond_to_event_invalid_response"></a>
+### TestCase Name
+Bluetooth_Respond_To_Event_Invalid_Response
+
+### TestCase ID
+BT_30
+
+### TestCase Objective
+Respond with an invalid responseValue
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Respond to event | Invoke respondToEvent on org.rdk.Bluetooth with deviceID: 61579454946360, eventType: "onPairingRequest", responseValue: "INVALID_VALUE"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.respondToEvent", "params": {"deviceID": 61579454946360, "eventType": "onPairingRequest", "responseValue": "INVALID_VALUE"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error whose message matches one of `ERROR_GENERAL` or `success` as `false` |
+
+---
+
+<a id="bluetooth_respond_to_event_empty_deviceid"></a>
+### TestCase Name
+Bluetooth_Respond_To_Event_Empty_DeviceID
+
+### TestCase ID
+BT_31
+
+### TestCase Objective
+Respond with empty deviceID
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Respond to event | Invoke respondToEvent on org.rdk.Bluetooth with deviceID: "", eventType: "onPairingRequest", responseValue: "ACCEPTED"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.respondToEvent", "params": {"deviceID": "", "eventType": "onPairingRequest", "responseValue": "ACCEPTED"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error whose message matches one of `ERROR_GENERAL` or `success` as `false` |
+
+---
+
+<a id="bluetooth_send_audio_playback_command_loop"></a>
+### TestCase Name
+Bluetooth_Send_Audio_Playback_Command_Loop
+
+### TestCase ID
+BT_32
+
+### TestCase Objective
+Sends each documented playback command to a connected source (needs a connected device)
+
+### Test Steps
+
+> **Value Loop (Step 1):** Step 1 repeats **11 times**, once for each value of `command`: `PLAY`, `PAUSE`, `RESUME`, `STOP`, `SKIP_NEXT`, `SKIP_PREV`, `RESTART`, `MUTE`, `UNMUTE`, `VOLUME_UP`, `VOLUME_DOWN`.
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Send audio playback command | *(Value loop: iterates for each `command` value: `PLAY`, `PAUSE`, `RESUME`, `STOP`, `SKIP_NEXT`, `SKIP_PREV`, `RESTART`, `MUTE`, `UNMUTE`, `VOLUME_UP`, `VOLUME_DOWN`)*<br>Invoke sendAudioPlaybackCommand on org.rdk.Bluetooth with deviceID: 61579454946360, command: each of PLAY, PAUSE, RESUME, STOP, SKIP_NEXT, SKIP_PREV, RESTART, MUTE, UNMUTE, VOLUME_UP, VOLUME_DOWN<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.sendAudioPlaybackCommand", "params": {"deviceID": 61579454946360, "command": "<COMMAND_VALUE>"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="bluetooth_send_audio_playback_command_invalid_command"></a>
+### TestCase Name
+Bluetooth_Send_Audio_Playback_Command_Invalid_Command
+
+### TestCase ID
+BT_33
+
+### TestCase Objective
+Send an invalid playback command
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Send audio playback command | Invoke sendAudioPlaybackCommand on org.rdk.Bluetooth with deviceID: 61579454946360, command: "INVALID_COMMAND"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.sendAudioPlaybackCommand", "params": {"deviceID": 61579454946360, "command": "INVALID_COMMAND"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error whose message matches one of `ERROR_GENERAL` or `success` as `false` |
+
+---
+
+<a id="bluetooth_send_audio_playback_command_empty_deviceid"></a>
+### TestCase Name
+Bluetooth_Send_Audio_Playback_Command_Empty_DeviceID
+
+### TestCase ID
+BT_34
+
+### TestCase Objective
+Send playback command with empty deviceID
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Send audio playback command | Invoke sendAudioPlaybackCommand on org.rdk.Bluetooth with deviceID: "", command: "PLAY"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.sendAudioPlaybackCommand", "params": {"deviceID": "", "command": "PLAY"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error whose message matches one of `ERROR_GENERAL` or `success` as `false` |
+
+---
+
+<a id="bluetooth_set_audio_stream_loop"></a>
+### TestCase Name
+Bluetooth_Set_Audio_Stream_Loop
+
+### TestCase ID
+BT_35
+
+### TestCase Objective
+Sets PRIMARY and AUXILIARY audio stream on a connected device (needs a connected device)
+
+### Test Steps
+
+> **Value Loop (Step 1):** Step 1 repeats **2 times**, once for each value of `audioStreamName`: `PRIMARY`, `AUXILIARY`.
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set audio stream | *(Value loop: iterates for each `audioStreamName` value: `PRIMARY`, `AUXILIARY`)*<br>Invoke setAudioStream on org.rdk.Bluetooth with deviceID: 61579454946360, audioStreamName: each of PRIMARY, AUXILIARY<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.setAudioStream", "params": {"deviceID": 61579454946360, "audioStreamName": "<AUDIOSTREAMNAME_VALUE>"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="bluetooth_set_audio_stream_invalid_stream"></a>
+### TestCase Name
+Bluetooth_Set_Audio_Stream_Invalid_Stream
+
+### TestCase ID
+BT_36
+
+### TestCase Objective
+Set audio stream with an invalid audioStreamName
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set audio stream | Invoke setAudioStream on org.rdk.Bluetooth with deviceID: 61579454946360, audioStreamName: "INVALID_STREAM"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.setAudioStream", "params": {"deviceID": 61579454946360, "audioStreamName": "INVALID_STREAM"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error whose message matches one of `ERROR_GENERAL` or `success` as `false` |
+
+---
+
+<a id="bluetooth_set_audio_stream_empty_deviceid"></a>
+### TestCase Name
+Bluetooth_Set_Audio_Stream_Empty_DeviceID
+
+### TestCase ID
+BT_37
+
+### TestCase Objective
+Set audio stream with empty deviceID
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Set audio stream | Invoke setAudioStream on org.rdk.Bluetooth with deviceID: "", audioStreamName: "PRIMARY"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.setAudioStream", "params": {"deviceID": "", "audioStreamName": "PRIMARY"}}' http://127.0.0.1:9998/jsonrpc` | Ensure the API returns an error whose message matches one of `ERROR_GENERAL` or `success` as `false` |
+
+---
+
+<a id="bluetooth_on_connection_request_event"></a>
+### TestCase Name
+Bluetooth_On_Connection_Request_Event
+
+### TestCase ID
+BT_38
+
+### TestCase Objective
+Waits for onConnectionRequest from a remote device (needs a remote device to initiate a connection)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Listen for connection request event | Listen for `Event_On_Connection_Request` event and wait up to 30 second(s) | Ensure the device event is received and validated |
+
+---
+
+<a id="bluetooth_on_device_found_event"></a>
+### TestCase Name
+Bluetooth_On_Device_Found_Event
+
+### TestCase ID
+BT_39
+
+### TestCase Objective
+Waits for onDeviceFound (needs a device to appear in range)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Listen for device found event | Listen for `Event_On_Device_Found` event and wait up to 30 second(s) | Ensure the device event is received and validated |
+
+---
+
+<a id="bluetooth_on_device_lost_event"></a>
+### TestCase Name
+Bluetooth_On_Device_Lost_Event
+
+### TestCase ID
+BT_40
+
+### TestCase Objective
+Waits for onDeviceLost (needs a device to leave range)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Listen for device lost event | Listen for `Event_On_Device_Lost` event and wait up to 30 second(s) | Ensure the device event is received and validated |
+
+---
+
+<a id="bluetooth_on_discovered_device_event_scan"></a>
+### TestCase Name
+Bluetooth_On_Discovered_Device_Event_Scan
+
+### TestCase ID
+BT_41
+
+### TestCase Objective
+Starts a scan and waits for onDiscoveredDevice (needs a discoverable device nearby)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Start scan | Invoke startScan on org.rdk.Bluetooth with timeout: "<value>", profile: "LOUDSPEAKER"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.startScan", "params": {"timeout": "<value>", "profile": "LOUDSPEAKER"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` and the returned `status` is `AVAILABLE` |
+| 2 | Listen for discovered device event | Listen for `Event_On_Discovered_Device` event and wait up to 20 second(s) | Ensure the device event is received and validated |
+| 3 | Stop scan | Invoke stopScan on org.rdk.Bluetooth<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.stopScan"}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+
+---
+
+<a id="bluetooth_on_pairing_request_event"></a>
+### TestCase Name
+Bluetooth_On_Pairing_Request_Event
+
+### TestCase ID
+BT_42
+
+### TestCase Objective
+Waits for onPairingRequest from a remote device (needs a remote device to initiate pairing)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Listen for pairing request event | Listen for `Event_On_Pairing_Request` event and wait up to 30 second(s) | Ensure the device event is received and validated |
+
+---
+
+<a id="bluetooth_on_playback_change_event"></a>
+### TestCase Name
+Bluetooth_On_Playback_Change_Event
+
+### TestCase ID
+BT_43
+
+### TestCase Objective
+Sends a playback command and waits for onPlaybackChange (needs a connected source device)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Send audio playback command | Invoke sendAudioPlaybackCommand on org.rdk.Bluetooth with deviceID: 61579454946360, command: "PLAY"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.sendAudioPlaybackCommand", "params": {"deviceID": 61579454946360, "command": "PLAY"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 2 | Listen for playback change event | Listen for `Event_On_Playback_Change` event and wait up to 10 second(s) | Ensure the device event is received for `deviceID` `61579454946360` |
+
+---
+
+<a id="bluetooth_on_playback_new_track_event"></a>
+### TestCase Name
+Bluetooth_On_Playback_New_Track_Event
+
+### TestCase ID
+BT_44
+
+### TestCase Objective
+Sends a playback command and waits for onPlaybackNewTrack (needs a connected source device)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Send audio playback command | Invoke sendAudioPlaybackCommand on org.rdk.Bluetooth with deviceID: 61579454946360, command: "PLAY"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.sendAudioPlaybackCommand", "params": {"deviceID": 61579454946360, "command": "PLAY"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 2 | Listen for playback new track event | Listen for `Event_On_Playback_New_Track` event and wait up to 10 second(s) | Ensure the device event is received for `deviceID` `61579454946360` |
+
+---
+
+<a id="bluetooth_on_playback_progress_event"></a>
+### TestCase Name
+Bluetooth_On_Playback_Progress_Event
+
+### TestCase ID
+BT_45
+
+### TestCase Objective
+Sends a playback command and waits for onPlaybackProgress (needs a connected source device)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Send audio playback command | Invoke sendAudioPlaybackCommand on org.rdk.Bluetooth with deviceID: 61579454946360, command: "PLAY"<br>`curl -d '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Bluetooth.1.sendAudioPlaybackCommand", "params": {"deviceID": 61579454946360, "command": "PLAY"}}' http://127.0.0.1:9998/jsonrpc` | Ensure `success` is `true` |
+| 2 | Listen for playback progress event | Listen for `Event_On_Playback_Progress` event and wait up to 10 second(s) | Ensure the device event is received for `deviceID` `61579454946360` |
+
+---
+
+<a id="bluetooth_on_playback_request_event"></a>
+### TestCase Name
+Bluetooth_On_Playback_Request_Event
+
+### TestCase ID
+BT_46
+
+### TestCase Objective
+Waits for onPlaybackRequest from a remote device (needs a remote device to request playback)
+
+### Test Steps
+
+| # | Step Name | Step Description | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Listen for playback request event | Listen for `Event_On_Playback_Request` event and wait up to 30 second(s) | Ensure the device event is received and validated |
 
 ## Plugin Post-conditions
 
