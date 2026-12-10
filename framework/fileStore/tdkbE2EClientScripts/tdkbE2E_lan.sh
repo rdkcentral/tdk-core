@@ -90,11 +90,11 @@ ping_to_network()
 #Verify ping to a host url
 ping_to_host()
 {
-        route_add_cmd="$(sudo route add -net $var2 netmask 255.255.255.255 gw $var3 dev $var4  > /dev/null && echo "SUCCESS" || echo "FAILURE")"
+        route_add_cmd="$(sudo route add -net $var2 netmask 255.255.255.255 gw $var3 dev $var4  > /dev/null 2>&1 && echo "SUCCESS" || echo "FAILURE")"
         sleep 10
-        ping_cmd="$(ping -I $var4 -c 3 $var2 > /dev/null && echo "SUCCESS" || echo "FAILURE")"
-        route_del_cmd="$(sudo route del -net $var2 netmask 255.255.255.255 gw $var3 dev $var4  > /dev/null && echo "SUCCESS" || echo "FAILURE")"
-        if [ $route_add_cmd = "SUCCESS" ] && [ $ping_cmd = "SUCCESS" ]  && [ $route_del_cmd = "SUCCESS" ]; then
+        ping_cmd="$(ping -I $var4 -c 3 $var2 > /dev/null 2>&1 && echo "SUCCESS" || echo "FAILURE")"
+        route_del_cmd="$(sudo route del -net $var2 netmask 255.255.255.255 gw $var3 dev $var4  > /dev/null 2>&1 && echo "SUCCESS" || echo "FAILURE")"
+        if [ "$route_add_cmd" = "SUCCESS" ] && [ "$ping_cmd" = "SUCCESS" ] && [ "$route_del_cmd" = "SUCCESS" ]; then
                 echo "OUTPUT:SUCCESS"
         else
                 echo "OUTPUT:FAILURE"
@@ -526,10 +526,14 @@ get_lan_connection_name()
 # Force or restore the link speed and duplex of a NetworkManager connection
 set_lan_link_speed_duplex()
 {
-        modify_cmd="$(sudo nmcli connection modify "$var2" 802-3-ethernet.auto-negotiate yes 802-3-ethernet.speed $var3 802-3-ethernet.duplex "$var4" 2>&1)"
+        if ! modify_cmd="$(sudo nmcli connection modify "$var2" 802-3-ethernet.auto-negotiate yes 802-3-ethernet.speed "$var3" 802-3-ethernet.duplex "$var4" 2>&1)"; then
+                echo "MODIFY_RESULT:$modify_cmd"
+                echo "OUTPUT:FAILURE"
+                return 1
+        fi
         activate_cmd="$(sudo nmcli connection up "$var2" 2>&1)"
-        echo "MODIFY_OUTPUT:$modify_cmd"
-        echo "ACTIVATE_OUTPUT:$activate_cmd"
+        echo "MODIFY_RESULT:$modify_cmd"
+        echo "ACTIVATE_RESULT:$activate_cmd"
         if echo "$activate_cmd" | grep -q "Connection successfully activated"; then
                 echo "OUTPUT:SUCCESS"
         else
@@ -541,9 +545,9 @@ set_lan_link_speed_duplex()
 iperf3_link_test()
 {
         if [ "$var4" = "R" ]; then
-                iperf_output="$(iperf3 -c $var2 -B $var3 -t 10 -O 2 -R 2>&1)"
+                iperf_output="$(iperf3 -c $var2 -B $var3 -t 10 -O 2 -f m -R 2>&1)"
         else
-                iperf_output="$(iperf3 -c $var2 -B $var3 -t 10 -O 2 2>&1)"
+                iperf_output="$(iperf3 -c $var2 -B $var3 -t 10 -O 2 -f m 2>&1)"
         fi
         receiver_line="$(echo "$iperf_output" | grep receiver | tail -1)"
         receiver_mbps="$(echo "$receiver_line" | awk '{for(i=1;i<=NF;i++) if ($i=="Mbits/sec") print $(i-1)}')"
@@ -558,7 +562,7 @@ iperf3_link_test()
 # Run a bidirectional iperf3 throughput test, sum the two receiver lines and report each direction
 iperf3_link_test_bidir()
 {
-        iperf_output="$(iperf3 -c $var2 -B $var3 -t 10 -O 2 --bidir 2>&1)"
+        iperf_output="$(iperf3 -c $var2 -B $var3 -t 10 -O 2 -f m --bidir 2>&1)"
         receiver_lines="$(echo "$iperf_output" | grep receiver)"
         tx_mbps="$(echo "$receiver_lines" | sed -n '1p' | awk '{for(i=1;i<=NF;i++) if ($i=="Mbits/sec") print $(i-1)}')"
         rx_mbps="$(echo "$receiver_lines" | sed -n '2p' | awk '{for(i=1;i<=NF;i++) if ($i=="Mbits/sec") print $(i-1)}')"
