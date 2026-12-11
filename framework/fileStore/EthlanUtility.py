@@ -17,36 +17,10 @@
 # limitations under the License.
 ##########################################################################
 
-import os
-import configparser
 from time import sleep
 import tdkbE2EUtility
 from tdkbE2EUtility import executeCommand
 from tdkutility import doSysutilExecuteCommand
-
-# Function Name : getThroughputTolerancePercent
-# Syntax      : getThroughputTolerancePercent(obj)
-# Description : Reads the required THROUGHPUT_TOLERANCE_PERCENT value from the
-#               same per-device .config file used by parseDeviceConfig(), so
-#               the throughput pass/fail tolerance can be tuned per device
-#               without touching the scripts. The device .config file must
-#               define THROUGHPUT_TOLERANCE_PERCENT
-# Parameters  : obj - any TDKScriptingLibrary object (used to resolve the
-#               device name / config file path exactly like parseDeviceConfig)
-# Return Value: tolerance percentage as a float (for example 20.0)
-def getThroughputTolerancePercent(obj):
-    deviceDetails = obj.getDeviceDetails()
-    deviceName = deviceDetails["devicename"]
-    deviceConfig = deviceName + ".config"
-
-    configFilePath = os.path.dirname(os.path.realpath(tdkbE2EUtility.__file__))
-    configFilePath = configFilePath + "/tdkbDeviceConfig"
-
-    config = configparser.ConfigParser()
-    config.read(configFilePath + '/' + deviceConfig)
-
-    tolerance = config.get(deviceConfig, "THROUGHPUT_TOLERANCE_PERCENT")
-    return float(tolerance)
 
 # Function Name : computeThroughputRange
 # Syntax      : computeThroughputRange(baseSpeedMbps, tolerancePercent, directions=1)
@@ -93,6 +67,22 @@ def stopIperf3Server(sysobj):
     actualresult, details = doSysutilExecuteCommand(tdkTestObj, cmd)
     return actualresult, details
 
+# Function Name : stopIperf3Client
+# Syntax      : stopIperf3Client()
+# Description : Defensive cleanup that stops any iperf3 client process left
+#               running on the LAN client. Connects to the LAN client, runs
+#               stop_iperf3_client, then disconnects.
+# Parameters  : None
+# Return Value: "SUCCESS"/"FAILURE"
+def stopIperf3Client():
+    connectStatus = tdkbE2EUtility.clientConnect("LAN")
+    if "SUCCESS" not in connectStatus:
+        return "FAILURE"
+    command = "sudo sh %s stop_iperf3_client" % tdkbE2EUtility.lan_script
+    status = executeCommand(command)
+    tdkbE2EUtility.clientDisconnect()
+    return status
+
 # Function Name : getLanConnectionName
 # Syntax      : getLanConnectionName(lanInterface)
 # Description : Resolves the NetworkManager connection name bound to the
@@ -134,6 +124,7 @@ def setLanLinkSpeedDuplex(connectionName, speed, duplex):
 #                         client-to-DUT
 # Return Value: receiver throughput in Mbit/s as a string, or "FAILURE"
 def runIperf3LinkTest(gatewayIp, clientIp, reverse=False):
+    # Traffic is forced out the LAN interface via "-B %s" below.
     direction = "R" if reverse else ""
     command = "sudo sh %s iperf3_link_test %s %s %s" % (
         tdkbE2EUtility.lan_script, gatewayIp, clientIp, direction)
@@ -150,6 +141,7 @@ def runIperf3LinkTest(gatewayIp, clientIp, reverse=False):
 # Return Value: tuple (sumMbps, direction1Mbps, direction2Mbps) as floats,
 #               or (None, None, None) when parsing fails
 def runIperf3LinkTestBidir(gatewayIp, clientIp):
+    # Traffic is forced out the LAN interface via "-B %s" below.
     command = "sudo sh %s iperf3_link_test_bidir %s %s" % (
         tdkbE2EUtility.lan_script, gatewayIp, clientIp)
     status = executeCommand(command)
