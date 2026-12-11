@@ -637,6 +637,150 @@ def parseDeviceConfig(obj):
         global tftpfile
         tftpfile = config.get(deviceConfig, "PT_TFTPFILE")
 
+        global simulator_username
+        simulator_username = config.get(deviceConfig, "SIMULATOR_USERNAME", fallback="")
+
+        global simulator_password
+        simulator_password = config.get(deviceConfig, "SIMULATOR_PASSWORD", fallback="")
+
+        global simulator_ip
+        simulator_ip = config.get(deviceConfig, "SIMULATOR_IP", fallback="")
+
+        global simulator_ssh_port
+        simulator_ssh_port = config.get(deviceConfig, "SIMULATOR_SSH_PORT", fallback="")
+
+        global simulator_script_location
+        simulator_script_location = config.get(deviceConfig, "SIMULATOR_SCRIPT_LOCATION", fallback="")
+
+        global simulator_dib_conf
+        simulator_dib_conf = config.get(deviceConfig, "SIMULATOR_DIB_CONF", fallback="")
+
+        global simulator_ia_na_pool
+        simulator_ia_na_pool = config.get(deviceConfig, "SIMULATOR_IA_NA_POOL", fallback="")
+
+        global simulator_pd_pool
+        simulator_pd_pool = config.get(deviceConfig, "SIMULATOR_PD_POOL", fallback="")
+
+        global simulator_radvd_conf
+        simulator_radvd_conf = config.get(deviceConfig, "SIMULATOR_RADVD_CONF", fallback="")
+
+        global simulator_ra_prefix
+        simulator_ra_prefix = config.get(deviceConfig, "SIMULATOR_RA_PREFIX", fallback="")
+
+        global simulator_ra_router_lifetime
+        simulator_ra_router_lifetime = config.get(deviceConfig, "SIMULATOR_RA_ROUTER_LIFETIME", fallback="")
+
+        global simulator_pcap_path
+        simulator_pcap_path = config.get(deviceConfig, "SIMULATOR_PCAP_PATH", fallback="")
+
+        global simulator_lan_interface
+        simulator_lan_interface = config.get(deviceConfig, "SIMULATOR_LAN_INTERFACE", fallback="")
+
+        global packet_analyzer_username
+        packet_analyzer_username = config.get(deviceConfig, "PACKET_ANALYZER_USERNAME", fallback="")
+
+        global packet_analyzer_password
+        packet_analyzer_password = config.get(deviceConfig, "PACKET_ANALYZER_PASSWORD", fallback="")
+
+        global packet_analyzer_ip
+        packet_analyzer_ip = config.get(deviceConfig, "PACKET_ANALYZER_IP", fallback="")
+
+        global packet_analyzer_ssh_port
+        packet_analyzer_ssh_port = config.get(deviceConfig, "PACKET_ANALYZER_SSH_PORT", fallback="")
+
+        global pcap_dir
+        pcap_dir = config.get(deviceConfig, "PCAP_DIR", fallback="")
+
+        global packet_analyzer_tool_location
+        packet_analyzer_tool_location = config.get(deviceConfig, "PACKET_ANALYZER_TOOL_LOCATION", fallback="")
+
+        global packet_analyzer_pcap_dir
+        packet_analyzer_pcap_dir = config.get(deviceConfig, "PACKET_ANALYZER_PCAP_DIR", fallback="")
+
+        global dut_ip
+        dut_ip = config.get(deviceConfig, "DUT_IP", fallback="")
+
+        global dut_username
+        dut_username = config.get(deviceConfig, "DUT_USERNAME", fallback="")
+
+        global dut_password
+        dut_password = config.get(deviceConfig, "DUT_PASSWORD", fallback="")
+
+        global dut_ssh_port
+        dut_ssh_port = config.get(deviceConfig, "DUT_SSH_PORT", fallback="")
+
+        global dut_pcap_path
+        dut_pcap_path = config.get(deviceConfig, "DUT_PCAP_PATH", fallback="")
+
+        global dut_wan_interface
+        dut_wan_interface = config.get(deviceConfig, "DUT_WAN_INTERFACE", fallback="")
+
+        global dut_lan_interface
+        dut_lan_interface = config.get(deviceConfig, "DUT_LAN_INTERFACE", fallback="")
+
+        global lan_ssh_port
+        lan_ssh_port = config.get(deviceConfig, "LAN_SSH_PORT", fallback="")
+
+        global wlan_ssh_port
+        wlan_ssh_port = config.get(deviceConfig, "WLAN_SSH_PORT", fallback="")
+
+        global mlo_enable
+        mlo_enable = config.get(deviceConfig, "MLO_ENABLE", fallback="")
+
+        global mlo_ssid
+        mlo_ssid = config.get(deviceConfig, "MLO_SSID", fallback="")
+
+        global mlo_password
+        mlo_password = config.get(deviceConfig, "MLO_PASSWORD", fallback="")
+
+        global dhcpv6_pd_prefix_param
+        dhcpv6_pd_prefix_param = config.get(deviceConfig, "DHCPV6_PD_PREFIX_PARAM", fallback="")
+
+        global dhcpv6_pd_preferred_lifetime_param
+        dhcpv6_pd_preferred_lifetime_param = config.get(deviceConfig, "DHCPV6_PD_PREFERRED_LIFETIME_PARAM", fallback="")
+
+        global dhcpv6_pd_valid_lifetime_param
+        dhcpv6_pd_valid_lifetime_param = config.get(deviceConfig, "DHCPV6_PD_VALID_LIFETIME_PARAM", fallback="")
+
+        global dhcpv6_active_prefix_param
+        dhcpv6_active_prefix_param = config.get(deviceConfig, "DHCPV6_ACTIVE_PREFIX_PARAM", fallback="")
+
+        global dhcpv6_server_pool_instance
+        dhcpv6_server_pool_instance = config.get(deviceConfig, "DHCPV6_SERVER_POOL_INSTANCE", fallback="")
+
+        global dhcpv6_client_instance
+        dhcpv6_client_instance = config.get(deviceConfig, "DHCPV6_CLIENT_INSTANCE", fallback="")
+
+        global dhcp_client_dir
+        dhcp_client_dir = config.get(deviceConfig, "DHCP_CLIENT_DIR", fallback="")
+
+        global dhcpv6_lan_ra_max_interval_param
+        dhcpv6_lan_ra_max_interval_param = config.get(deviceConfig, "DHCPV6_LAN_RA_MAX_INTERVAL_PARAM", fallback="")
+
+        global dhcpv6_lan_ra_default_lifetime_param
+        dhcpv6_lan_ra_default_lifetime_param = config.get(deviceConfig, "DHCPV6_LAN_RA_DEFAULT_LIFETIME_PARAM", fallback="")
+
+        global dhcpv6_outage_observe_sec
+        dhcpv6_outage_observe_sec = config.get(deviceConfig, "DHCPV6_OUTAGE_OBSERVE_SEC", fallback="")
+
+        global dhcpv6_recovery_observe_sec
+        dhcpv6_recovery_observe_sec = config.get(deviceConfig, "DHCPV6_RECOVERY_OBSERVE_SEC", fallback="")
+
+        global wan_ipv6_target
+        wan_ipv6_target = config.get(deviceConfig, "WAN_IPV6_TARGET", fallback="")
+
+        global lan_ipv6_target
+        lan_ipv6_target = config.get(deviceConfig, "LAN_IPV6_TARGET", fallback="")
+
+        global ethlan_pcap_path
+        ethlan_pcap_path = config.get(deviceConfig, "ETHLAN_PCAP_PATH", fallback="")
+
+        global wlan_pcap_path
+        wlan_pcap_path = config.get(deviceConfig, "WLAN_PCAP_PATH", fallback="")
+
+        global slaac_wait_sec
+        slaac_wait_sec = config.get(deviceConfig, "SLAAC_WAIT_SEC", fallback="30")
+
     except Exception as e:
         print(e);
         status = "Failed to parse the device specific configuration file"
