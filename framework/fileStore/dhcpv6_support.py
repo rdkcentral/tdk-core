@@ -26,51 +26,16 @@ import posixpath
 import re
 import shlex
 import uuid
+import pexpect
+from pexpect import pxssh
+import tdkbE2EUtility
+from tdkutility import (
+    doSysutilExecuteCommand,
+    getTR181Value,
+    setTR181Value,
+)
 
 
-DHCPV6_INTEGER_FIELDS = {
-    "SIMULATOR_SSH_PORT": (1, 65535),
-    "PACKET_ANALYZER_SSH_PORT": (1, 65535),
-    "DUT_SSH_PORT": (1, 65535),
-    "SIMULATOR_RA_ROUTER_LIFETIME": (1, 65535),
-    "DHCPV6_OUTAGE_OBSERVE_SEC": (1, None),
-    "DHCPV6_RECOVERY_OBSERVE_SEC": (1, None),
-    "SLAAC_WAIT_SEC": (1, None),
-    "DHCPV6_SERVER_POOL_INSTANCE": (1, None),
-    "DHCPV6_CLIENT_INSTANCE": (1, None),
-}
-DHCPV6_NETWORK_FIELDS = (
-    "SIMULATOR_IA_NA_POOL", "SIMULATOR_PD_POOL", "SIMULATOR_RA_PREFIX",
-)
-DHCPV6_PATH_FIELDS = (
-    "SIMULATOR_SCRIPT_LOCATION", "SIMULATOR_DIB_CONF", "SIMULATOR_RADVD_CONF",
-    "SIMULATOR_PCAP_PATH", "PCAP_DIR", "PACKET_ANALYZER_TOOL_LOCATION",
-    "PACKET_ANALYZER_PCAP_DIR", "DUT_PCAP_PATH", "ETHLAN_PCAP_PATH",
-    "WLAN_PCAP_PATH", "DHCP_CLIENT_DIR",
-)
-DHCPV6_CONFIG_ATTRIBUTES = (
-    "simulator_username", "simulator_password", "simulator_ip",
-    "simulator_ssh_port", "simulator_script_location", "simulator_dib_conf",
-    "simulator_ia_na_pool", "simulator_pd_pool", "simulator_radvd_conf",
-    "simulator_ra_prefix", "simulator_ra_router_lifetime",
-    "simulator_pcap_path", "simulator_lan_interface",
-    "packet_analyzer_username", "packet_analyzer_password",
-    "packet_analyzer_ip", "packet_analyzer_ssh_port", "pcap_dir",
-    "packet_analyzer_tool_location", "packet_analyzer_pcap_dir",
-    "dut_ip", "dut_username", "dut_password", "dut_ssh_port",
-    "dut_pcap_path", "dut_wan_interface", "dut_lan_interface",
-    "lan_ip", "lan_username", "lan_password", "lan_ssh_port",
-    "lan_script", "lan_interface", "wlan_ip", "wlan_username",
-    "wlan_password", "wlan_ssh_port", "wlan_script", "wlan_interface",
-    "mlo_enable", "mlo_ssid", "mlo_password",
-    "dhcpv6_pd_prefix_param", "dhcpv6_pd_preferred_lifetime_param",
-    "dhcpv6_pd_valid_lifetime_param", "dhcpv6_active_prefix_param",
-    "dhcpv6_server_pool_instance", "dhcpv6_client_instance",
-    "dhcp_client_dir", "dhcpv6_lan_ra_max_interval_param",
-    "dhcpv6_lan_ra_default_lifetime_param", "dhcpv6_outage_observe_sec",
-    "dhcpv6_recovery_observe_sec", "wan_ipv6_target", "lan_ipv6_target",
-    "ethlan_pcap_path", "wlan_pcap_path", "slaac_wait_sec",
-)
 device_config = {}
 active_device_name = None
 
@@ -101,198 +66,6 @@ def script_output_text(output):
     return "\n".join(lines), marker_failed
 
 
-def parse_dhcpv6_config(section):
-    # Function Name: Parse Dhcpv6 Config
-    # Syntax      : parse_dhcpv6_config(section)
-    # Description : Parse DHCPv6 settings and assign each supported setting to a module global.
-    # Parameters  : section
-    # Return Value: Function result
-    global device_config, active_device_name
-    global simulator_username
-    global simulator_password
-    global simulator_ip
-    global simulator_ssh_port
-    global simulator_script_location
-    global simulator_dib_conf
-    global simulator_ia_na_pool
-    global simulator_pd_pool
-    global simulator_radvd_conf
-    global simulator_ra_prefix
-    global simulator_ra_router_lifetime
-    global simulator_pcap_path
-    global simulator_lan_interface
-    global packet_analyzer_username
-    global packet_analyzer_password
-    global packet_analyzer_ip
-    global packet_analyzer_ssh_port
-    global pcap_dir
-    global packet_analyzer_tool_location
-    global packet_analyzer_pcap_dir
-    global dut_ip
-    global dut_username
-    global dut_password
-    global dut_ssh_port
-    global dut_pcap_path
-    global dut_wan_interface
-    global dut_lan_interface
-    global lan_ip
-    global lan_username
-    global lan_password
-    global lan_ssh_port
-    global lan_script
-    global lan_interface
-    global wlan_ip
-    global wlan_username
-    global wlan_password
-    global wlan_ssh_port
-    global wlan_script
-    global wlan_interface
-    global mlo_enable
-    global mlo_ssid
-    global mlo_password
-    global dhcpv6_pd_prefix_param
-    global dhcpv6_pd_preferred_lifetime_param
-    global dhcpv6_pd_valid_lifetime_param
-    global dhcpv6_active_prefix_param
-    global dhcpv6_server_pool_instance
-    global dhcpv6_client_instance
-    global dhcp_client_dir
-    global dhcpv6_lan_ra_max_interval_param
-    global dhcpv6_lan_ra_default_lifetime_param
-    global dhcpv6_outage_observe_sec
-    global dhcpv6_recovery_observe_sec
-    global wan_ipv6_target
-    global lan_ipv6_target
-    global ethlan_pcap_path
-    global wlan_pcap_path
-    global slaac_wait_sec
-
-    # Keep these bindings explicit for migration into tdkbE2EUtility.parseDeviceConfig.
-    _clear_active_device_config()
-    values = {key.upper(): value.strip() for key, value in section.items()}
-    for key, (minimum, maximum) in DHCPV6_INTEGER_FIELDS.items():
-        if values.get(key):
-            values[key] = str(configured_integer(values, key, minimum=minimum, maximum=maximum))
-    for key in DHCPV6_NETWORK_FIELDS:
-        if values.get(key):
-            configured_network(values, key)
-    for key in DHCPV6_PATH_FIELDS:
-        if values.get(key):
-            values[key] = configured_path(values, key)
-    for key in ("SIMULATOR_LAN_INTERFACE", "DUT_WAN_INTERFACE", "DUT_LAN_INTERFACE"):
-        if values.get(key):
-            value = values[key].strip('"')
-            if not re.fullmatch(r"[A-Za-z0-9_.:-]+", value):
-                raise ValueError(f"Invalid {key}: expected a Linux interface name")
-            values[key] = value
-    for key in ("WAN_IPV6_TARGET", "LAN_IPV6_TARGET"):
-        if values.get(key):
-            try:
-                ipaddress.IPv6Address(values[key])
-            except ValueError as error:
-                raise ValueError(f"Invalid {key}: expected an IPv6 address") from error
-    for key in (
-        "DHCPV6_PD_PREFIX_PARAM", "DHCPV6_PD_PREFERRED_LIFETIME_PARAM",
-        "DHCPV6_PD_VALID_LIFETIME_PARAM", "DHCPV6_ACTIVE_PREFIX_PARAM",
-        "DHCPV6_LAN_RA_MAX_INTERVAL_PARAM", "DHCPV6_LAN_RA_DEFAULT_LIFETIME_PARAM",
-    ):
-        if values.get(key) and not re.fullmatch(r"Device\.[A-Za-z0-9_.-]+", values[key]):
-            raise ValueError(f"Invalid {key}: expected a TR-181 Device parameter")
-
-    simulator_username = values.get("SIMULATOR_USERNAME", "")
-    simulator_password = values.get("SIMULATOR_PASSWORD", "")
-    simulator_ip = values.get("SIMULATOR_IP", "")
-    simulator_ssh_port = values.get("SIMULATOR_SSH_PORT", "")
-    simulator_script_location = values.get("SIMULATOR_SCRIPT_LOCATION", "")
-    simulator_dib_conf = values.get("SIMULATOR_DIB_CONF", "")
-    simulator_ia_na_pool = values.get("SIMULATOR_IA_NA_POOL", "")
-    simulator_pd_pool = values.get("SIMULATOR_PD_POOL", "")
-    simulator_radvd_conf = values.get("SIMULATOR_RADVD_CONF", "")
-    simulator_ra_prefix = values.get("SIMULATOR_RA_PREFIX", "")
-    simulator_ra_router_lifetime = values.get("SIMULATOR_RA_ROUTER_LIFETIME", "")
-    simulator_pcap_path = values.get("SIMULATOR_PCAP_PATH", "")
-    simulator_lan_interface = values.get("SIMULATOR_LAN_INTERFACE", "")
-    packet_analyzer_username = values.get("PACKET_ANALYZER_USERNAME", "")
-    packet_analyzer_password = values.get("PACKET_ANALYZER_PASSWORD", "")
-    packet_analyzer_ip = values.get("PACKET_ANALYZER_IP", "")
-    packet_analyzer_ssh_port = values.get("PACKET_ANALYZER_SSH_PORT", "")
-    pcap_dir = values.get("PCAP_DIR", "")
-    packet_analyzer_tool_location = values.get("PACKET_ANALYZER_TOOL_LOCATION", "")
-    packet_analyzer_pcap_dir = values.get("PACKET_ANALYZER_PCAP_DIR", "")
-    dut_ip = values.get("DUT_IP", "")
-    dut_username = values.get("DUT_USERNAME", "")
-    dut_password = values.get("DUT_PASSWORD", "")
-    dut_ssh_port = values.get("DUT_SSH_PORT", "")
-    dut_pcap_path = values.get("DUT_PCAP_PATH", "")
-    dut_wan_interface = values.get("DUT_WAN_INTERFACE", "")
-    dut_lan_interface = values.get("DUT_LAN_INTERFACE", "")
-    lan_ip = values.get("LAN_IP", "")
-    lan_username = values.get("LAN_USERNAME", "")
-    lan_password = values.get("LAN_PASSWORD", "")
-    lan_ssh_port = values.get("LAN_SSH_PORT", "")
-    lan_script = values.get("LAN_SCRIPT", "")
-    lan_interface = values.get("LAN_INTERFACE", "")
-    wlan_ip = values.get("WLAN_IP", "")
-    wlan_username = values.get("WLAN_USERNAME", "")
-    wlan_password = values.get("WLAN_PASSWORD", "")
-    wlan_ssh_port = values.get("WLAN_SSH_PORT", "")
-    wlan_script = values.get("WLAN_SCRIPT", "")
-    wlan_interface = values.get("WLAN_INTERFACE", "")
-    mlo_enable = values.get("MLO_ENABLE", "")
-    mlo_ssid = values.get("MLO_SSID", "")
-    mlo_password = values.get("MLO_PASSWORD", "")
-    dhcpv6_pd_prefix_param = values.get("DHCPV6_PD_PREFIX_PARAM", "")
-    dhcpv6_pd_preferred_lifetime_param = values.get("DHCPV6_PD_PREFERRED_LIFETIME_PARAM", "")
-    dhcpv6_pd_valid_lifetime_param = values.get("DHCPV6_PD_VALID_LIFETIME_PARAM", "")
-    dhcpv6_active_prefix_param = values.get("DHCPV6_ACTIVE_PREFIX_PARAM", "")
-    dhcpv6_server_pool_instance = values.get("DHCPV6_SERVER_POOL_INSTANCE", "")
-    dhcpv6_client_instance = values.get("DHCPV6_CLIENT_INSTANCE", "")
-    dhcp_client_dir = values.get("DHCP_CLIENT_DIR", "")
-    dhcpv6_lan_ra_max_interval_param = values.get("DHCPV6_LAN_RA_MAX_INTERVAL_PARAM", "")
-    dhcpv6_lan_ra_default_lifetime_param = values.get("DHCPV6_LAN_RA_DEFAULT_LIFETIME_PARAM", "")
-    dhcpv6_outage_observe_sec = values.get("DHCPV6_OUTAGE_OBSERVE_SEC", "")
-    dhcpv6_recovery_observe_sec = values.get("DHCPV6_RECOVERY_OBSERVE_SEC", "")
-    wan_ipv6_target = values.get("WAN_IPV6_TARGET", "")
-    lan_ipv6_target = values.get("LAN_IPV6_TARGET", "")
-    ethlan_pcap_path = values.get("ETHLAN_PCAP_PATH", "")
-    wlan_pcap_path = values.get("WLAN_PCAP_PATH", "")
-    slaac_wait_sec = values.get("SLAAC_WAIT_SEC") or "30"
-    device_config = values
-    return values
-
-
-def parse_device_config_file(config_path, device_name):
-    # Function Name: Parse Device Config File
-    # Syntax      : parse_device_config_file(config_path, device_name)
-    # Description : Parse one named config section without depending on TDK framework objects.
-    # Parameters  : config_path, device_name
-    # Return Value: Function result
-    global active_device_name
-    config_path = os.fspath(config_path)
-    config = configparser.ConfigParser()
-    if not config.read(config_path):
-        raise ValueError("Unable to read active device configuration: " + config_path)
-    section_name = device_name + ".config"
-    if not config.has_section(section_name):
-        raise ValueError("Active device configuration section is missing")
-    values = parse_dhcpv6_config(config[section_name])
-    active_device_name = device_name
-    return values
-
-
-def _clear_active_device_config():
-    # Function Name: Clear Active Device Config
-    # Syntax      : _clear_active_device_config()
-    # Description : Performs clear active device config.
-    # Parameters  : None
-    # Return Value: Function result
-    global active_device_name, device_config
-    for attribute in DHCPV6_CONFIG_ATTRIBUTES:
-        globals().pop(attribute, None)
-    active_device_name = None
-    device_config = {}
-
-
 def configured_integer(section, key, default=None, minimum=1, maximum=None):
     # Function Name: Configured Integer
     # Syntax      : configured_integer(section, key, default=None, minimum=1, maximum=None)
@@ -311,18 +84,6 @@ def configured_integer(section, key, default=None, minimum=1, maximum=None):
     return number
 
 
-def configured_network(section, key):
-    # Function Name: Configured Network
-    # Syntax      : configured_network(section, key)
-    # Description : Return a validated IPv6 pool/prefix for the current device.
-    # Parameters  : section, key
-    # Return Value: a validated IPv6 pool/prefix for the current device
-    try:
-        return ipaddress.IPv6Network(configured(section, key), strict=False)
-    except ValueError as error:
-        raise ValueError(f"Invalid IPv6 network configuration for {key}: {error}") from error
-
-
 def configured_path(section, key, required=True):
     # Function Name: Configured Path
     # Syntax      : configured_path(section, key, required=True)
@@ -339,17 +100,6 @@ def configured_path(section, key, required=True):
     return posixpath.normpath(value)
 
 
-def execute_dut_step(step_obj, command):
-    # Function Name: Execute Dut Step
-    # Syntax      : execute_dut_step(step_obj, command)
-    # Description : Reuse the existing sysutil utility without importing it in test scripts.
-    # Parameters  : step_obj, command
-    # Return Value: Function result
-    from tdkutility import doSysutilExecuteCommand
-
-    return doSysutilExecuteCommand(step_obj, command)
-
-
 def run_dut_command(library, command, description=None):
     # Function Name: Run Dut Command
     # Syntax      : run_dut_command(library, command, description=None)
@@ -361,7 +111,8 @@ def run_dut_command(library, command, description=None):
         step_obj = library.createTestStep("ExecuteCmd")
     else:
         step_obj = library.createTestStep("ExecuteCmd", description)
-    result, details = execute_dut_step(step_obj, command)
+
+    result, details = doSysutilExecuteCommand(step_obj, command)
     log_action(f"OUTPUT [{result}]: {details}")
     return step_obj, result, details
 
@@ -384,8 +135,6 @@ def get_tr181_value(step_obj, parameter):
     # Description : Read a TR-181 value using the framework utility and log its result.
     # Parameters  : step_obj, parameter
     # Return Value: Function result
-    from tdkutility import getTR181Value
-
     log_action(f"TR181 GET: {parameter}")
     result, value = getTR181Value(step_obj, parameter)
     log_action(f"TR181 GET OUTPUT [{result}]: {value}")
@@ -398,8 +147,6 @@ def set_tr181_value(step_obj, parameter, value, value_type):
     # Description : Set a TR-181 value using the framework utility and log its result.
     # Parameters  : step_obj, parameter, value, value_type
     # Return Value: Function result
-    from tdkutility import setTR181Value
-
     log_action(f"TR181 SET: {parameter} = {value} ({value_type})")
     result, details = setTR181Value(step_obj, parameter, value, value_type)
     log_action(f"TR181 SET OUTPUT [{result}]: {details}")
@@ -480,28 +227,15 @@ def read_prefix_metrics(library, section, when, step=1):
     return values["valid"], values, step
 
 
-def initialize_client_config(library):
-    # Function Name: Initialize Client Config
-    # Syntax      : initialize_client_config(library)
-    # Description : Initialize framework clients, failing before opening a misconfigured session.
-    # Parameters  : library
-    # Return Value: Function result
-    _clear_active_device_config()
-    import tdkbE2EUtility
-
-    if tdkbE2EUtility.parseDeviceConfig(library) != "SUCCESS":
-        raise RuntimeError("Unable to initialize the TDK E2E client configuration")
-    return load_device_config(library)
-
-
 def load_device_config(library):
     # Function Name: Load Device Configuration
     # Syntax      : load_device_config(library)
     # Description : Loads the active TDK device configuration for DHCPv6 tests.
     # Parameters  : library - configured TDK scripting library object
-    # Return Value: normalized per-device configuration mapping
-    _clear_active_device_config()
-    import tdkbE2EUtility
+    # Return Value: parsed per-device configuration mapping
+    global device_config, active_device_name
+    active_device_name = None
+    device_config = {}
     details = library.getDeviceDetails()
     device_name = details.get("devicename")
     if not device_name:
@@ -511,64 +245,17 @@ def load_device_config(library):
         "tdkbDeviceConfig",
         device_name + ".config",
     )
-    return parse_device_config_file(config_path, device_name)
-
-
-def connect_client(source="LAN"):
-    # Function Name: Connect Client
-    # Syntax      : connect_client(source='LAN')
-    # Description : Open the existing framework client session without changing E2EUtility.
-    # Parameters  : source
-    # Return Value: Function result
-    import tdkbE2EUtility
-
-    if source not in ("LAN", "WLAN", "WAN"):
-        raise ValueError("Unsupported framework client: " + source)
-    return tdkbE2EUtility.clientConnect(source)
-
-
-def disconnect_client():
-    # Function Name: Disconnect Client
-    # Syntax      : disconnect_client()
-    # Description : Close the framework session, leaving Wi-Fi association unchanged.
-    # Parameters  : None
-    # Return Value: Function result
-    import tdkbE2EUtility
-
-    return tdkbE2EUtility.clientDisconnect()
-
-
-def connect_wifi_client(ssid, password, interface):
-    # Function Name: Connect Wifi Client
-    # Syntax      : connect_wifi_client(ssid, password, interface)
-    # Description : Associate Wi-Fi and open its framework session using existing helpers.
-    # Parameters  : ssid, password, interface
-    # Return Value: Function result
-    import tdkbE2EUtility
-
-    return tdkbE2EUtility.wlanConnectWifiSsid(ssid, password, interface)
-
-
-def disconnect_wifi_client(interface):
-    # Function Name: Disconnect Wifi Client
-    # Syntax      : disconnect_wifi_client(interface)
-    # Description : Disconnect Wi-Fi through the existing framework utility.
-    # Parameters  : interface
-    # Return Value: Function result
-    import tdkbE2EUtility
-
-    return tdkbE2EUtility.wlanDisconnectWifiSsid(interface)
-
-
-def client_session_active():
-    # Function Name: Client Session Active
-    # Syntax      : client_session_active()
-    # Description : Report session activity without exposing framework globals to tests.
-    # Parameters  : None
-    # Return Value: Function result
-    import tdkbE2EUtility
-
-    return bool(tdkbE2EUtility.isSessionActive)
+    config = configparser.ConfigParser()
+    if not config.read(config_path):
+        raise ValueError("Unable to read active device configuration: " + config_path)
+    section_name = device_name + ".config"
+    if not config.has_section(section_name):
+        raise ValueError("Active device configuration section is missing")
+    device_config = {
+        key.upper(): value.strip() for key, value in config[section_name].items()
+    }
+    active_device_name = device_name
+    return device_config
 
 
 def configured(section, key):
@@ -689,9 +376,6 @@ def connect_ssh_device(host, username, password, port):
     # Description : Open a managed non-client SSH connection; callers must disconnect it.
     # Parameters  : host, username, password, port
     # Return Value: Function result
-    import pexpect
-    from pexpect import pxssh
-
     device_names = [
         name for key, name in (
             ("SIMULATOR_IP", "Simulator"),
@@ -749,9 +433,6 @@ def _ssh_exec(host, username, password, port, command, inner_password=None):
     # Description : Performs ssh exec.
     # Parameters  : host, username, password, port, command, inner_password
     # Return Value: Function result
-    import pexpect
-    from pexpect import pxssh
-
     session = None
     try:
         session = connect_ssh_device(host, username, password, port)
@@ -925,8 +606,6 @@ def ping_loss_ok(text):
     # Description : True only when the ping summary reports 0% packet loss with every packet received.
     # Parameters  : ping summary text
     # Return Value: boolean
-    import re
-
     text = str(text or "")
     loss = re.search(r"(\d+(?:\.\d+)?)% packet loss", text)
     counts = re.search(r"(\d+) packets transmitted, (\d+) (?:packets )?received", text)
@@ -1575,7 +1254,6 @@ def run_client_operation(operation, *arguments, source="LAN", sudo=False):
     # Description : Invoke a named operation of the LAN/WLAN testbed script in the active session.
     # Parameters  : operation, *arguments, source, sudo
     # Return Value: Function result
-    import tdkbE2EUtility
 
     if source not in ("LAN", "WLAN"):
         raise ValueError("Unsupported E2E operation source: " + source)
@@ -1606,15 +1284,6 @@ def run_simulator_command(section, operation, *arguments):
     # Parameters  : Active config section, allowed wrapper operation and arguments
     # Return Value: (success, output)
     return run_testbed_script(section, "SIMULATOR", operation, *arguments)
-
-
-def ipv6_network(value):
-    # Function Name: Parse IPv6 Network
-    # Syntax      : ipv6_network(value)
-    # Description : Parses and normalizes an IPv6 address or prefix.
-    # Parameters  : value - IPv6 address or network string
-    # Return Value: normalized IPv6 network
-    return ipaddress.IPv6Network(value, strict=False)
 
 
 def validate_slaac_state(address_output, route_output, ra_result, delegated_prefix):
