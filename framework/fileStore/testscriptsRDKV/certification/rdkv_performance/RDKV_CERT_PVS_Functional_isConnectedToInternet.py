@@ -57,7 +57,7 @@
     <test_case_id>RDKV_PERFORMANCE_55</test_case_id>
     <test_objective>The objective of this test is to check org.rdk.Network.1.isConnectedToInternet method with Ethernet, 2.4GHz and 5GHz Wi-Fi.</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RPI, Accelerator</test_setup>
+    <test_setup>RPI, IPSTB</test_setup>
     <pre_requisite>1. Lightning application for ip change detection should be already hosted.
 2. Wpeframework process should be up and running in the device.
 3. RPI 3B+ is needed to detect 5GHz SSID</pre_requisite>

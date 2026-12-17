@@ -57,7 +57,7 @@
     <test_case_id>RDKV_PERFORMANCE_145</test_case_id>
     <test_objective>The objective of this test is to put Cobalt in Hibernated state, toggle the network interface and check whether Hibernated state is persisting or not.</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RPI,Accelerator</test_setup>
+    <test_setup>RPI,IPSTB</test_setup>
     <pre_requisite>1. Either the DUT should be already connected and configured with WIFI IP in test manager or WIFI Access point with same IP range is required.
 2. Lightning application for ip change detection should be already hosted.
 3. Wpeframework process should be up and running in the device.</pre_requisite>

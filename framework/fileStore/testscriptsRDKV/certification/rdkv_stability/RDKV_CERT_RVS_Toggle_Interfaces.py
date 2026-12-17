@@ -48,11 +48,10 @@
   <skip>false</skip>
   <!--  -->
   <box_types>
-    <box_type>RPI-Client</box_type>
+    <box_type>RPI</box_type>
     <!--  -->
-    <box_type>RPI-HYB</box_type>
     <!--  -->
-    <box_type>Video_Accelerator</box_type>
+    <box_type>IPSTB</box_type>
     <!--  -->
   </box_types>
   <rdk_versions>
@@ -63,7 +62,7 @@
     <test_case_id>RDKV_STABILITY_17</test_case_id>
     <test_objective>The objective of this test is to toggle between Ethernet and Wi-Fi interfaces for given number of times.</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RPI,Accelerator</test_setup>
+    <test_setup>RPI,IPSTB</test_setup>
     <pre_requisite>1. Both Ethernet and WiFi connection are required and WiFi connection should provide same IP address range of Ethernet
 2. Lightning application for IP address change detection should be already hosted.
 3. Wpeframework process should be up and running in the device.</pre_requisite>
