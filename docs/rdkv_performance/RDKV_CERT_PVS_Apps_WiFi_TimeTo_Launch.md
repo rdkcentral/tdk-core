@@ -45,7 +45,7 @@ To validate the time taken to launch the Lightning/Unified Player application ov
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : RPI-Client, Video_Accelerator
+**Supported Models** : RPI, IPSTB
 
 **Estimated duration** : 17 mins
 

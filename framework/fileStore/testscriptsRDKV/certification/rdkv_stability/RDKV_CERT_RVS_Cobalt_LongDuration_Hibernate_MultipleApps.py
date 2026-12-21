@@ -48,9 +48,9 @@
   <skip>false</skip>
   <!--  -->
   <box_types>
-    <box_type>RPI-Client</box_type>
+    <box_type>RPI</box_type>
     <!--  -->
-    <box_type>Video_Accelerator</box_type>
+    <box_type>IPSTB</box_type>
     <!--  -->
   </box_types>
   <rdk_versions>
@@ -61,7 +61,7 @@
     <test_case_id>RDKV_STABILITY_73</test_case_id>
     <test_objective>The objective of this test is to validate the memory usage of multiple apps by putting them in hibernated state for long duration</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RPI, Accelerator</test_setup>
+    <test_setup>RPI, IPSTB</test_setup>
     <pre_requisite>wpeframework should be up and running in the device</pre_requisite>
     <api_or_interface_used>None</api_or_interface_used>
     <input_parameters>Hibernate test duration

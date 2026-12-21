@@ -36,7 +36,7 @@ To validate that the WiFi connection persists after a device reboot — confirmi
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : RPI-Client, Video_Accelerator
+**Supported Models** : RPI, IPSTB
 
 **Estimated duration** : 15 mins
 

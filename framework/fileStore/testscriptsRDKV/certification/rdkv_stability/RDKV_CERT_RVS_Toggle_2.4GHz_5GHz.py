@@ -48,11 +48,10 @@
   <skip>false</skip>
   <!--  -->
   <box_types>
-    <box_type>RPI-Client</box_type>
+    <box_type>RPI</box_type>
     <!--  -->
-    <box_type>RPI-HYB</box_type>
     <!--  -->
-    <box_type>Video_Accelerator</box_type>
+    <box_type>IPSTB</box_type>
     <!--  -->
   </box_types>
   <rdk_versions>
@@ -63,7 +62,7 @@
     <test_case_id>RDKV_STABILITY_37</test_case_id>
     <test_objective>The objective of this test is to switch between 2.4ghz and 5ghz SSID continuously for 1000 times</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RPI,Accelerator</test_setup>
+    <test_setup>RPI,IPSTB</test_setup>
     <pre_requisite>1. Both 2.4GHZ and 5GHZ Access points should be available to connect.
 2. If DUT is connected to Ethernet, the WiFi access point should be in same IP address range
 3. Lightning application for ip change detection should be already hosted.

@@ -57,7 +57,7 @@
     <test_case_id>RDKV_PERFORMANCE_48</test_case_id>
     <test_objective>The objective of this test is to validate the time to switch to Ethernet from 5GHZ SSID and vice versa.</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RPI,Accelerator</test_setup>
+    <test_setup>RPI,IPSTB</test_setup>
     <pre_requisite>1. 5GHZ WiFi Access point with same IP range of Ethernet is required.
 2. Lightning application should be already hosted.
 3. Wpeframework process should be up and running in the device.
