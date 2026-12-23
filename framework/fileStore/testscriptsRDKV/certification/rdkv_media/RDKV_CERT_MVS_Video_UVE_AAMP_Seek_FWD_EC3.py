@@ -48,11 +48,11 @@
   <skip>false</skip>
   <!--  -->
   <box_types>
-    <box_type>Video_Accelerator</box_type>
+    <box_type>IPSTB</box_type>
     <!--  -->
     <box_type>RDKTV</box_type>
     <!--  -->
-    <box_type>RPI-Client</box_type>
+    <box_type>RPI</box_type>
     <!--  -->
   </box_types>
   <rdk_versions>
@@ -63,7 +63,7 @@
     <test_case_id>RDKV_Media_Validation_239</test_case_id>
     <test_objective>Test Script to launch a lightning UVE AAMP player application via Webkit instance and perform video seek forward operation of video stream with ec3 audio</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>Accelerator,RPI,RDKTV</test_setup>
+    <test_setup>IPSTB,RPI,RDKTV</test_setup>
     <pre_requisite>1. Wpeframework process should be up and running in the device.
 2.Lightning UVE AAMP Player app should be hosted</pre_requisite>
     <api_or_interface_used>None</api_or_interface_used>

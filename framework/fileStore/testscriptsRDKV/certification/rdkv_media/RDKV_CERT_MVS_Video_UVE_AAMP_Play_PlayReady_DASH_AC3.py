@@ -58,7 +58,7 @@
     <test_case_id>RDKV_Media_Validation_75</test_case_id>
     <test_objective>Test Script to launch a lightning UVE AAMP player application via Webkit instance and perform video play operation of PlayReady DRM protected dash stream with AC3 audio for few minutes and close the player</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RDKTV,Accelerator</test_setup>
+    <test_setup>RDKTV,IPSTB</test_setup>
     <pre_requisite>1. Wpeframework process should be up and running in the device.
 2.Lightning UVE AAMP Player app should be hosted</pre_requisite>
     <api_or_interface_used>None</api_or_interface_used>

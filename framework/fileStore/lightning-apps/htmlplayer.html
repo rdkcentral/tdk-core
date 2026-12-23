@@ -315,12 +315,16 @@ getValuePS();
         const AAMP_PLAY_EVENT_GRACE_MS = 6000;
         const AAMP_PLAY_MOVEMENT_GRACE_MS = 2500;
         const AAMP_PLAY_TOTAL_SETTLE_MS = 12000;
-        // AAMP-only: some sessions never emit a terminal onEOS/complete event, so actively poll AAMP's live session state for a bounded window instead of waiting indefinitely.
+        // Some sessions never emit a terminal onEOS/complete event, so actively poll AAMP's live session state for a bounded window instead of waiting indefinitely.
         let aampPlaytillendDeadline = 0;
         const AAMP_PLAYTILLEND_FAIL_BUDGET_MS = 15000;
         let aampPlaytillendPending = false;
         // True once the player has been closed; dispTestResult() waits for this so "TEST RESULT" never races ahead of "Going to close" / closePlayer().
         let playerClosed = false;
+        let aampLastEventTs = 0;
+        let aampStallWatchdogTimer = null;
+        let aampStallDetected = false;
+        const AAMP_STALL_TIMEOUT_MS = 45000;
         const SEEK_TOLERANCE = { lower: 2, upper: 7 }; //like [exp-2, exp+7]
         const interval = 1000;
         let checkInterval = 3000;
@@ -728,6 +732,8 @@ getValuePS();
                 this.pending = {};
                 this.eventIndex = 1;
                 this.externalEventHandlers = {};
+                // Tracks event registration id so they can be unregistered before the session closes.
+                this.registeredEventIds = {};
                 // State tracked from event notifications (nativeplayer has no synchronous getters).
                 this.lastPosition = 0;
                 this.lastDuration = 0;
@@ -790,19 +796,38 @@ getValuePS();
 
             async openSession(instanceId) {
                 const result = await this._call("openSession", { instanceId: instanceId, displayId: "wst-" + instanceId });
-                this.sessionId = (result && result.sessionId) ? result.sessionId : result;
-                if (!this.sessionId) throw new Error("openSession did not return a sessionId");
+                // On failure nativeplayer returns a truthy error object instead of throwing, so only accept a non-empty string as the sessionId.
+                const candidateId = (result && typeof result === "object" && typeof result.sessionId === "string") ? result.sessionId : result;
+                if (typeof candidateId !== "string" || !candidateId) {
+                    const reason = (result && typeof result === "object" && result.message) ? result.message : JSON.stringify(result);
+                    throw new Error("openSession did not return a valid sessionId: " + reason);
+                }
+                this.sessionId = candidateId;
                 return this.sessionId;
             }
 
             async registerAllEvents(events) {
                 for (const event of events) {
-                    try { await this._call("register", { event: event, id: "events." + (this.eventIndex++) }); }
+                    const id = "events." + (this.eventIndex++);
+                    try {
+                        await this._call("register", { sessionId: this.sessionId, event: event, id: id });
+                        this.registeredEventIds[event] = id;
+                    }
                     catch (e) {
                         logMsg("Failed to register event " + event + ": " + e);
                         if (event === "onProgress") throw e;
                     }
                 }
+            }
+
+            // Unregisters every registered events before closing the session.
+            async unregisterAllEvents() {
+                for (const event of Object.keys(this.registeredEventIds)) {
+                    const id = this.registeredEventIds[event];
+                    try { await this._call("unregister", { sessionId: this.sessionId, event: event, id: id }); }
+                    catch (e) { logMsg("[WARN]: Failed to unregister event " + event + ": " + e); }
+                }
+                this.registeredEventIds = {};
             }
 
             // UVE compatibility helpers mapped to nativeplayer OpenRPC session APIs.
@@ -1025,7 +1050,7 @@ getValuePS();
                     });
             }
             getVideoBitrates() { return this._call("getVideoBitrates", { sessionId: this.sessionId }); }
-            getCurrentVideoBitrate() { return this._call("getCurrentVideoBitrate", { sessionId: this.sessionId }); }
+            getCurrentVideoBitrate() { return this._call("getVideoBitrate", { sessionId: this.sessionId }); }
             setVideoBitrate(bitrate) { return this._call("setVideoBitrate", { sessionId: this.sessionId, bitrate: bitrate }); }
             getCurrentAudioBitrate() { return this._call("getCurrentAudioBitrate", { sessionId: this.sessionId }); }
             getAvailableVideoTracks() { return this._call("getAvailableVideoTracks", { sessionId: this.sessionId }); }
@@ -1061,10 +1086,11 @@ getValuePS();
             addEventListener(eventName, eventHandler) {
                 if (!this.externalEventHandlers[eventName]) this.externalEventHandlers[eventName] = [];
                 this.externalEventHandlers[eventName].push(eventHandler);
-                return this._call("register", { event: eventName, id: "events." + (this.eventIndex++) });
+                const id = "events." + (this.eventIndex++);
+                return this._call("register", { sessionId: this.sessionId, event: eventName, id: id }).then((r) => { this.registeredEventIds[eventName] = id; return r; });
             }
             stop() {
-                if (!this.ws || !this.sessionId) return Promise.resolve();
+                if (!this.ws) return Promise.resolve();
                 return this.closeSession()
                     .catch(() => { })
                     .then(() => { try { this.ws.close(); } catch (e) { } });
@@ -1074,6 +1100,8 @@ getValuePS();
             async closeSession() {
                 if (!this.sessionId) return;
                 const sessionId = this.sessionId;
+                // Unregister events while sessionId is still valid, before it's cleared below - nativeplayer rejects (un)register requests without a live sessionId.
+                await this.unregisterAllEvents().catch(() => { });
                 this.sessionId = null;
                 try { await this._call("stop", { sessionId: sessionId }); } catch (e) { }
                 await this._call("closeSession", { sessionId: sessionId });
@@ -1105,7 +1133,7 @@ getValuePS();
             const player = window.aampPlayer;
             const wsUrl = AAMP_NATIVEPLAYER_WS_HOST + ":" + wsPort;
             let connected = false;
-            for (let attempt = 0; attempt < AAMP_WS_CONNECT_RETRIES && !connected; attempt++) {
+            for (let attempt = 1; attempt <= AAMP_WS_CONNECT_RETRIES && !connected; attempt++) {
                 try { await player.connect(wsUrl); connected = true; }
                 catch (e) { await new Promise(r => setTimeout(r, 2000)); }
             }
@@ -1154,24 +1182,49 @@ getValuePS();
                     }
                 }
                 await player.registerAllEvents(AAMP_NATIVE_EVENTS);
-                logMsg("AAMP player loaded with video url: " + videoURL + "\n");
                 await player.tune(videoURL, autoplay);
                 logMsg("Video Playback Started !!!");
+                startAampStallWatchdog();
             } catch (e) {
                 errorFlag = 1;
+                stopAampStallWatchdog();
                 logMsg("[ERROR]: AAMP native playback setup failed: " + e);
                 // Mandatorily close any session opened before this failure.
                 if (player.sessionId) {
-                    const orphanedSessionId = player.sessionId;
-                    logMsg("[INFO]: Closing nativeplayer session " + orphanedSessionId + " after setup failure");
-                    try {
-                        await player.closeSession();
-                        logMsg("[INFO]: Session " + orphanedSessionId + " closed successfully after setup failure");
-                    } catch (closeErr) {
-                        logMsg("[WARN]: Failed to close session " + orphanedSessionId + " after setup failure: " + closeErr);
-                    }
+                    try { await player.closeSession(); } catch (closeErr) { }
                 }
                 logMsg("TEST RESULT : FAILURE");
+            }
+        }
+
+        // Starts releasing a broken nativeplayer session immediately (instead of waiting for the scheduled close).
+        function proactivelyCloseFailedSession(player) {
+            stopAampStallWatchdog();
+            if (!player || !player.sessionId) return;
+            player.closeSession().catch(() => { });
+        }
+
+        // Polls for a stalled AAMP session (no onProgress) and releases it before the harness force-terminates the app.
+        function startAampStallWatchdog() {
+            stopAampStallWatchdog();
+            aampLastEventTs = Date.now();
+            aampStallDetected = false;
+            aampStallWatchdogTimer = setInterval(() => {
+                const player = window.aampPlayer;
+                if (!player || !player.sessionId || aampStallDetected) return;
+                const idleMs = Date.now() - aampLastEventTs;
+                if (idleMs < AAMP_STALL_TIMEOUT_MS) return;
+                aampStallDetected = true;
+                errorFlag = 1;
+                logMsg("[ERROR]: No AAMP progress events received for " + Math.round(idleMs / 1000) + "s - treating session as stalled");
+                proactivelyCloseFailedSession(player);
+            }, 5000);
+        }
+
+        function stopAampStallWatchdog() {
+            if (aampStallWatchdogTimer) {
+                clearInterval(aampStallWatchdogTimer);
+                aampStallWatchdogTimer = null;
             }
         }
 
@@ -1217,6 +1270,7 @@ getValuePS();
         // Central handler for nativeplayer event notifications; feeds the shared validation flow.
         function handleAAMPNativeEvent(name, params) {
             const player = window.aampPlayer;
+            if (name === "onProgress") aampLastEventTs = Date.now();
             switch (name) {
                 case "onProgress": {
                     const position = aampExtractPosition(params);
@@ -1282,6 +1336,7 @@ getValuePS();
                         errorFlag = 1;
                         dispUIMessageAAMP("[ERROR]: Video Player Error");
                         logMsg("Video Player Error !!!");
+                        proactivelyCloseFailedSession(player);
                     }
                     break;
                 }
@@ -1354,6 +1409,7 @@ getValuePS();
                     errorFlag = 1;
                     logMsg("Event Occurred: onTuneFailed !!!");
                     logMsg("Video PlayBack Failed !!!");
+                    proactivelyCloseFailedSession(player);
                     break;
                 }
                 default:
@@ -1398,6 +1454,7 @@ getValuePS();
 
         function closePlayer() {
             if (isAAMP) {
+                stopAampStallWatchdog();
                 // Wait for the nativeplayer session to actually finish closing before resolving, so playerClosed never gets set (and TEST RESULT logged) while the close RPC is still in flight and could leak the session into the next test.
                 const stopPromise = window.aampPlayer ? window.aampPlayer.stop() : Promise.resolve();
                 return stopPromise.then(() => { logMsg("Closed player"); }).catch(() => { logMsg("Closed player"); });

@@ -50,7 +50,7 @@
   <box_types>
     <box_type>RDKTV</box_type>
     <!-- -->
-    <box_type>Video_Accelerator</box_type>
+    <box_type>IPSTB</box_type>
     <!--  -->
   </box_types>
   <rdk_versions>
@@ -61,7 +61,7 @@
     <test_case_id>RDKV_Media_Validation_148</test_case_id>
     <test_objective>Test script to launch the EME conformance test url in Webkit browser and execute the tests.</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RDKTV,Accelerator</test_setup>
+    <test_setup>RDKTV,IPSTB</test_setup>
     <pre_requisite>1. Wpeframework process should be up and running in the device.
 2. Ensure that the eme_conformance_test_app_url and eme_key_sequence parameters in the MediaValidationVariables file has latest values.</pre_requisite>
     <api_or_interface_used>None</api_or_interface_used>

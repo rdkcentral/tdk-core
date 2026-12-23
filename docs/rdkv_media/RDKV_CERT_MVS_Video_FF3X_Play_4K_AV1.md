@@ -41,7 +41,7 @@ To launch a Video Player integrated with lightning application via AppManager an
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models**: Video_Accelerator
+**Supported Models**: IPSTB
 
 **Estimated duration**: 5 mins
 
