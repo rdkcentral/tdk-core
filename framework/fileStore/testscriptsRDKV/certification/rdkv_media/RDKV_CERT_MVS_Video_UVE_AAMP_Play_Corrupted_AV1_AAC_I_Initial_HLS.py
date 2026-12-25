@@ -49,9 +49,9 @@
   <!--  -->
   <box_types>
     <!--  -->
-    <box_type>RPI-Client</box_type>
+    <box_type>RPI</box_type>
     <!--  -->
-    <box_type>Video_Accelerator</box_type>
+    <box_type>IPSTB</box_type>
     <!--  -->
   </box_types>
   <rdk_versions>
@@ -62,7 +62,7 @@
     <test_case_id>RDKV_Media_Validation_763</test_case_id>
     <test_objective>Test script to initiate the TDK Lightning UVE AAMP Player application through a WebKit instance. The objective is to assess the media player's response when it receives corrupted content from the initial video segment of a clear AV1 with AAC codec stream, served via Streaming server</test_objective>
     <test_type>Negative</test_type>
-    <test_setup>Accelerator,RPI</test_setup>
+    <test_setup>IPSTB,RPI</test_setup>
     <pre_requisite>1. Wpeframework process should be up and running in the device. 
 2.Lightning Player app should be hosted.
 3.Streaming server should be up and running in the docker</pre_requisite>

@@ -48,9 +48,9 @@
   <skip>false</skip>
   <!--  -->
   <box_types>
-    <box_type>RPI-Client</box_type>
+    <box_type>RPI</box_type>
     <!--  -->
-    <box_type>Video_Accelerator</box_type>
+    <box_type>IPSTB</box_type>
     <!--  -->
   </box_types>
   <rdk_versions>
@@ -61,7 +61,7 @@
     <test_case_id>RDKV_Media_Validation_599</test_case_id>
     <test_objective>Test script to initiate the TDK Lightning UVE AAMP Player application through a Webkit instance. The objective is to assess the Player's response when delays are intentionally introduced for video segment files during the middle part of stream, served via the Nginx streaming server with an intentional delay configuration.</test_objective>
     <test_type>Negative</test_type>
-    <test_setup>Accelerator,RPI</test_setup>
+    <test_setup>IPSTB,RPI</test_setup>
     <pre_requisite>1. Wpeframework process should be up and running in the device. 
 2.Lightning Player app should be hosted.
 3.Streaming server should be up and running in the docker.</pre_requisite>

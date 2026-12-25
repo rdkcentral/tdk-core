@@ -71,7 +71,7 @@ if expectedResult in result.upper():
             video_test_url = getTestURL(appURL,appArguments)
 
             # Example video test url
-            # http://*testManagerIP*/rdk-test-tool/fileStore/lightning-apps/htmlplayer.html?
+            # http://*testManagerIP*/tdkservice/fileStore/lightning-apps/htmlplayer.html?
             # player=aamp&url=<video_url_dash>&operations=close(30)&instanceid=<aamp_instance_id>
 
             # Setting the video test url in PersistentStore and launching the HTML player app using AppManager

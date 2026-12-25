@@ -41,7 +41,7 @@ To launch a Shaka Player integrated with lightning application via AppManager an
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models**: RPI-Client, Video_Accelerator
+**Supported Models**: RPI, IPSTB
 
 **Estimated duration**: 5 mins
 
