@@ -43,7 +43,7 @@ To validate the CPU and memory resource usage of the device while launching the 
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : RPI-Client, Video_Accelerator
+**Supported Models** : RPI, IPSTB
 
 **Estimated duration** : 15 mins
 

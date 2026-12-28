@@ -41,7 +41,7 @@
     <test_case_id>RDKV_PERFORMANCE_96</test_case_id>
     <test_objective>The objective of this test is to validate the time taken to get the IP address by toggling Ethernet to WIFI and vice versa.</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RPI,Accelerator</test_setup>
+    <test_setup>RPI,IPSTB</test_setup>
     <pre_requisite>1. Lightning application for ip change detection should be already hosted.
 2. Wpeframework process should be up and running in the device.</pre_requisite>
     <api_or_interface_used>None</api_or_interface_used>

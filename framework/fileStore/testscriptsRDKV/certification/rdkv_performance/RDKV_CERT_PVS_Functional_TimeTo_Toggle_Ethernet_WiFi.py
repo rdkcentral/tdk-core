@@ -57,7 +57,7 @@
     <test_case_id>RDKV_PERFORMANCE_47</test_case_id>
     <test_objective>The objective of this test is to validate the time to switch to ethernet from 2.4Ghz and vice versa.</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RPI,Accelerator</test_setup>
+    <test_setup>RPI,IPSTB</test_setup>
     <pre_requisite>1. WiFi Access point with same IP range of Ethernet is required.
 2. Lightning application should be already hosted.
 3. Wpeframework process should be up and running in the device.</pre_requisite>

@@ -36,7 +36,7 @@ To validate that the device under test has a valid IP address on its active netw
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : RPI-Client, Video_Accelerator
+**Supported Models** : RPI, IPSTB
 
 **Estimated duration** : 5 mins
 

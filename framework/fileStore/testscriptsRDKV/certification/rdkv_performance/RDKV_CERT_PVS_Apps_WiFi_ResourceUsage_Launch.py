@@ -33,9 +33,8 @@
   <remarks/>
   <skip>false</skip>
   <box_types>
-    <box_type>RPI-Client</box_type>
-    <box_type>RPI-HYB</box_type>
-    <box_type>Video_Accelerator</box_type>
+    <box_type>RPI</box_type>
+    <box_type>IPSTB</box_type>
   </box_types>
   <rdk_versions>
     <rdk_version>RDK2.0</rdk_version>
@@ -44,7 +43,7 @@
     <test_case_id>RDKV_PERFORMANCE_27</test_case_id>
     <test_objective>The objective of this test is to get the CPU and Memory usage while launching an application with WiFi.</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RPI,Accelerator</test_setup>
+    <test_setup>RPI,IPSTB</test_setup>
     <pre_requisite>1. Either the DUT should be already connected and configured with WiFi IP in test manager or WiFi Access point with same IP range is required.
 2. Lightning application for ip change detection should be already hosted.
 3.Lightning application for video player test should be already hosted.

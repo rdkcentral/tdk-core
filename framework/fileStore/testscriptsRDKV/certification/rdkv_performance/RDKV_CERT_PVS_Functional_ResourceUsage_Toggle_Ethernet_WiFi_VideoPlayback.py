@@ -57,7 +57,7 @@
     <test_case_id>RDKV_PERFORMANCE_133</test_case_id>
     <test_objective>The objective of this test is to validate the resource usage during video playback while switching from wifi to ethernet and vice versa.</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RPI, Accelerator</test_setup>
+    <test_setup>RPI, IPSTB</test_setup>
     <pre_requisite>1. WiFi Access point with same IP range of Ethernet is required.
 2. Lightning application should be already hosted.
 3. Wpeframework process should be up and running in the device.</pre_requisite>

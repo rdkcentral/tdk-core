@@ -33,9 +33,8 @@
   <remarks/>
   <skip>false</skip>
   <box_types>
-    <box_type>RPI-HYB</box_type>
-    <box_type>RPI-Client</box_type>
-    <box_type>Video_Accelerator</box_type>
+    <box_type>RPI</box_type>
+    <box_type>IPSTB</box_type>
   </box_types>
   <rdk_versions>
     <rdk_version>RDK2.0</rdk_version>
@@ -44,7 +43,7 @@
     <test_case_id>RDKV_PERFORMANCE_64</test_case_id>
     <test_objective>The objective of this test is to validate the WIFI persistence after reboot.</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RPI,Accelerator</test_setup>
+    <test_setup>RPI,IPSTB</test_setup>
     <pre_requisite>1. Either WIFI should be the default interface of DUT or WIFI -SSID with same IP address range of ETHERNET should be available to connect during test
 2. wpeframework should be up and running</pre_requisite>
     <api_or_interface_used>None</api_or_interface_used>
