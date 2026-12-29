@@ -48,13 +48,9 @@
   <skip>false</skip>
   <!--  -->
   <box_types>
-    <box_type>RDKTV</box_type>
+    <box_type>RPI</box_type>
     <!--  -->
-    <box_type>RPI-Client</box_type>
-    <!--  -->
-    <box_type>RPI-HYB</box_type>
-    <!--  -->
-    <box_type>Video_Accelerator</box_type>
+    <box_type>IPSTB</box_type>
     <!--  -->
   </box_types>
   <rdk_versions>
@@ -65,7 +61,7 @@
     <test_case_id>RDKV_APPARMOR_08</test_case_id>
     <test_objective>To test if apparmor is in disable mode for the given profiles</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RPI</test_setup>
+    <test_setup>IPSTB, RPI</test_setup>
     <pre_requisite>1. Configure the values AppArmor_Profiles available in fileStore/ApparmorConfig.config file</pre_requisite>
     <api_or_interface_used>None</api_or_interface_used>
     <input_parameters>AppArmor_Profiles</input_parameters>
