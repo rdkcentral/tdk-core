@@ -40,7 +40,7 @@ To launch a Lightning Object Animation application via AppManager to render a re
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models**: Video_Accelerator
+**Supported Models**: IPSTB
 
 **Estimated duration**: 5 mins
 

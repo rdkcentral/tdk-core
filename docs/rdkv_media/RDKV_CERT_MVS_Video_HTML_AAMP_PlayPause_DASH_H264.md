@@ -23,7 +23,7 @@ To launch an HTML video player application via AppManager and perform pause and 
 | 4 | Verify that the native AAMP player is accessible on the device. | Verify that the image contains the native AAMP player and that it is accessible for playback. | Ensure that the native AAMP player is present and accessible on the device. |
 | 5 | Verify that pause interval is configured. | Verify that pause interval is configured. MediaValidationVariables.pause_interval must be set to the pause interval value (in seconds). | Ensure that MediaValidationVariables.pause_interval is configured with the required value. |
 | 6 | Verify that play interval is configured. | Verify that play interval is configured. MediaValidationVariables.play_interval must be set to the play interval value (in seconds). | Ensure that MediaValidationVariables.play_interval is configured with the required value. |
-| 7 | Verify that the stream variable is configured correctly. | Verify that the CMAF DASH H.264 stream variable (video_src_url_cmaf_dash_h264) is configured in MediaValidationVariables.py and points to "/CMAF_Streams/CMAF_H264_AAC/manifest.mpd", resolving to a valid and accessible stream location. | Ensure that MediaValidationVariables.py is configured with the required value. |
+| 7 | Verify that the stream variable is configured correctly. | Verify that the CMAF DASH H.264 stream variable (video_src_url_cmaf_dash_h264) is configured in MediaValidationVariables.py and points to "CMAF_H264_AAC/manifest.mpd", resolving to a valid and accessible stream location. | Ensure that MediaValidationVariables.py is configured with the required value. |
 | 8 | Check whether the app is already installed on the device. | Query the installed package list using the following request: <br><code>{"jsonrpc": "2.0", "id": 1234567890, "method": "org.rdk.AppPackageManager.1.listPackages"}</code>. | Verify that the app is installed on the device. |
 | 9 | Download the app package when it is not already available. | If the app is not installed, then download the package using the following request: <br><code>{"jsonrpc": "2.0", "id": 1234567890, "method": "org.rdk.DownloadManager.1.download", "params": {"url": "<app_download_url>"}}</code>. | Ensure that the app package is downloaded successfully. |
 | 10 | Install the downloaded app package through PackageManager. | Install the package using the following request: <br><code>{"jsonrpc": "2.0", "id": 1234567890, "method": "org.rdk.AppPackageManager.install", "params": {"packageId": "com.rdkcentral.unified-html-player", "version": "0.1.0", "additionalMetadata": [{"name": "type", "value": "native/dac-app"}], "fileLocator": "<PACKAGEMANAGER_FILE_LOCATOR>/package<download_id>"}}</code>. | Confirm that the app package is installed successfully on the device. |
@@ -47,7 +47,7 @@ To launch an HTML video player application via AppManager and perform pause and 
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models**: RPI-Client, Video_Accelerator
+**Supported Models**: RPI, IPSTB
 
 **Estimated duration**: 5 mins
 

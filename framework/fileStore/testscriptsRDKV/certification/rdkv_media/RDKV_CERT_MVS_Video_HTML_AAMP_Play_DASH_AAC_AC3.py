@@ -53,8 +53,8 @@ if expectedResult in result.upper():
         conf_file,result = getDeviceConfigFile(obj.realpath)
         setDeviceConfigFile(conf_file)
         appURL    = MediaValidationVariables.html_video_test_app_url
-        videoURL = MediaValidationVariables.video_src_url_aac
-        secondaryURL = MediaValidationVariables.video_src_url_ac3
+        videoURL = MediaValidationVariables.video_src_url_cmaf_dash_h264
+        secondaryURL = MediaValidationVariables.video_src_url_cmaf_dash_ac3
         # Fetch the app instance id for AAMP native player
         aamp_instance_id = getAppInstanceId(obj,MediaValidationVariables.aamp_native_player_app_id)
         if aamp_instance_id is not None:
@@ -74,8 +74,8 @@ if expectedResult in result.upper():
             video_test_url = getTestURL(appURL,appArguments)
 
             # Example video test url
-            # http://*testManagerIP*/rdk-test-tool/fileStore/lightning-apps/htmlplayer.html?
-            # player=aamp&url=<video_src_url_aac>&operations=changeurl(60),close(60)&options=checkInterval(10),secondaryURL(<video_src_url_ac3>)&instanceid=<aamp_instance_id>
+            # http://*testManagerIP*/tdkservice/fileStore/lightning-apps/htmlplayer.html?
+            # player=aamp&url=<video_src_url_cmaf_dash_h264>&operations=changeurl(60),close(60)&options=checkInterval(10),secondaryURL(<video_src_url_cmaf_dash_ac3>)&instanceid=<aamp_instance_id>
 
             # Setting the video test url in PersistentStore and launching the HTML player app using AppManager
             setPS_value(video_test_url)

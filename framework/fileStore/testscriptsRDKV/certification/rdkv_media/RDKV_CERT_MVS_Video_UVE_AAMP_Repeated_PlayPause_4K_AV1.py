@@ -1,4 +1,4 @@
-﻿##########################################################################
+##########################################################################
 # If not stated otherwise in this file or this component's Licenses.txt
 # file the following copyright and licenses apply:
 #
@@ -48,7 +48,7 @@
   <skip>false</skip>
   <!--  -->
   <box_types>
-    <box_type>Video_Accelerator</box_type>
+    <box_type>IPSTB</box_type>
     <!--  -->
     <box_type>RDKTV</box_type>
     <!--  -->
@@ -61,7 +61,7 @@
     <test_case_id>RDKV_Media_Validation_516</test_case_id>
     <test_objective>Test Script to launch a lightning UVE AAMP player application via Webkit instance and perform video play pause operations of video stream with 4k av1 codec continuously for given number of times</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RDKTV,Accelerator</test_setup>
+    <test_setup>RDKTV,IPSTB</test_setup>
     <pre_requisite>1. Wpeframework process should be up and running in the device.
 2.Lightning UVE AAMP Player app should be hosted</pre_requisite>
     <api_or_interface_used>None</api_or_interface_used>

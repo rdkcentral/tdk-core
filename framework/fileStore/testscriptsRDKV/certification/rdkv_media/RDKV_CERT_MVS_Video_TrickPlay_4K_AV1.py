@@ -33,7 +33,7 @@
   <remarks/>
   <skip>false</skip>
   <box_types>
-    <box_type>Video_Accelerator</box_type>
+    <box_type>IPSTB</box_type>
     <box_type>RDKTV</box_type>
   </box_types>
   <rdk_versions>
@@ -43,7 +43,7 @@
     <test_case_id>RDKV_Media_Validation_514</test_case_id>
     <test_objective>Test Script to launch a lightning Video player application via Webkit instance and perform video trickplay operations of 4k av1 mp4 content    </test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RDKTV,Accelerator</test_setup>
+    <test_setup>RDKTV,IPSTB</test_setup>
     <pre_requisite>1. Wpeframework process should be up and running in the device.
 2.Lightning Player app should be hosted</pre_requisite>
     <api_or_interface_used>None</api_or_interface_used>
