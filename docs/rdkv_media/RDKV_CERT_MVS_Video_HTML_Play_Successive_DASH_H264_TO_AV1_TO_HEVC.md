@@ -48,7 +48,7 @@ To launch an HTML Player application and perform successive video playback of a 
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models**: Video_Accelerator
+**Supported Models**: IPSTB
 
 **Estimated duration**: 10 mins
 

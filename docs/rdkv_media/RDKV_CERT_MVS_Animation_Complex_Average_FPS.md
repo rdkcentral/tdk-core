@@ -41,7 +41,7 @@ To launch a Lightning Object Animation application via AppManager to render Rect
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models**: RPI-Client, Video_Accelerator
+**Supported Models**: RPI, IPSTB
 
 **Estimated duration**: 3 mins
 

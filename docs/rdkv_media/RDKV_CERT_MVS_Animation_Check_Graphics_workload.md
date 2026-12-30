@@ -40,7 +40,7 @@ To launch a Lightning Multi Animation application via AppManager and perform ani
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models**: RPI-Client, Video_Accelerator
+**Supported Models**: RPI, IPSTB
 
 **Estimated duration**: 15 mins
 

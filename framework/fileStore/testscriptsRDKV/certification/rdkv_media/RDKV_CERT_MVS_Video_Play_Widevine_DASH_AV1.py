@@ -58,7 +58,7 @@
     <test_case_id>RDKV_Media_Validation_84</test_case_id>
     <test_objective>Test Script to launch a lightning Video player application via Webkit instance and perform video play operation of  Widevine DRM protected AV1 codec dash stream for few minutes and close the player</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RDKTV,Accelerator</test_setup>
+    <test_setup>RDKTV,IPSTB</test_setup>
     <pre_requisite>1. Wpeframework process should be up and running in the device.
 2.Lightning Player app should be hosted</pre_requisite>
     <api_or_interface_used>None</api_or_interface_used>
