@@ -43,6 +43,6 @@ To validate that the DUT acquires and displays the Wi-Fi IP address after a rebo
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : RPI-Client, Video_Accelerator
+**Supported Models** : RPI, IPSTB
 
 <div align="right"><sup><a href="#head.TOC">Go To Top</a></sup></div>

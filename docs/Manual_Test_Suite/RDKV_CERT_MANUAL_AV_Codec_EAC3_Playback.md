@@ -36,6 +36,6 @@ To validate that EAC3 (Enhanced AC-3) audio codec playback is functional on the 
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : RPI-Client, Video_Accelerator
+**Supported Models** : RPI, IPSTB
 
 <div align="right"><sup><a href="#head.TOC">Go To Top</a></sup></div>
