@@ -39,6 +39,6 @@ To validate that the DUT's Web Audio API audio synthesis and playback pipeline i
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : RPI-Client, Video_Accelerator
+**Supported Models** : RPI, IPSTB
 
 <div align="right"><sup><a href="#head.TOC">Go To Top</a></sup></div>

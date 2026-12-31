@@ -38,6 +38,6 @@ To validate that HDCP authentication is successfully completed on the DUT during
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : Video_Accelerator
+**Supported Models** : IPSTB
 
 <div align="right"><sup><a href="#head.TOC">Go To Top</a></sup></div>
