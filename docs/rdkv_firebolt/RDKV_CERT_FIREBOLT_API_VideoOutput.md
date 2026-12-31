@@ -8,13 +8,13 @@ RDKV_CERT_FIREBOLT_API_VideoOutput
 3. [Test Cases](#test-cases)
    - [VideoOutput_resolution](#videooutput_resolution)
    - [VideoOutput_hdcp](#videooutput_hdcp)
-   - [VideoOutput_cecState](#videooutput_cecstate)
-   - [VideoOutput_refreshRate](#videooutput_refreshrate)
-   - [VideoOutput_colorDepth](#videooutput_colordepth)
-   - [VideoOutput_colorFormat](#videooutput_colorformat)
-   - [VideoOutput_colorimetry](#videooutput_colorimetry)
-   - [VideoOutput_dynamicRange](#videooutput_dynamicrange)
-   - [VideoOutput_quantizationRange](#videooutput_quantizationrange)
+   - [VideoOutput_cecState_negative](#videooutput_cecstate_negative)
+   - [VideoOutput_refreshRate_negative](#videooutput_refreshrate_negative)
+   - [VideoOutput_colorDepth_negative](#videooutput_colordepth_negative)
+   - [VideoOutput_colorFormat_negative](#videooutput_colorformat_negative)
+   - [VideoOutput_colorimetry_negative](#videooutput_colorimetry_negative)
+   - [VideoOutput_dynamicRange_negative](#videooutput_dynamicrange_negative)
+   - [VideoOutput_quantizationRange_negative](#videooutput_quantizationrange_negative)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -101,9 +101,9 @@ Verify that the output protection is hdcp1.4, hdcp2.2, none or direct. Suite cas
 
 ---
 
-<a id="videooutput_cecstate"></a>
+<a id="videooutput_cecstate_negative"></a>
 ### TestCase Name
-VideoOutput_cecState
+VideoOutput_cecState_negative
 
 ### TestCase ID
 FIREBOLT_API_VIDEOOUTPUT_03
@@ -120,9 +120,9 @@ Verify that the VideoOutput cecState API is not accessible via Firebolt Web. Sui
 
 ---
 
-<a id="videooutput_refreshrate"></a>
+<a id="videooutput_refreshrate_negative"></a>
 ### TestCase Name
-VideoOutput_refreshRate
+VideoOutput_refreshRate_negative
 
 ### TestCase ID
 FIREBOLT_API_VIDEOOUTPUT_04
@@ -139,9 +139,9 @@ Verify that the VideoOutput refreshRate API is not accessible via Firebolt Web. 
 
 ---
 
-<a id="videooutput_colordepth"></a>
+<a id="videooutput_colordepth_negative"></a>
 ### TestCase Name
-VideoOutput_colorDepth
+VideoOutput_colorDepth_negative
 
 ### TestCase ID
 FIREBOLT_API_VIDEOOUTPUT_05
@@ -158,9 +158,9 @@ Verify that the VideoOutput colorDepth API is not accessible via Firebolt Web. S
 
 ---
 
-<a id="videooutput_colorformat"></a>
+<a id="videooutput_colorformat_negative"></a>
 ### TestCase Name
-VideoOutput_colorFormat
+VideoOutput_colorFormat_negative
 
 ### TestCase ID
 FIREBOLT_API_VIDEOOUTPUT_06
@@ -177,9 +177,9 @@ Verify that the VideoOutput colorFormat API is not accessible via Firebolt Web. 
 
 ---
 
-<a id="videooutput_colorimetry"></a>
+<a id="videooutput_colorimetry_negative"></a>
 ### TestCase Name
-VideoOutput_colorimetry
+VideoOutput_colorimetry_negative
 
 ### TestCase ID
 FIREBOLT_API_VIDEOOUTPUT_07
@@ -196,9 +196,9 @@ Verify that the VideoOutput colorimetry API is not accessible via Firebolt Web. 
 
 ---
 
-<a id="videooutput_dynamicrange"></a>
+<a id="videooutput_dynamicrange_negative"></a>
 ### TestCase Name
-VideoOutput_dynamicRange
+VideoOutput_dynamicRange_negative
 
 ### TestCase ID
 FIREBOLT_API_VIDEOOUTPUT_08
@@ -215,9 +215,9 @@ Verify that the VideoOutput dynamicRange API is not accessible via Firebolt Web.
 
 ---
 
-<a id="videooutput_quantizationrange"></a>
+<a id="videooutput_quantizationrange_negative"></a>
 ### TestCase Name
-VideoOutput_quantizationRange
+VideoOutput_quantizationRange_negative
 
 ### TestCase ID
 FIREBOLT_API_VIDEOOUTPUT_09

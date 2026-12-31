@@ -6,12 +6,12 @@ RDKV_CERT_FIREBOLT_API_Display
 1. [Objective](#objective)
 2. [Plugin Pre-conditions](#plugin-pre-conditions)
 3. [Test Cases](#test-cases)
-   - [Display_size](#display_size)
-   - [Display_maxResolution](#display_maxresolution)
-   - [Display_edid](#display_edid)
+   - [Display_size_negative](#display_size_negative)
+   - [Display_maxResolution_negative](#display_maxresolution_negative)
+   - [Display_edid_negative](#display_edid_negative)
    - [Display_colorimetry](#display_colorimetry)
    - [Display_videoResolutions](#display_videoresolutions)
-   - [Display_connected](#display_connected)
+   - [Display_connected_negative](#display_connected_negative)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -60,9 +60,9 @@ To validate the Firebolt **Display** API module on the device through the Firebo
 
 ## Test Cases
 
-<a id="display_size"></a>
+<a id="display_size_negative"></a>
 ### TestCase Name
-Display_size
+Display_size_negative
 
 ### TestCase ID
 FIREBOLT_API_DISPLAY_01
@@ -79,9 +79,9 @@ Verify that the Display size API is not accessible via Firebolt Web. Suite case 
 
 ---
 
-<a id="display_maxresolution"></a>
+<a id="display_maxresolution_negative"></a>
 ### TestCase Name
-Display_maxResolution
+Display_maxResolution_negative
 
 ### TestCase ID
 FIREBOLT_API_DISPLAY_02
@@ -98,9 +98,9 @@ Verify that the Display maxResolution API is not accessible via Firebolt Web. Su
 
 ---
 
-<a id="display_edid"></a>
+<a id="display_edid_negative"></a>
 ### TestCase Name
-Display_edid
+Display_edid_negative
 
 ### TestCase ID
 FIREBOLT_API_DISPLAY_03
@@ -156,9 +156,9 @@ Verify that the supported video resolutions contain only 720p50, 720p60, 1080p50
 
 ---
 
-<a id="display_connected"></a>
+<a id="display_connected_negative"></a>
 ### TestCase Name
-Display_connected
+Display_connected_negative
 
 ### TestCase ID
 FIREBOLT_API_DISPLAY_06

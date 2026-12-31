@@ -6,11 +6,11 @@ RDKV_CERT_FIREBOLT_API_SpeechSynthesis
 1. [Objective](#objective)
 2. [Plugin Pre-conditions](#plugin-pre-conditions)
 3. [Test Cases](#test-cases)
-   - [SpeechSynthesis_voices](#speechsynthesis_voices)
-   - [SpeechSynthesis_speak](#speechsynthesis_speak)
-   - [SpeechSynthesis_cancel](#speechsynthesis_cancel)
-   - [SpeechSynthesis_pause](#speechsynthesis_pause)
-   - [SpeechSynthesis_resume](#speechsynthesis_resume)
+   - [SpeechSynthesis_voices_negative](#speechsynthesis_voices_negative)
+   - [SpeechSynthesis_speak_negative](#speechsynthesis_speak_negative)
+   - [SpeechSynthesis_cancel_negative](#speechsynthesis_cancel_negative)
+   - [SpeechSynthesis_pause_negative](#speechsynthesis_pause_negative)
+   - [SpeechSynthesis_resume_negative](#speechsynthesis_resume_negative)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -59,9 +59,9 @@ To validate the Firebolt **SpeechSynthesis** API module on the device through th
 
 ## Test Cases
 
-<a id="speechsynthesis_voices"></a>
+<a id="speechsynthesis_voices_negative"></a>
 ### TestCase Name
-SpeechSynthesis_voices
+SpeechSynthesis_voices_negative
 
 ### TestCase ID
 FIREBOLT_API_SPEECHSYNTHESIS_01
@@ -78,9 +78,9 @@ Verify that the SpeechSynthesis voices API is not accessible via Firebolt Web. S
 
 ---
 
-<a id="speechsynthesis_speak"></a>
+<a id="speechsynthesis_speak_negative"></a>
 ### TestCase Name
-SpeechSynthesis_speak
+SpeechSynthesis_speak_negative
 
 ### TestCase ID
 FIREBOLT_API_SPEECHSYNTHESIS_02
@@ -97,9 +97,9 @@ Verify that the SpeechSynthesis speak API is not applicable via Firebolt Web. Su
 
 ---
 
-<a id="speechsynthesis_cancel"></a>
+<a id="speechsynthesis_cancel_negative"></a>
 ### TestCase Name
-SpeechSynthesis_cancel
+SpeechSynthesis_cancel_negative
 
 ### TestCase ID
 FIREBOLT_API_SPEECHSYNTHESIS_03
@@ -116,9 +116,9 @@ Verify that the SpeechSynthesis cancel API is not applicable via Firebolt Web. S
 
 ---
 
-<a id="speechsynthesis_pause"></a>
+<a id="speechsynthesis_pause_negative"></a>
 ### TestCase Name
-SpeechSynthesis_pause
+SpeechSynthesis_pause_negative
 
 ### TestCase ID
 FIREBOLT_API_SPEECHSYNTHESIS_04
@@ -135,9 +135,9 @@ Verify that the SpeechSynthesis pause API is not applicable via Firebolt Web. Su
 
 ---
 
-<a id="speechsynthesis_resume"></a>
+<a id="speechsynthesis_resume_negative"></a>
 ### TestCase Name
-SpeechSynthesis_resume
+SpeechSynthesis_resume_negative
 
 ### TestCase ID
 FIREBOLT_API_SPEECHSYNTHESIS_05

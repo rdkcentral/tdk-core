@@ -9,7 +9,7 @@ RDKV_CERT_FIREBOLT_API_Localization
    - [Localization_country](#localization_country)
    - [Localization_preferredAudioLanguages](#localization_preferredaudiolanguages)
    - [Localization_presentationLanguage](#localization_presentationlanguage)
-   - [Localization_timeZone](#localization_timezone)
+   - [Localization_timeZone_negative](#localization_timezone_negative)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -115,9 +115,9 @@ Verify that the presentation language is empty or a BCP 47 language tag. Suite c
 
 ---
 
-<a id="localization_timezone"></a>
+<a id="localization_timezone_negative"></a>
 ### TestCase Name
-Localization_timeZone
+Localization_timeZone_negative
 
 ### TestCase ID
 FIREBOLT_API_LOCALIZATION_04

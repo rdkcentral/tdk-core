@@ -7,8 +7,8 @@ RDKV_CERT_FIREBOLT_API_Metrics
 2. [Plugin Pre-conditions](#plugin-pre-conditions)
 3. [Test Cases](#test-cases)
    - [Metrics_ready](#metrics_ready)
-   - [Metrics_signIn](#metrics_signin)
-   - [Metrics_signOut](#metrics_signout)
+   - [Metrics_signIn_negative](#metrics_signin_negative)
+   - [Metrics_signOut_negative](#metrics_signout_negative)
    - [Metrics_startContent](#metrics_startcontent)
    - [Metrics_stopContent](#metrics_stopcontent)
    - [Metrics_page](#metrics_page)
@@ -92,9 +92,9 @@ Call Metrics.ready and verify that the acknowledgement is null. Suite case ID: `
 
 ---
 
-<a id="metrics_signin"></a>
+<a id="metrics_signin_negative"></a>
 ### TestCase Name
-Metrics_signIn
+Metrics_signIn_negative
 
 ### TestCase ID
 FIREBOLT_API_METRICS_02
@@ -111,9 +111,9 @@ Verify that the Metrics signIn API is not accessible via Firebolt Web. Suite cas
 
 ---
 
-<a id="metrics_signout"></a>
+<a id="metrics_signout_negative"></a>
 ### TestCase Name
-Metrics_signOut
+Metrics_signOut_negative
 
 ### TestCase ID
 FIREBOLT_API_METRICS_03

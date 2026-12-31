@@ -6,8 +6,8 @@ RDKV_CERT_FIREBOLT_API_LifeCycle
 1. [Objective](#objective)
 2. [Plugin Pre-conditions](#plugin-pre-conditions)
 3. [Test Cases](#test-cases)
-   - [Lifecycle2_state](#lifecycle2_state)
-   - [Lifecycle2_close](#lifecycle2_close)
+   - [Lifecycle2_state_negative](#lifecycle2_state_negative)
+   - [Lifecycle2_close_negative](#lifecycle2_close_negative)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -56,9 +56,9 @@ To validate the Firebolt **Lifecycle2** API module on the device through the Fir
 
 ## Test Cases
 
-<a id="lifecycle2_state"></a>
+<a id="lifecycle2_state_negative"></a>
 ### TestCase Name
-Lifecycle2_state
+Lifecycle2_state_negative
 
 ### TestCase ID
 FIREBOLT_API_LIFECYCLE2_01
@@ -75,9 +75,9 @@ Verify that the Lifecycle2 state API is not accessible via Firebolt Web. Suite c
 
 ---
 
-<a id="lifecycle2_close"></a>
+<a id="lifecycle2_close_negative"></a>
 ### TestCase Name
-Lifecycle2_close
+Lifecycle2_close_negative
 
 ### TestCase ID
 FIREBOLT_API_LIFECYCLE2_02

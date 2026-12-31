@@ -6,7 +6,7 @@ RDKV_CERT_FIREBOLT_API_Presentation
 1. [Objective](#objective)
 2. [Plugin Pre-conditions](#plugin-pre-conditions)
 3. [Test Cases](#test-cases)
-   - [Presentation_focused](#presentation_focused)
+   - [Presentation_focused_negative](#presentation_focused_negative)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -55,9 +55,9 @@ To validate the Firebolt **Presentation** API module on the device through the F
 
 ## Test Cases
 
-<a id="presentation_focused"></a>
+<a id="presentation_focused_negative"></a>
 ### TestCase Name
-Presentation_focused
+Presentation_focused_negative
 
 ### TestCase ID
 FIREBOLT_API_PRESENTATION_01

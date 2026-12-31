@@ -6,12 +6,12 @@ RDKV_CERT_FIREBOLT_API_TextToSpeech
 1. [Objective](#objective)
 2. [Plugin Pre-conditions](#plugin-pre-conditions)
 3. [Test Cases](#test-cases)
-   - [TextToSpeech_speak](#texttospeech_speak)
-   - [TextToSpeech_pause](#texttospeech_pause)
-   - [TextToSpeech_resume](#texttospeech_resume)
-   - [TextToSpeech_cancel](#texttospeech_cancel)
-   - [TextToSpeech_getSpeechState](#texttospeech_getspeechstate)
-   - [TextToSpeech_listVoices](#texttospeech_listvoices)
+   - [TextToSpeech_speak_negative](#texttospeech_speak_negative)
+   - [TextToSpeech_pause_negative](#texttospeech_pause_negative)
+   - [TextToSpeech_resume_negative](#texttospeech_resume_negative)
+   - [TextToSpeech_cancel_negative](#texttospeech_cancel_negative)
+   - [TextToSpeech_getSpeechState_negative](#texttospeech_getspeechstate_negative)
+   - [TextToSpeech_listVoices_negative](#texttospeech_listvoices_negative)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -60,9 +60,9 @@ To validate the Firebolt **TextToSpeech** API module on the device through the F
 
 ## Test Cases
 
-<a id="texttospeech_speak"></a>
+<a id="texttospeech_speak_negative"></a>
 ### TestCase Name
-TextToSpeech_speak
+TextToSpeech_speak_negative
 
 ### TestCase ID
 FIREBOLT_API_TEXTTOSPEECH_01
@@ -79,9 +79,9 @@ Verify that the TextToSpeech speak API is not accessible via Firebolt Web. Suite
 
 ---
 
-<a id="texttospeech_pause"></a>
+<a id="texttospeech_pause_negative"></a>
 ### TestCase Name
-TextToSpeech_pause
+TextToSpeech_pause_negative
 
 ### TestCase ID
 FIREBOLT_API_TEXTTOSPEECH_02
@@ -98,9 +98,9 @@ Verify that the TextToSpeech pause API is not accessible via Firebolt Web. Suite
 
 ---
 
-<a id="texttospeech_resume"></a>
+<a id="texttospeech_resume_negative"></a>
 ### TestCase Name
-TextToSpeech_resume
+TextToSpeech_resume_negative
 
 ### TestCase ID
 FIREBOLT_API_TEXTTOSPEECH_03
@@ -117,9 +117,9 @@ Verify that the TextToSpeech resume API is not accessible via Firebolt Web. Suit
 
 ---
 
-<a id="texttospeech_cancel"></a>
+<a id="texttospeech_cancel_negative"></a>
 ### TestCase Name
-TextToSpeech_cancel
+TextToSpeech_cancel_negative
 
 ### TestCase ID
 FIREBOLT_API_TEXTTOSPEECH_04
@@ -136,9 +136,9 @@ Verify that the TextToSpeech cancel API is not accessible via Firebolt Web. Suit
 
 ---
 
-<a id="texttospeech_getspeechstate"></a>
+<a id="texttospeech_getspeechstate_negative"></a>
 ### TestCase Name
-TextToSpeech_getSpeechState
+TextToSpeech_getSpeechState_negative
 
 ### TestCase ID
 FIREBOLT_API_TEXTTOSPEECH_05
@@ -155,9 +155,9 @@ Verify that the TextToSpeech getSpeechState API is not accessible via Firebolt W
 
 ---
 
-<a id="texttospeech_listvoices"></a>
+<a id="texttospeech_listvoices_negative"></a>
 ### TestCase Name
-TextToSpeech_listVoices
+TextToSpeech_listVoices_negative
 
 ### TestCase ID
 FIREBOLT_API_TEXTTOSPEECH_06

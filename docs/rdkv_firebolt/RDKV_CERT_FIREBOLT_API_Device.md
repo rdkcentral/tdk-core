@@ -8,9 +8,9 @@ RDKV_CERT_FIREBOLT_API_Device
 3. [Test Cases](#test-cases)
    - [Device_uid](#device_uid)
    - [Device_deviceClass](#device_deviceclass)
-   - [Device_uptime](#device_uptime)
-   - [Device_timeInActiveState](#device_timeinactivestate)
-   - [Device_chipsetId](#device_chipsetid)
+   - [Device_uptime_negative](#device_uptime_negative)
+   - [Device_timeInActiveState_negative](#device_timeinactivestate_negative)
+   - [Device_chipsetId_negative](#device_chipsetid_negative)
    - [Device_hdr](#device_hdr)
    - [Device_dolbyAtmosExperienceAvailable](#device_dolbyatmosexperienceavailable)
    - [Device_osName](#device_osname)
@@ -110,9 +110,9 @@ Verify that the device class is the configured value, which is ott, stb or tv. S
 
 ---
 
-<a id="device_uptime"></a>
+<a id="device_uptime_negative"></a>
 ### TestCase Name
-Device_uptime
+Device_uptime_negative
 
 ### TestCase ID
 FIREBOLT_API_DEVICE_03
@@ -129,9 +129,9 @@ Verify that the Device uptime API is not accessible via Firebolt Web. Suite case
 
 ---
 
-<a id="device_timeinactivestate"></a>
+<a id="device_timeinactivestate_negative"></a>
 ### TestCase Name
-Device_timeInActiveState
+Device_timeInActiveState_negative
 
 ### TestCase ID
 FIREBOLT_API_DEVICE_04
@@ -148,9 +148,9 @@ Verify that the Device timeInActiveState API is not accessible via Firebolt Web.
 
 ---
 
-<a id="device_chipsetid"></a>
+<a id="device_chipsetid_negative"></a>
 ### TestCase Name
-Device_chipsetId
+Device_chipsetId_negative
 
 ### TestCase ID
 FIREBOLT_API_DEVICE_05

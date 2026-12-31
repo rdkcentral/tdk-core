@@ -6,7 +6,7 @@ RDKV_CERT_FIREBOLT_API_Stats
 1. [Objective](#objective)
 2. [Plugin Pre-conditions](#plugin-pre-conditions)
 3. [Test Cases](#test-cases)
-   - [Stats_memoryUsage](#stats_memoryusage)
+   - [Stats_memoryUsage_negative](#stats_memoryusage_negative)
 4. [Plugin Post-conditions](#plugin-post-conditions)
 5. [Test Attributes](#test-attributes)
 
@@ -55,9 +55,9 @@ To validate the Firebolt **Stats** API module on the device through the Firebolt
 
 ## Test Cases
 
-<a id="stats_memoryusage"></a>
+<a id="stats_memoryusage_negative"></a>
 ### TestCase Name
-Stats_memoryUsage
+Stats_memoryUsage_negative
 
 ### TestCase ID
 FIREBOLT_API_STATS_01
