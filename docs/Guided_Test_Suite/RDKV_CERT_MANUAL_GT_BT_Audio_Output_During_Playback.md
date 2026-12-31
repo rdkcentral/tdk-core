@@ -47,6 +47,6 @@ To validate that active AV audio streaming from the DUT is correctly routed to a
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : Video_Accelerator
+**Supported Models** : IPSTB
 
 <div align="right"><sup><a href="#head.TOC">Go To Top</a></sup></div>

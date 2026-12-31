@@ -37,6 +37,6 @@ To validate that HDCP content protection is enabled on the DUT's HDMI output dur
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : Video_Accelerator
+**Supported Models** : IPSTB
 
 <div align="right"><sup><a href="#head.TOC">Go To Top</a></sup></div>
