@@ -35,6 +35,6 @@ To validate that the Settings screen can be successfully launched from the RDK U
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : RPI-Client, Video_Accelerator
+**Supported Models** : RPI, IPSTB
 
 <div align="right"><sup><a href="#head.TOC">Go To Top</a></sup></div>

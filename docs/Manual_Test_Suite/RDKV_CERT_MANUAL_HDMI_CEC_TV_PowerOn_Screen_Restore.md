@@ -57,6 +57,6 @@ To validate that when the TV is powered on via a CEC command, the RDK UI correct
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : Video_Accelerator
+**Supported Models** : IPSTB
 
 <div align="right"><sup><a href="#head.TOC">Go To Top</a></sup></div>

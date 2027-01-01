@@ -39,6 +39,6 @@ To validate that Amazon Prime Video PlayReady DRM-protected content playback is 
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : Video_Accelerator
+**Supported Models** : IPSTB
 
 <div align="right"><sup><a href="#head.TOC">Go To Top</a></sup></div>
