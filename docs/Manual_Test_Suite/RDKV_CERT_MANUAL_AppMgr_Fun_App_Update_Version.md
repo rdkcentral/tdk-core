@@ -39,6 +39,6 @@ To validate that the Update button in the App Info screen is correctly activated
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : RPI-Client, Video_Accelerator
+**Supported Models** : RPI, IPSTB
 
 <div align="right"><sup><a href="#head.TOC">Go To Top</a></sup></div>

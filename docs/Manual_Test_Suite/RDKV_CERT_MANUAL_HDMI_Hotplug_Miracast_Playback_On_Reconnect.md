@@ -37,6 +37,6 @@ To validate that a Miracast screen casting session from a smartphone continues w
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : RPI-Client, Video_Accelerator
+**Supported Models** : RPI, IPSTB
 
 <div align="right"><sup><a href="#head.TOC">Go To Top</a></sup></div>

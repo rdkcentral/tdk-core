@@ -47,6 +47,6 @@ To validate that PlayReady DRM-encrypted stream playback is functional on the DU
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : Video_Accelerator
+**Supported Models** : IPSTB
 
 <div align="right"><sup><a href="#head.TOC">Go To Top</a></sup></div>

@@ -60,6 +60,6 @@ To validate that the DUT can successfully connect to both a 2.4 GHz and a 5 GHz 
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : RPI-Client, Video_Accelerator
+**Supported Models** : RPI, IPSTB
 
 <div align="right"><sup><a href="#head.TOC">Go To Top</a></sup></div>

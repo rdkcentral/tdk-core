@@ -41,6 +41,6 @@ To validate that the DUT enters and exits LIGHT SLEEP mode correctly when woken 
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : RPI-Client, Video_Accelerator
+**Supported Models** : RPI, IPSTB
 
 <div align="right"><sup><a href="#head.TOC">Go To Top</a></sup></div>

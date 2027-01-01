@@ -56,6 +56,6 @@ To validate the Bluetooth audio streaming behavior when the DUT is rebooted whil
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : Video_Accelerator
+**Supported Models** : IPSTB
 
 <div align="right"><sup><a href="#head.TOC">Go To Top</a></sup></div>
