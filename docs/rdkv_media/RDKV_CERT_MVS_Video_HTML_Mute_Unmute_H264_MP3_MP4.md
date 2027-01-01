@@ -40,7 +40,7 @@ To launch a HTML Video Player application via AppManager and perform mute and un
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models**: RPI-Client, Video_Accelerator
+**Supported Models**: RPI, IPSTB
 
 **Estimated duration**: 5 mins
 

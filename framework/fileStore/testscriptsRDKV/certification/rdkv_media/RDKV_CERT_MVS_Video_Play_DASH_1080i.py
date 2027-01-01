@@ -51,11 +51,11 @@
   <box_types>
     <box_type>RDKTV</box_type>
     <!-- -->
-    <box_type>RPI-Client</box_type>
+    <box_type>RPI</box_type>
     <!--  -->
     <box_type>RPI-HYB</box_type>
     <!--  -->
-    <box_type>Video_Accelerator</box_type>
+    <box_type>IPSTB</box_type>
     <!--  -->
   </box_types>
   <rdk_versions>
@@ -66,7 +66,7 @@
     <test_case_id>RDKV_Media_Validation_102</test_case_id>
     <test_objective>Test Script to launch a lightning Video player application via Webkit instance and perform video play operation of dash content with 1080i display resolution for few minutes and close the player</test_objective>
     <test_type>Positive</test_type>
-    <test_setup>RDKTV,RPI, Accelerator</test_setup>
+    <test_setup>RDKTV,RPI, IPSTB</test_setup>
     <pre_requisite>1. Wpeframework process should be up and running in the device.
 2.Lightning Player app should be hosted
 3.TV should be connected with the test device. If the 1080i resolution is not supported then the test will be marked as failure</pre_requisite>

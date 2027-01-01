@@ -47,7 +47,7 @@ To launch an HTML video player application via AppManager and perform pause and 
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models**: RPI-Client, Video_Accelerator
+**Supported Models**: RPI, IPSTB
 
 **Estimated duration**: 5 mins
 
