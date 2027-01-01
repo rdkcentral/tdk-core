@@ -38,6 +38,6 @@ To validate that the DUT achieves and maintains HDCP compliance status during ac
 <a name="head.Attributes"></a>
 ## Test Attributes
 
-**Supported Models** : Video_Accelerator
+**Supported Models** : IPSTB
 
 <div align="right"><sup><a href="#head.TOC">Go To Top</a></sup></div>
